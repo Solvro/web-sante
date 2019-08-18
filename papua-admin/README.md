@@ -1,5 +1,8 @@
 # Prerequisites
-Java 11 installed
+* Java 11 installed
+* Check 
+`Build, Execution, Deployment -> Compiler -> Annotation Processors -> Enable Annotation Processing` 
+for Intellij to understand Lombok annotations
 
 # Run app
 ```bash
