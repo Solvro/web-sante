@@ -2,6 +2,8 @@ plugins {
 	id 'org.springframework.boot' version '2.1.7.RELEASE'
 	id 'io.spring.dependency-management' version '1.0.8.RELEASE'
 	id 'java'
+	id 'com.palantir.docker' version '0.22.1'
+	id 'com.palantir.docker-run' version '0.22.1'
 }
 
 group = 'kn.solvro'
@@ -34,4 +36,22 @@ dependencies {
 	annotationProcessor 'org.projectlombok:lombok'
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testImplementation 'org.springframework.security:spring-security-test'
+}
+
+task unpack(type: Copy) {
+	dependsOn build
+	from(tasks.jar.outputs.files.singleFile)
+	into("build/dependency")
+}
+
+docker {
+	name 'papua-admin'
+	copySpec.from(tasks.unpack.outputs).into("dependency")
+	buildArgs(['DEPENDENCY': 'dependency'])
+}
+
+dockerRun {
+	name 'papua-admin'
+	image 'papua-admin'
+	ports '8080:8080'
 }
