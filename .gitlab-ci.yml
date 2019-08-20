@@ -2,15 +2,20 @@ image: openjdk:11
 
 before_script:
   - cd papua-admin
-  - ./gradlew build
+
+stages:
+  - build
+  - test
+
+build:
+  stage: build
+  script:
+    - ./gradlew build
+  only:
+    - master
 
 test:
   stage: test
   script:
     - ./gradlew check
     - ./gradlew test
-  artifacts:
-    paths:
-      - test
-  except:
-    - master
