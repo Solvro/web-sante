@@ -1,4 +1,4 @@
-image: java:11
+image: openjdk:11
 
 before_script:
   - cd papua-admin
