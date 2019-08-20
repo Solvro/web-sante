@@ -1,0 +1,16 @@
+image: java:11
+
+before_script:
+  - cd papua-admin
+  - ./gradlew build
+
+pages:
+  stage: test
+  script:
+    - ./gradlew check
+    - ./gradlew test
+  artifacts:
+    paths:
+      - test
+  except:
+    - master
