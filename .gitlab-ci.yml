@@ -42,9 +42,6 @@ deploy:
     - mkdir ~/.ssh
     - echo "StrictHostKeyChecking no" >> ~/.ssh/config
     - export SSHPASS=$USER_PASS
-    - ls
-    - ls build
-    - ls build/libs
     - sshpass -e scp -r build/libs/papua-admin-0.0.1-SNAPSHOT.jar $USER@$HOST:build/libs/papua-admin-0.0.1-SNAPSHOT.jar
     - sshpass -e scp -r Dockerfile $USER@$HOST:Dockerfile
     - sshpass -e ssh $USER@$HOST "docker stop papua-admin && docker rm papua-admin && docker image rm papua-admin && docker build . -f Dockerfile -t papua-admin && docker run -d --name papua-admin -p 8080:8080 -t papua-admin"
