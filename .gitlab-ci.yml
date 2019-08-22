@@ -72,6 +72,9 @@ publish_branch:
     - sshpass -e ssh $USER@$HOST "docker stop \$(docker ps -aq -f name=papua-admin)"
     - sshpass -e ssh $USER@$HOST "docker rm \$(docker ps -aq -f name=papua-admin)"
     - sshpass -e ssh $USER@$HOST "docker run -d --name papua-admin-$CI_COMMIT_REF_NAME -p 8080:8080 -t $CI_REGISTRY/solvro/papua/papua-admin:$CI_COMMIT_REF_NAME"
+  environment:
+    name: test
+    url: http://$HOST:8080
 
 deploy_master:
   <<: *deploy_common
