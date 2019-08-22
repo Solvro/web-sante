@@ -67,7 +67,7 @@ publish_branch:
     - echo "StrictHostKeyChecking no" >> ~/.ssh/config
     - export SSHPASS=$USER_PASS
     - sshpass -e ssh $USER@$HOST "docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY"
-    - sshpass -e ssh $USER@$HOST "docker stop papua-admin* && docker rm papua-admin*"
+    - sshpass -e ssh $USER@$HOST "docker rm $(docker ps -aq -f name=papua-admin)"
     - sshpass -e ssh $USER@$HOST "docker run -d --name papua-admin-$CI_COMMIT_REF_NAME -p 8080:8080 -t $CI_REGISTRY/solvro/papua/papua-admin:$CI_COMMIT_REF_NAME"
 
 deploy_master:
