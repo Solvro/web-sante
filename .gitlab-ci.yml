@@ -19,7 +19,7 @@ build:
     key: "$CI_COMMIT_REF_NAME"
     policy: push
     paths:
-      - build
+      - papua-admin/build
       - .gradle
 
 test:
@@ -30,7 +30,7 @@ test:
     key: "$CI_COMMIT_REF_NAME"
     policy: pull
     paths:
-      - build
+      - papua-admin/build
       - .gradle
 
 .publish_common: &publish_common
@@ -46,7 +46,7 @@ test:
     key: "$CI_COMMIT_REF_NAME"
     policy: pull
     paths:
-      - build
+      - papua-admin/build
       - .gradle
 
 publish_master:
