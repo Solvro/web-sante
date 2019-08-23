@@ -1,5 +1,3 @@
-image: gradle:jdk11
-
 variables:
   GRADLE_OPTS: "-Dorg.gradle.daemon=false"
 
@@ -10,36 +8,81 @@ before_script:
 stages:
   - build
   - test
+  - publish
   - deploy
 
 build:
+  image: gradle:jdk11
   stage: build
   script: gradle --build-cache assemble
   cache:
     key: "$CI_COMMIT_REF_NAME"
     policy: push
     paths:
-      - build
+      - papua-admin/build
       - .gradle
 
 test:
+  image: gradle:jdk11
   stage: test
   script: gradle check
   cache:
     key: "$CI_COMMIT_REF_NAME"
     policy: pull
     paths:
-      - build
+      - papua-admin/build
       - .gradle
 
-deploy_to_remote_server:
-  stage: deploy
+.publish_common: &publish_common
+  stage: publish
+  image: docker:stable
+  services:
+    - docker:dind
+  script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker build -t $CI_REGISTRY/solvro/papua/papua-admin:$CI_COMMIT_REF_NAME .
+    - docker push $CI_REGISTRY/solvro/papua/papua-admin:$CI_COMMIT_REF_NAME
+  cache:
+    key: "$CI_COMMIT_REF_NAME"
+    policy: pull
+    paths:
+      - papua-admin/build
+      - .gradle
+
+publish_master:
+  <<: *publish_common
   only:
     - master
+
+publish_branch:
+  <<: *publish_common
+  when: manual
+  except:
+    - master
+
+.deploy_common: &deploy_common
+  stage: deploy
   script:
     - apt-get update -qq
     - apt-get install -y -qq sshpass
     - mkdir ~/.ssh
     - echo "StrictHostKeyChecking no" >> ~/.ssh/config
     - export SSHPASS=$USER_PASS
-    - sshpass -e ssh starzec@147.135.211.212 "cd papua && git pull"
+    - sshpass -e ssh $USER@$HOST "docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY"
+    - sshpass -e ssh $USER@$HOST "docker stop \$(docker ps -aq -f name=papua-admin)"
+    - sshpass -e ssh $USER@$HOST "docker rm \$(docker ps -aq -f name=papua-admin)"
+    - sshpass -e ssh $USER@$HOST "docker run -d --name papua-admin-$CI_COMMIT_REF_NAME -p 8080:8080 -t $CI_REGISTRY/solvro/papua/papua-admin:$CI_COMMIT_REF_NAME"
+  environment:
+    name: test
+    url: http://$HOST:8080
+
+deploy_master:
+  <<: *deploy_common
+  only:
+    - master
+
+deploy_branch:
+  <<: *deploy_common
+  when: manual
+  except:
+    - master
