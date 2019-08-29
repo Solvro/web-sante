@@ -8,12 +8,12 @@ public class IndexController {
 
 
     @RequestMapping("/private")
-    public String index(){
+    public String privatePage(){
         return "private";
     }
 
     @RequestMapping("/")
-    public String lol(){
+    public String index(){
         return "index";
     }
 }
