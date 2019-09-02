@@ -33,5 +33,16 @@ public class PapuaBootStrap implements ApplicationListener<ContextRefreshedEvent
                     }
                 })
                 .build());
+
+        userService.saveUser(User.builder()
+                .username("user")
+                .password("user")
+                .deactivated(false)
+                .roles(new ArrayList<>(){
+                    {
+                        add(new Role("user"));
+                    }
+                })
+                .build());
     }
 }

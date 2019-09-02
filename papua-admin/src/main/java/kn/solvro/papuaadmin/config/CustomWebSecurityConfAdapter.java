@@ -29,9 +29,14 @@ public class CustomWebSecurityConfAdapter extends WebSecurityConfigurerAdapter {
 
     @Override
     protected void configure(HttpSecurity http) throws Exception {
-        http.authorizeRequests()
+        http.csrf().disable()
+                .authorizeRequests()
                 .antMatchers("/oauth/authorize", "/login", "/")
                 .permitAll()
+                .and()
+                .authorizeRequests().antMatchers("/user").access("hasRole('ROLE_USER')")
+                .and()
+                .authorizeRequests().antMatchers("/admin").access("hasRole('ROLE_ADMIN')")
                 .and()
                 .authorizeRequests()
                 .anyRequest().authenticated()

@@ -55,4 +55,5 @@ public class AuthorizationServerConf extends AuthorizationServerConfigurerAdapte
         endpoints.tokenStore(tokenStore())
                 .authenticationManager(authenticationManager);
     }
+
 }

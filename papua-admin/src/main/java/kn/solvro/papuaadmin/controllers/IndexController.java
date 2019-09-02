@@ -16,4 +16,14 @@ public class IndexController {
     public String index(){
         return "index";
     }
+
+    @RequestMapping("/admin")
+    public String admin(){
+        return "admin";
+    }
+
+    @RequestMapping("/user")
+    public String user(){
+        return "user";
+    }
 }
