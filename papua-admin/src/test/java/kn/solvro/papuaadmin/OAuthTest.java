@@ -18,6 +18,7 @@ import org.springframework.util.MultiValueMap;
 
 import java.util.ArrayList;
 
+import static junit.framework.TestCase.assertTrue;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.httpBasic;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -88,7 +89,7 @@ public class OAuthTest {
     }
 
     @Test
-    public void givenInvalidRole_whenGetSecureRequest_thenForbidden_UserToAdmin() throws Exception {
+    public void givenInvalidRole_whenGetSecureRequest_thenForbidden_userToAdmin() throws Exception {
         String accessToken = obtainAccessToken("user_test", "user_test");
         mockMvc.perform(get("/admin")
                 .header("Authorization", "Bearer " + accessToken))
@@ -96,7 +97,7 @@ public class OAuthTest {
     }
 
     @Test
-    public void givenInvalidRole_whenGetSecureRequest_thenForbidden_AdminToUser() throws Exception {
+    public void givenInvalidRole_whenGetSecureRequest_thenForbidden_adminToUser() throws Exception {
         String accessToken = obtainAccessToken("admin_test", "admin_test");
         mockMvc.perform(get("/user")
                 .header("Authorization", "Bearer " + accessToken))
@@ -104,7 +105,7 @@ public class OAuthTest {
     }
 
     @Test
-    public void givenRightRole_whenGetSecureRequest_thenIsOk_UserToUser() throws Exception{
+    public void givenRightRole_whenGetSecureRequest_thenIsOk_userToUser() throws Exception{
        String accessToken = obtainAccessToken("user_test", "user_test");
 
         mockMvc.perform(get("/user")
@@ -113,11 +114,20 @@ public class OAuthTest {
     }
 
     @Test
-    public void givenRightRole_whenGetSecureRequest_thenIsOk_AdminToAdmin() throws Exception{
+    public void givenRightRole_whenGetSecureRequest_thenIsOk_adminToAdmin() throws Exception{
         String accessToken = obtainAccessToken("admin_test", "admin_test");
 
         mockMvc.perform(get("/admin")
                 .header("Authorization", "Bearer " + accessToken))
                 .andExpect(status().isOk());
+    }
+
+    @Test
+    public void unauthenticatedUser_getsRedirected() throws Exception{
+        String url = mockMvc.perform(get("/private"))
+                .andExpect(status().isFound())
+                .andReturn().getResponse().getRedirectedUrl();
+
+        assertTrue(url != null && url.endsWith("/login"));
     }
 }
