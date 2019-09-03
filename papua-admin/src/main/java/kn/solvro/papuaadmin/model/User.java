@@ -1,29 +1,38 @@
 package kn.solvro.papuaadmin.model;
 
-import lombok.*;
-
-import javax.persistence.*;
 import java.util.List;
+
+import javax.persistence.ElementCollection;
+import javax.persistence.Entity;
+import javax.persistence.FetchType;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
+import lombok.experimental.Wither;
 
 @Entity
 @Getter
-@Setter
 @ToString
 @NoArgsConstructor
-public class User extends BaseEntity{
+@AllArgsConstructor
+@Builder
+public class User {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
     private String username;
+    @Wither
     private String password;
+    @Wither
     private boolean deactivated;
-    @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
-    private List<Role> roles;
-
-    @Builder
-    public User(Long id, String username, String password, boolean deactivated, List<Role> roles) {
-        super(id);
-        this.username = username;
-        this.password = password;
-        this.deactivated = deactivated;
-        this.roles = roles;
-    }
+    @Wither
+    @ElementCollection(fetch = FetchType.EAGER)
+    private List<String> roles;
 }

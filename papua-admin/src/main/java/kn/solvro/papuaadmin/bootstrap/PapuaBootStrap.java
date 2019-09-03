@@ -7,7 +7,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-import kn.solvro.papuaadmin.model.Role;
 import kn.solvro.papuaadmin.model.User;
 import kn.solvro.papuaadmin.services.UserService;
 
@@ -28,14 +27,14 @@ public class PapuaBootStrap implements ApplicationListener<ContextRefreshedEvent
             .username("admin")
             .password("admin")
             .deactivated(false)
-            .roles(List.of(new Role("ADMIN")))
+            .roles(List.of("ADMIN"))
             .build());
 
         userService.saveUser(User.builder()
             .username("user")
             .password("user")
             .deactivated(false)
-            .roles(List.of(new Role("USER")))
+            .roles(List.of("USER"))
             .build());
     }
 }
