@@ -46,7 +46,7 @@ public class AuthorizationServerConf extends AuthorizationServerConfigurerAdapte
                 .refreshTokenValiditySeconds(20000)
                 .authorizedGrantTypes("refresh_token", "password", "authorization_code")
                 .scopes("read", "write")
-                .resourceIds("oauth2-resource")
+                .resourceIds("resource_id")
                 .redirectUris("http://localhost:8081/login");
     }
 
