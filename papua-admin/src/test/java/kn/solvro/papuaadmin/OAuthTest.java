@@ -34,21 +34,26 @@ public class OAuthTest {
     @Autowired
     private UserService userService;
 
+    private boolean setupHappened = false;
+
     @Before
     public void setup() {
-        userService.saveUser(User.builder()
-            .username("admin_test")
-            .password("admin_test")
-            .deactivated(false)
-            .roles(List.of("ADMIN"))
-            .build());
+        if (!setupHappened) {
+            userService.saveUser(User.builder()
+                .username("admin_test")
+                .password("admin_test")
+                .deactivated(false)
+                .roles(List.of("ADMIN"))
+                .build());
 
-        userService.saveUser(User.builder()
-            .username("user_test")
-            .password("user_test")
-            .deactivated(false)
-            .roles(List.of("USER"))
-            .build());
+            userService.saveUser(User.builder()
+                .username("user_test")
+                .password("user_test")
+                .deactivated(false)
+                .roles(List.of("USER"))
+                .build());
+            setupHappened = true;
+        }
     }
 
     private String obtainAccessToken(String username, String password) throws Exception {
