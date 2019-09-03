@@ -13,7 +13,6 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.stream.Collectors;
 
-
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
 
@@ -23,31 +22,32 @@ public class CustomUserDetailsService implements UserDetailsService {
         this.userService = userService;
     }
 
-    @Bean
-    public BCryptPasswordEncoder passwordEncoder(){
-        return new BCryptPasswordEncoder();
-    }
-
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         kn.solvro.papuaadmin.model.User user = userService.findUser(username);
 
-        List<GrantedAuthority> list =  AuthorityUtils.createAuthorityList(
-                user.getRoles()
-                        .stream()
-                        .map(r -> "ROLE_" + r.getName().toUpperCase())
-                        .collect(Collectors.toList())
-                        .toArray(new String[]{}));
+        List<GrantedAuthority> list = AuthorityUtils.createAuthorityList(
+            user.getRoles()
+                .stream()
+                .map(r -> "ROLE_" + r.getName().toUpperCase())
+                .collect(Collectors.toList())
+                .toArray(new String[] {})
+        );
 
         return User
-                .builder()
-                .username(user.getUsername())
-                .password(passwordEncoder().encode(user.getPassword()))
-                .authorities(list)
-                .accountExpired(user.isDeactivated())
-                .accountLocked(user.isDeactivated())
-                .credentialsExpired(user.isDeactivated())
-                .disabled(user.isDeactivated())
-                .build();
+            .builder()
+            .username(user.getUsername())
+            .password(passwordEncoder().encode(user.getPassword()))
+            .authorities(list)
+            .accountExpired(user.isDeactivated())
+            .accountLocked(user.isDeactivated())
+            .credentialsExpired(user.isDeactivated())
+            .disabled(user.isDeactivated())
+            .build();
+    }
+
+    @Bean
+    public BCryptPasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
     }
 }

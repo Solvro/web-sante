@@ -8,7 +8,7 @@ import org.springframework.context.event.ContextRefreshedEvent;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
+import java.util.List;
 
 @Component
 public class PapuaBootStrap implements ApplicationListener<ContextRefreshedEvent> {
@@ -27,22 +27,14 @@ public class PapuaBootStrap implements ApplicationListener<ContextRefreshedEvent
                 .username("admin")
                 .password("admin")
                 .deactivated(false)
-                .roles(new ArrayList<>(){
-                    {
-                        add(new Role("admin"));
-                    }
-                })
+                .roles(List.of(new Role("ADMIN")))
                 .build());
 
         userService.saveUser(User.builder()
                 .username("user")
                 .password("user")
                 .deactivated(false)
-                .roles(new ArrayList<>(){
-                    {
-                        add(new Role("user"));
-                    }
-                })
+                .roles(List.of(new Role("USER")))
                 .build());
     }
 }

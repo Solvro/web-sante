@@ -16,7 +16,6 @@ import org.springframework.security.oauth2.provider.token.store.InMemoryTokenSto
 @EnableAuthorizationServer
 public class AuthorizationServerConf extends AuthorizationServerConfigurerAdapter {
 
-
     private AuthenticationManager authenticationManager;
     private BCryptPasswordEncoder passwordEncoder;
 
@@ -25,35 +24,34 @@ public class AuthorizationServerConf extends AuthorizationServerConfigurerAdapte
         this.passwordEncoder = passwordEncoder;
     }
 
-    @Bean
-    public TokenStore tokenStore(){
-        return new InMemoryTokenStore();
-    }
-
     @Override
-    public void configure(AuthorizationServerSecurityConfigurer security) throws Exception {
+    public void configure(AuthorizationServerSecurityConfigurer security) {
         security.tokenKeyAccess("permitAll()")
-                .checkTokenAccess("isAuthenticated()")
-                .allowFormAuthenticationForClients();
+            .checkTokenAccess("isAuthenticated()")
+            .allowFormAuthenticationForClients();
     }
 
     @Override
     public void configure(ClientDetailsServiceConfigurer clients) throws Exception {
         clients.inMemory()
-                .withClient("test")
-                .secret(passwordEncoder.encode("secret"))
-                .accessTokenValiditySeconds(5000)
-                .refreshTokenValiditySeconds(20000)
-                .authorizedGrantTypes("refresh_token", "password", "authorization_code")
-                .scopes("read", "write")
-                .resourceIds("resource_id")
-                .redirectUris("http://localhost:8081/login");
+            .withClient("test")
+            .secret(passwordEncoder.encode("secret"))
+            .accessTokenValiditySeconds(5000)
+            .refreshTokenValiditySeconds(20000)
+            .authorizedGrantTypes("refresh_token", "password", "authorization_code")
+            .scopes("read", "write")
+            .resourceIds("resource_id")
+            .redirectUris("http://localhost:8081/login");
     }
 
     @Override
     public void configure(AuthorizationServerEndpointsConfigurer endpoints) throws Exception {
         endpoints.tokenStore(tokenStore())
-                .authenticationManager(authenticationManager);
+            .authenticationManager(authenticationManager);
     }
 
+    @Bean
+    public TokenStore tokenStore() {
+        return new InMemoryTokenStore();
+    }
 }

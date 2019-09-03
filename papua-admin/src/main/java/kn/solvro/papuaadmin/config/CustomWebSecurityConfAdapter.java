@@ -11,7 +11,6 @@ import org.springframework.security.config.annotation.web.configuration.WebSecur
 @Configuration
 public class CustomWebSecurityConfAdapter extends WebSecurityConfigurerAdapter {
 
-
     private CustomUserDetailsService customUserDetailsService;
 
     public CustomWebSecurityConfAdapter(CustomUserDetailsService customUserDetailsService) {

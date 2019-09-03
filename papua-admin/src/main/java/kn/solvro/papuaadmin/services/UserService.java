@@ -15,7 +15,9 @@ public class UserService {
     }
 
     public User findUser(String username){
-        return userRepository.findByUsername(username).orElseThrow(() -> new UsernameNotFoundException("There is not user with username: "+username));
+        return userRepository
+            .findByUsername(username)
+            .orElseThrow(() -> new UsernameNotFoundException("There is not user with username: " + username));
     }
 
     public void saveUser(User user){

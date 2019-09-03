@@ -15,23 +15,18 @@ public class ResourceServerConf extends ResourceServerConfigurerAdapter {
 
     @Override
     public void configure(HttpSecurity http) throws Exception {
-        http.authorizeRequests()
-                .antMatchers("/oauth/authorize", "/login", "/").permitAll()
-                .and()
-                .authorizeRequests().antMatchers("/user").access("hasRole('ROLE_USER')")
-                .and()
-                .authorizeRequests().antMatchers("/admin").access("hasRole('ROLE_ADMIN')")
-                .and()
-                .authorizeRequests()
-                .anyRequest()
-                .authenticated()
-                .and()
-                .exceptionHandling()
-                .authenticationEntryPoint(new LoginUrlAuthenticationEntryPoint("/login"));
+        http
+            .authorizeRequests()
+            .antMatchers("/oauth/authorize", "/login", "/").permitAll()
+            .antMatchers("/user").hasRole("USER")
+            .antMatchers("/admin").hasRole("ADMIN")
+            .anyRequest().authenticated()
+            .and()
+            .exceptionHandling().authenticationEntryPoint(new LoginUrlAuthenticationEntryPoint("/login"));
     }
 
     @Override
-    public void configure(ResourceServerSecurityConfigurer resources) throws Exception {
+    public void configure(ResourceServerSecurityConfigurer resources) {
         resources.resourceId(RESOURCE_ID).stateless(true);
     }
 }
