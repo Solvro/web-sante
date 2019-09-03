@@ -1,14 +1,15 @@
 package kn.solvro.papuaadmin.bootstrap;
 
-import kn.solvro.papuaadmin.model.Role;
-import kn.solvro.papuaadmin.model.User;
-import kn.solvro.papuaadmin.services.UserService;
 import org.springframework.context.ApplicationListener;
 import org.springframework.context.event.ContextRefreshedEvent;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+
+import kn.solvro.papuaadmin.model.Role;
+import kn.solvro.papuaadmin.model.User;
+import kn.solvro.papuaadmin.services.UserService;
 
 @Component
 public class PapuaBootStrap implements ApplicationListener<ContextRefreshedEvent> {
@@ -24,17 +25,17 @@ public class PapuaBootStrap implements ApplicationListener<ContextRefreshedEvent
     public void onApplicationEvent(ContextRefreshedEvent event) {
 
         userService.saveUser(User.builder()
-                .username("admin")
-                .password("admin")
-                .deactivated(false)
-                .roles(List.of(new Role("ADMIN")))
-                .build());
+            .username("admin")
+            .password("admin")
+            .deactivated(false)
+            .roles(List.of(new Role("ADMIN")))
+            .build());
 
         userService.saveUser(User.builder()
-                .username("user")
-                .password("user")
-                .deactivated(false)
-                .roles(List.of(new Role("USER")))
-                .build());
+            .username("user")
+            .password("user")
+            .deactivated(false)
+            .roles(List.of(new Role("USER")))
+            .build());
     }
 }

@@ -1,5 +1,6 @@
 package kn.solvro.papuaadmin.config;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.oauth2.config.annotation.web.configuration.EnableResourceServer;
@@ -11,7 +12,11 @@ import org.springframework.security.web.authentication.LoginUrlAuthenticationEnt
 @EnableResourceServer
 public class ResourceServerConf extends ResourceServerConfigurerAdapter {
 
-    private static final String RESOURCE_ID = "resource_id";
+    private final String resourceId;
+
+    public ResourceServerConf(@Value("${papua.resource-id}") String resourceId) {
+        this.resourceId = resourceId;
+    }
 
     @Override
     public void configure(HttpSecurity http) throws Exception {
@@ -27,6 +32,6 @@ public class ResourceServerConf extends ResourceServerConfigurerAdapter {
 
     @Override
     public void configure(ResourceServerSecurityConfigurer resources) {
-        resources.resourceId(RESOURCE_ID).stateless(true);
+        resources.resourceId(resourceId).stateless(true);
     }
 }

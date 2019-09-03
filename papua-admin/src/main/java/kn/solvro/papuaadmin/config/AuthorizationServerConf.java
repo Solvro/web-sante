@@ -1,5 +1,6 @@
 package kn.solvro.papuaadmin.config;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -16,12 +17,24 @@ import org.springframework.security.oauth2.provider.token.store.InMemoryTokenSto
 @EnableAuthorizationServer
 public class AuthorizationServerConf extends AuthorizationServerConfigurerAdapter {
 
-    private AuthenticationManager authenticationManager;
-    private BCryptPasswordEncoder passwordEncoder;
+    private final AuthenticationManager authenticationManager;
+    private final BCryptPasswordEncoder passwordEncoder;
+    private final String resourceId;
+    private final String clientId;
+    private final String clientSecret;
 
-    public AuthorizationServerConf(AuthenticationManager authenticationManager, BCryptPasswordEncoder passwordEncoder) {
+    public AuthorizationServerConf(
+        AuthenticationManager authenticationManager,
+        BCryptPasswordEncoder passwordEncoder,
+        @Value("${papua.resource-id}") String resourceId,
+        @Value("${papua.client.id}") String clientId,
+        @Value("${papua.client.secret}") String clientSecret
+    ) {
         this.authenticationManager = authenticationManager;
         this.passwordEncoder = passwordEncoder;
+        this.resourceId = resourceId;
+        this.clientId = clientId;
+        this.clientSecret = clientSecret;
     }
 
     @Override
@@ -34,14 +47,13 @@ public class AuthorizationServerConf extends AuthorizationServerConfigurerAdapte
     @Override
     public void configure(ClientDetailsServiceConfigurer clients) throws Exception {
         clients.inMemory()
-            .withClient("test")
-            .secret(passwordEncoder.encode("secret"))
+            .withClient(clientId)
+            .secret(passwordEncoder.encode(clientSecret))
             .accessTokenValiditySeconds(5000)
             .refreshTokenValiditySeconds(20000)
             .authorizedGrantTypes("refresh_token", "password", "authorization_code")
             .scopes("read", "write")
-            .resourceIds("resource_id")
-            .redirectUris("http://localhost:8081/login");
+            .resourceIds(resourceId);
     }
 
     @Override

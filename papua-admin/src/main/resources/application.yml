@@ -1,1 +1,5 @@
-
+papua:
+  resource-id: resource_id
+  client:
+    id: test
+    secret: secret
