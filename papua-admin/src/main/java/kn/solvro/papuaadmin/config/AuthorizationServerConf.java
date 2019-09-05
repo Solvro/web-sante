@@ -22,19 +22,25 @@ public class AuthorizationServerConf extends AuthorizationServerConfigurerAdapte
     private final String resourceId;
     private final String clientId;
     private final String clientSecret;
+    private final int accessTokenValidity;
+    private final int refreshTokenValidity;
 
     public AuthorizationServerConf(
         AuthenticationManager authenticationManager,
         BCryptPasswordEncoder passwordEncoder,
         @Value("${papua.resource-id}") String resourceId,
         @Value("${papua.client.id}") String clientId,
-        @Value("${papua.client.secret}") String clientSecret
+        @Value("${papua.client.secret}") String clientSecret,
+        @Value("${papua.client.access-token}") int accessTokenValidity,
+        @Value("${papua.client.refresh-token}") int refreshTokenValidity
     ) {
         this.authenticationManager = authenticationManager;
         this.passwordEncoder = passwordEncoder;
         this.resourceId = resourceId;
         this.clientId = clientId;
         this.clientSecret = clientSecret;
+        this.accessTokenValidity = accessTokenValidity;
+        this.refreshTokenValidity = refreshTokenValidity;
     }
 
     @Override
@@ -49,15 +55,15 @@ public class AuthorizationServerConf extends AuthorizationServerConfigurerAdapte
         clients.inMemory()
             .withClient(clientId)
             .secret(passwordEncoder.encode(clientSecret))
-            .accessTokenValiditySeconds(5000)
-            .refreshTokenValiditySeconds(20000)
-            .authorizedGrantTypes("refresh_token", "password", "authorization_code")
+            .accessTokenValiditySeconds(accessTokenValidity)
+            .refreshTokenValiditySeconds(refreshTokenValidity)
+            .authorizedGrantTypes("refresh_token", "password")
             .scopes("read", "write")
             .resourceIds(resourceId);
     }
 
     @Override
-    public void configure(AuthorizationServerEndpointsConfigurer endpoints) throws Exception {
+    public void configure(AuthorizationServerEndpointsConfigurer endpoints) {
         endpoints.tokenStore(tokenStore())
             .authenticationManager(authenticationManager);
     }
