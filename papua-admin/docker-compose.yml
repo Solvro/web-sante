@@ -1,0 +1,23 @@
+version: '3.7'
+
+services:
+  db:
+    image: mysql
+    restart: always
+    container_name: mysql_test
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root_papua
+      MYSQL_DATABASE: papua_test_db
+      MYSQL_USER: papua_user
+      MYSQL_PASSWORD: papua_user
+
+  web:
+    restart: always
+    build: .
+    container_name: papua_test
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
