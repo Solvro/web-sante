@@ -1,5 +1,6 @@
 package kn.solvro.papuaadmin.security
 
+import io.jsonwebtoken.Claims
 import io.jsonwebtoken.JwtException
 import io.jsonwebtoken.Jwts
 import io.jsonwebtoken.SignatureAlgorithm.HS256
@@ -9,6 +10,7 @@ import org.springframework.security.config.annotation.SecurityConfigurerAdapter
 import org.springframework.security.config.annotation.web.builders.HttpSecurity
 import org.springframework.security.core.Authentication
 import org.springframework.security.core.context.SecurityContextHolder
+import org.springframework.security.core.userdetails.UserDetails
 import org.springframework.security.core.userdetails.UserDetailsService
 import org.springframework.security.web.DefaultSecurityFilterChain
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter
@@ -21,28 +23,23 @@ import javax.servlet.ServletRequest
 import javax.servlet.ServletResponse
 import javax.servlet.http.HttpServletRequest
 
+typealias Token = String
+
 class JwtConfigurer(
     private val jwtTokenProvider: JwtTokenProvider
 ) : SecurityConfigurerAdapter<DefaultSecurityFilterChain, HttpSecurity>() {
     override fun configure(builder: HttpSecurity) =
-        JwtTokenFilter(jwtTokenProvider)
-            .let { builder.addFilterBefore(it, UsernamePasswordAuthenticationFilter::class.java) }
-            .let { Unit }
+        builder.addJwtFilter(JwtTokenFilter(jwtTokenProvider))
 }
 
 class JwtTokenFilter(
     private val jwtTokenProvider: JwtTokenProvider
 ) : GenericFilterBean() {
-    override fun doFilter(request: ServletRequest, response: ServletResponse, chain: FilterChain) {
+    override fun doFilter(request: ServletRequest, response: ServletResponse, chain: FilterChain) =
         request
-            .takeIf { it is HttpServletRequest }
-            ?.let { jwtTokenProvider.resolveToken(it as HttpServletRequest) }
-            ?.takeIf(jwtTokenProvider::validateToken)
-            ?.let(jwtTokenProvider::getAuthentication)
-            ?.let { SecurityContextHolder.getContext().authentication = it }
-
-        chain.doFilter(request, response)
-    }
+            .toAuthenticationWithProvider(jwtTokenProvider)
+            ?.setInContext()
+            .let { chain.doFilter(request, response) }
 }
 
 @Component
@@ -56,52 +53,32 @@ class JwtTokenProvider(
     private val secretKey: String = Base64.getEncoder()
         .encodeToString(secretKeyValue.toByteArray())
 
-    fun createToken(username: String, roles: List<String>): String =
+    fun createToken(username: String, roles: List<String>): Token =
         Jwts.claims()
             .setSubject(username)
-            .also { it.put("roles", roles) }
-            .let {
-                val now = Date()
-                val due = Date(now.time + expirationLength)
-                Jwts.builder()
-                    .setClaims(it)
-                    .setIssuedAt(now)
-                    .setExpiration(due)
-                    .signWith(HS256, secretKey)
-                    .compact()
-            }
+            .withRoles(roles)
+            .build(secretKey, expirationLength)
 
-    fun getAuthentication(token: String): Authentication {
-        val userDetails =
-            userDetailsService.loadUserByUsername(getUsername(token))
+    fun getAuthentication(token: Token): Authentication =
+        userDetailsService
+            .loadUserByUsername(getUsername(token))
+            .toAuthentication()
 
-        return UsernamePasswordAuthenticationToken(
-            userDetails,
-            "",
-            userDetails.authorities
-        )
-    }
-
-    fun getUsername(token: String): String =
+    fun getUsername(token: Token): String =
         Jwts.parser()
             .setSigningKey(secretKey)
             .parseClaimsJws(token)
             .body
             .subject
 
-    fun resolveToken(request: HttpServletRequest): String? =
+    fun resolveToken(request: HttpServletRequest): Token? =
         request.getHeader("Authorization")
-            ?.takeIf { it.startsWith("Bearer ") }
-            ?.let { it.substring(7, it.length) }
+            ?.filterIsBearer()
+            ?.toToken()
 
-    fun validateToken(token: String): Boolean =
+    fun validateToken(token: Token): Boolean =
         try {
-            Jwts.parser()
-                .setSigningKey(secretKey)
-                .parseClaimsJws(token)
-                .body
-                .expiration
-                .after(Date())
+            token.isValidWithKey(secretKey)
         } catch (e: Exception) {
             when (e) {
                 is JwtException             -> throw InvalidJwtAuthenticationException("Expired or invalid JWT token")
@@ -112,3 +89,51 @@ class JwtTokenProvider(
 }
 
 class InvalidJwtAuthenticationException(message: String) : RuntimeException(message)
+
+private fun Authentication.setInContext() {
+    SecurityContextHolder.getContext().authentication = this
+}
+
+private fun ServletRequest.filterIsHttpRequest() =
+    this.takeIf { this is HttpServletRequest }
+
+private fun ServletRequest.toAuthenticationWithProvider(jwtTokenProvider: JwtTokenProvider) =
+    this.filterIsHttpRequest()
+        ?.let { jwtTokenProvider.resolveToken(it as HttpServletRequest) }
+        ?.takeIf(jwtTokenProvider::validateToken)
+        ?.let(jwtTokenProvider::getAuthentication)
+
+private fun HttpSecurity.addJwtFilter(filter: JwtTokenFilter) {
+    this.addFilterBefore(filter, UsernamePasswordAuthenticationFilter::class.java)
+}
+
+private fun Claims.withRoles(roles: List<String>): Claims {
+    this.put("roles", roles)
+    return this
+}
+
+private fun UserDetails.toAuthentication() =
+    UsernamePasswordAuthenticationToken(this, "", this.authorities)
+
+private fun String.filterIsBearer() = this.takeIf { this.startsWith("Bearer ") }
+
+private fun String.toToken(): Token = this.substring(7, this.length)
+
+private fun Claims.build(secretKey: String, expirationLength: Long): Token {
+    val now = Date()
+    val due = Date(now.time + expirationLength)
+    return Jwts.builder()
+        .setClaims(this)
+        .setIssuedAt(now)
+        .setExpiration(due)
+        .signWith(HS256, secretKey)
+        .compact()
+}
+
+private fun Token.isValidWithKey(secretKey: String) =
+    Jwts.parser()
+        .setSigningKey(secretKey)
+        .parseClaimsJws(this)
+        .body
+        .expiration
+        .after(Date())

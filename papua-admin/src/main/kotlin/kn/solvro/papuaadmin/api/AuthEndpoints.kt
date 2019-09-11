@@ -27,7 +27,6 @@ class AuthEndpoints(
         @RequestBody authenticationRequest: AuthenticationRequest
     ): TokenResponse =
         authenticationRequest
-            .also { logger.debug("hir") }
             .let { UsernamePasswordAuthenticationToken(it.username, it.password) }
             .let { authenticationManager.authenticate(it) }
             .let { authenticationRequest.username }
