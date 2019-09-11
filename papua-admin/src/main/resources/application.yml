@@ -1,7 +1,15 @@
-papua:
-  resource-id: resource_id
-  client:
-    id: test
-    secret: secret
-    access-token: 5000
-    refresh-token: 20000
+spring:
+  datasource:
+    url: jdbc:mariadb://localhost:3306/test
+    username: root
+    password: root
+    driver-class-name: org.mariadb.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+security:
+  jwt:
+    token:
+      secret-key: secret
+      expire-length: 3600000
