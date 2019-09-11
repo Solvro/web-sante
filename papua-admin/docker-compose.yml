@@ -15,7 +15,9 @@ services:
 
   web:
     restart: always
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
     container_name: papua_test
     ports:
       - "8080:8080"
