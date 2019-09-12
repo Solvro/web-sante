@@ -25,7 +25,9 @@ build:
 test:
   image: gradle:jdk11
   stage: test
-  script: gradle check
+  script:
+    - docker-compose up
+    - gradle check
   cache:
     key: "$CI_COMMIT_REF_NAME"
     policy: pull

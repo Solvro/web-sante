@@ -4,22 +4,22 @@ services:
   db:
     image: mysql
     restart: always
-    container_name: mysql_test
+    container_name: papua_mysql
     ports:
       - "3306:3306"
     environment:
-      MYSQL_ROOT_PASSWORD: root_papua
-      MYSQL_DATABASE: papua_test_db
+      MYSQL_ROOT_PASSWORD: papua_root_pass
+      MYSQL_DATABASE: papua_admin_db
       MYSQL_USER: papua_user
-      MYSQL_PASSWORD: papua_user
+      MYSQL_PASSWORD: papua_user_pass
 
   web:
     restart: always
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: papua_test
+    container_name: papua_admin
+    links:
+      - db
     ports:
       - "8080:8080"
-    depends_on:
-      - db
