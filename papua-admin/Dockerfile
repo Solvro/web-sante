@@ -1,6 +1,14 @@
-FROM openjdk:11
-ARG DEPENDENCY=build/libs
-ADD ${DEPENDENCY}/papua-admin-0.0.1-SNAPSHOT.jar app.jar
-ENV SPRING_PROFILES_ACTIVE prod
+FROM gradle:5.6.2-jdk11 AS build
+COPY --chown=gradle:gradle . /home/gradle/src
+WORKDIR /home/gradle/src
+RUN gradle build --no-daemon -x test
+RUN ls build/libs/
+FROM openjdk:11-jre-slim
+
 EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "/app.jar"]
+
+RUN mkdir /app
+
+COPY --from=build /home/gradle/src/build/libs/*.jar /app/app.jar
+
+ENTRYPOINT ["java", "-jar","/app/app.jar"]
