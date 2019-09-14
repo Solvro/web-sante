@@ -4,8 +4,6 @@ import SignIn from "./components/signin.component";
 const App: React.FC = () => {
   const [authorization, setAuthorization] = useState<Authorization | undefined>(undefined);
 
-  console.log(authorization);
-
   return (
     <div>
       { !!authorization ? (
