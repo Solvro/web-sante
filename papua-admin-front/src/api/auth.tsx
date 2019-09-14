@@ -4,6 +4,9 @@ export const obtainAccessToken = async (body: AuthorizationRequest): Promise<Aut
     body: JSON.stringify(body),
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' }
   });
+  if (res.status !== 200) {
+    return new Promise(() => null)
+  }
   return await res.json() as AuthorizationResponse;
 };
 
@@ -13,6 +16,6 @@ export interface AuthorizationRequest {
 }
 
 export interface AuthorizationResponse {
-  access_token: string;
-  name: string;
+  accessToken: string;
+  username: string;
 }

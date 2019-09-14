@@ -1,44 +1,25 @@
-import React, { FormEvent, useState } from 'react';
-import { AuthorizationRequest, obtainAccessToken } from "./api/auth";
+import React, { useState } from 'react';
+import SignIn from "./components/signin.component";
 
 const App: React.FC = () => {
-  const initialCredentials = { username: '', password: '' };
-  const [userCredentials, setUserCredentials] = useState<AuthorizationRequest>(initialCredentials);
+  const [authorization, setAuthorization] = useState<Authorization | undefined>(undefined);
 
-  const onUsernameChange = (username: string) => setUserCredentials({ ...userCredentials, username });
-  const onPasswordChange = (password: string) => setUserCredentials({ ...userCredentials, password });
-
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    console.log(`${ userCredentials }`);
-    console.log(await obtainAccessToken(userCredentials))
-  };
+  console.log(authorization);
 
   return (
     <div>
-      <form onSubmit={ handleSubmit }>
-        <label>
-          Username:
-          <input
-            type="text"
-            value={ userCredentials.username }
-            onChange={ e => onUsernameChange(e.target.value) }
-          />
-        </label>
-        <br/>
-        <label>
-          Password:
-          <input
-            type="password"
-            value={ userCredentials.password }
-            onChange={ e => onPasswordChange(e.target.value) }
-          />
-        </label>
-        <br/>
-        <input type="submit" value="Sing in"/>
-      </form>
+      { !!authorization ? (
+        <div>Loged in as: { authorization.username }</div>
+      ) : (
+        <SignIn onSignIn={setAuthorization} />
+      ) }
     </div>
   );
 };
 
 export default App;
+
+export interface Authorization {
+  accessToken: string;
+  username: string;
+}
