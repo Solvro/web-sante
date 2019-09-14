@@ -1,26 +1,44 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import React, { FormEvent, useState } from 'react';
+import { AuthorizationRequest, obtainAccessToken } from "./api/auth";
 
 const App: React.FC = () => {
+  const initialCredentials = { username: '', password: '' };
+  const [userCredentials, setUserCredentials] = useState<AuthorizationRequest>(initialCredentials);
+
+  const onUsernameChange = (username: string) => setUserCredentials({ ...userCredentials, username });
+  const onPasswordChange = (password: string) => setUserCredentials({ ...userCredentials, password });
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    console.log(`${ userCredentials }`);
+    console.log(await obtainAccessToken(userCredentials))
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <form onSubmit={ handleSubmit }>
+        <label>
+          Username:
+          <input
+            type="text"
+            value={ userCredentials.username }
+            onChange={ e => onUsernameChange(e.target.value) }
+          />
+        </label>
+        <br/>
+        <label>
+          Password:
+          <input
+            type="password"
+            value={ userCredentials.password }
+            onChange={ e => onPasswordChange(e.target.value) }
+          />
+        </label>
+        <br/>
+        <input type="submit" value="Sing in"/>
+      </form>
     </div>
   );
-}
+};
 
 export default App;
