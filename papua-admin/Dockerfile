@@ -6,4 +6,4 @@ RUN gradle build assemble --no-daemon -x test
 FROM openjdk:11-jre-slim
 COPY --from=build /home/gradle/src/build/libs/*.jar app.jar
 EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "/app.jar"]
+ENTRYPOINT ["java", "-jar", "/app.jar", "--spring.profiles.active=prod"]
