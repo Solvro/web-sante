@@ -26,13 +26,7 @@ test:
   image: gradle:jdk11
   stage: test
   script:
-    - apt-get update -qq
-    - apt-get install -y -qq sshpass
-    - mkdir ~/.ssh
-    - echo "StrictHostKeyChecking no" >> ~/.ssh/config
-    - export SSHPASS=$USER_PASS
-    - sshpass -e ssh $USER@$HOST "docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY"
-    - sshpass -e ssh $USER@$HOST "docker-compose up -d"
+    - gradle check
   cache:
     key: "$CI_COMMIT_REF_NAME"
     policy: pull
@@ -47,8 +41,8 @@ test:
     - docker:dind
   script:
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-    - docker build -t $CI_REGISTRY/solvro/papua/papua-admin .
-    - docker push $CI_REGISTRY/solvro/papua/papua-admin
+    - docker build -t $CI_REGISTRY/solvro/papua/papua-admin:$CI_COMMIT_REF_NAME .
+    - docker push $CI_REGISTRY/solvro/papua/papua-admin:$CI_COMMIT_REF_NAME
   cache:
     key: "$CI_COMMIT_REF_NAME"
     policy: pull
@@ -79,7 +73,7 @@ publish_branch:
     - sshpass -e scp .env $USER@$HOST:.
     - sshpass -e ssh $USER@$HOST "docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY"
     - sshpass -e ssh $USER@$HOST "docker-compose rm -fsv web"
-    - sshpass -e ssh $USER@$HOST "docker image rm $CI_REGISTRY/solvro/papua/papua-admin"
+    - sshpass -e ssh $USER@$HOST "docker image rm $CI_REGISTRY/solvro/papua/papua-admin:$CI_COMMIT_REF_NAME"
     - sshpass -e ssh $USER@$HOST "docker-compose up -d"
   environment:
     name: test
