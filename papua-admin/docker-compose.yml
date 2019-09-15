@@ -12,7 +12,7 @@ services:
 
   web:
     restart: always
-    image: registry.gitlab.com/solvro/papua/papua-admin
+    image: registry.gitlab.com/solvro/papua/papua-admin:master
     container_name: papua-admin
     environment:
       - "SPRING_PROFILES_ACTIVE=prod"
