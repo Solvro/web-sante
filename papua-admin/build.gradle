@@ -1,3 +1,5 @@
+import org.springframework.boot.gradle.tasks.run.BootRun
+
 plugins {
 	id 'org.springframework.boot' version '2.1.7.RELEASE'
 	id 'io.spring.dependency-management' version '1.0.8.RELEASE'
@@ -55,4 +57,13 @@ dockerRun {
 	name 'papua-admin'
 	image 'papua-admin'
 	ports '8080:8080'
+}
+
+task bootRunDev(type: BootRun, dependsOn: 'build') {
+	group = 'kn.solvro'
+	doFirst() {
+		main = bootJar.mainClassName
+		classpath = sourceSets.main.runtimeClasspath
+		systemProperty 'spring.profiles.active', 'dev'
+	}
 }

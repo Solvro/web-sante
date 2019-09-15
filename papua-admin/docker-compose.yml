@@ -7,18 +7,15 @@ services:
     container_name: papua_mysql
     ports:
       - "3306:3306"
-    environment:
-      MYSQL_ROOT_PASSWORD: papua_root_pass
-      MYSQL_DATABASE: papua_admin_db
-      MYSQL_USER: papua_user
-      MYSQL_PASSWORD: papua_user_pass
+    env_file:
+      - .env
 
   web:
     restart: always
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: papua_admin
+    image: registry.gitlab.com/solvro/papua/papua-admin
+    container_name: papua-admin
+    environment:
+      - "SPRING_PROFILES_ACTIVE=prod"
     links:
       - db
     ports:
