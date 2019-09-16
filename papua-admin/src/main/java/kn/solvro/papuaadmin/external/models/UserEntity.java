@@ -18,6 +18,7 @@ import javax.persistence.Id;
 import javax.persistence.Table;
 
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Wither;
@@ -27,12 +28,18 @@ import lombok.experimental.Wither;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
+@Builder
 public class UserEntity implements UserDetails {
     @Id
     @GeneratedValue(strategy = AUTO)
     private Long id = 0L;
     private String username;
+    private String firstName;
+    private String lastName;
+    @Wither
     private String password;
+    @Wither
+    private boolean isDeactivated;
     @ElementCollection(fetch = EAGER)
     @Wither
     private List<String> roles;
