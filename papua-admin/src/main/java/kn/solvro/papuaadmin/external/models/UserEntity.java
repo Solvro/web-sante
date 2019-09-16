@@ -40,7 +40,7 @@ public class UserEntity implements UserDetails {
     @Wither
     private String password;
     @Wither
-    private boolean isDeactivated;
+    private boolean deactivated;
     @ElementCollection(fetch = EAGER)
     @Wither
     private List<String> roles;
@@ -75,6 +75,6 @@ public class UserEntity implements UserDetails {
 
     @Override
     public boolean isEnabled() {
-        return true;
+        return !deactivated;
     }
 }
