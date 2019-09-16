@@ -1,5 +1,5 @@
 export const obtainAccessToken = async (body: AuthorizationRequest): Promise<AuthorizationResponse> => {
-  const res = await fetch('http://localhost:8080/auth/signin', {
+  const res = await fetch('/auth/signin', {
     method: 'post',
     body: JSON.stringify(body),
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' }

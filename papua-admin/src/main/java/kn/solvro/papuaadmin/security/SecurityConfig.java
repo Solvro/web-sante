@@ -27,6 +27,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
             .sessionManagement().sessionCreationPolicy(STATELESS)
             .and()
             .authorizeRequests()
+                .antMatchers("/", "/static/**").permitAll()
                 .antMatchers("/auth/signin/**").permitAll()
                 .anyRequest().authenticated()
             .and()
