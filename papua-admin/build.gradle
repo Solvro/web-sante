@@ -42,7 +42,19 @@ dependencies {
 	runtimeOnly 'mysql:mysql-connector-java'
 }
 
+node {
+	download = true
+	workDir = file("${project.buildDir}/nodejs")
+	npmWorkDir = file("${project.buildDir}/npm")
+}
+
+task appYarnInstall(type: YarnTask) {
+	workingDir = file("${project.projectDir}/../papua-admin-front")
+	args = ['install']
+}
+
 task appYarnBuild(type: YarnTask) {
+	dependsOn('appYarnInstall')
 	workingDir = file("${project.projectDir}/../papua-admin-front")
 	args = ['run', 'build']
 }
