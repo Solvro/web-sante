@@ -31,6 +31,7 @@ import lombok.experimental.Wither;
 @Builder
 public class UserEntity implements UserDetails {
     @Id
+    @Builder.Default
     @GeneratedValue(strategy = AUTO)
     private Long id = 0L;
     private String username;
