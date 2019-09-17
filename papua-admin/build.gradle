@@ -49,25 +49,25 @@ node {
 }
 
 task appYarnInstall(type: YarnTask) {
-	workingDir = file("${project.projectDir}/../papua-admin-front")
+	workingDir = file("${project.projectDir}/papua-admin-front")
 	args = ['install']
 }
 
 task appYarnBuild(type: YarnTask) {
 	dependsOn('appYarnInstall')
-	workingDir = file("${project.projectDir}/../papua-admin-front")
+	workingDir = file("${project.projectDir}/papua-admin-front")
 	args = ['run', 'build']
 }
 
 task copyFrontendTemplate(type: Copy) {
 	dependsOn('appYarnBuild')
-	from("${project.projectDir}/../papua-admin-front/build/index.html")
+	from("${project.projectDir}/papua-admin-front/build/index.html")
 	into("build/resources/main/templates")
 }
 
 task copyFrontendStatic(type: Copy) {
 	dependsOn('copyFrontendTemplate')
-	from("${project.projectDir}/../papua-admin-front/build")
+	from("${project.projectDir}/papua-admin-front/build")
 	into("build/resources/main/static/")
 }
 
