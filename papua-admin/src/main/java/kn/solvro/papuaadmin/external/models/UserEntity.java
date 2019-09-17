@@ -11,6 +11,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import javax.persistence.Column;
 import javax.persistence.ElementCollection;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -43,6 +44,7 @@ public class UserEntity implements UserDetails {
     private boolean deactivated;
     @ElementCollection(fetch = EAGER)
     @Wither
+    @Column(name = "user_roles")
     private List<String> roles;
 
     public UserEntity(String username, String password, List<String> roles) {

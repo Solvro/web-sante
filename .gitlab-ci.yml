@@ -70,7 +70,6 @@ publish_branch:
     - echo "StrictHostKeyChecking no" >> ~/.ssh/config
     - export SSHPASS=$USER_PASS
     - sshpass -e scp docker-compose.yml $USER@$HOST:.
-    - sshpass -e scp .env $USER@$HOST:.
     - sshpass -e ssh $USER@$HOST "docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY"
     - sshpass -e ssh $USER@$HOST "docker-compose rm -fsv web"
     - sshpass -e ssh $USER@$HOST "docker image rm $CI_REGISTRY/solvro/papua/papua-admin:$CI_COMMIT_REF_NAME"
