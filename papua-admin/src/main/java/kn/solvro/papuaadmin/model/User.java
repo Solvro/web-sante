@@ -2,12 +2,7 @@ package kn.solvro.papuaadmin.model;
 
 import java.util.List;
 
-import javax.persistence.ElementCollection;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
+import javax.persistence.*;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -17,6 +12,7 @@ import lombok.ToString;
 import lombok.experimental.Wither;
 
 @Entity
+@Table(name = "user_table")
 @Getter
 @ToString
 @NoArgsConstructor
@@ -36,5 +32,6 @@ public class User {
     private boolean deactivated;
     @Wither
     @ElementCollection(fetch = FetchType.EAGER)
+    @Column(name = "user_roles")
     private List<String> roles;
 }
