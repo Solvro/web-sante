@@ -72,8 +72,7 @@ publish_branch:
     - sshpass -e scp docker-compose.yml $USER@$HOST:.
     - sshpass -e ssh $USER@$HOST "docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY"
     - sshpass -e ssh $USER@$HOST "docker-compose rm -fsv web"
-    - sshpass -e ssh $USER@$HOST "export CI_COMMIT_REF_NAME=$CI_COMMIT_REF_NAME"
-    - sshpass -e ssh $USER@$HOST "docker-compose up -d"
+    - sshpass -e ssh $USER@$HOST "docker-compose up -d -e CI_COMMIT_REF_NAME=$CI_COMMIT_REF_NAME"
   environment:
     name: test
     url: http://$HOST:8080
