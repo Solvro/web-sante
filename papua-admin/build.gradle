@@ -59,19 +59,13 @@ task appYarnBuild(type: YarnTask) {
 	args = ['run', 'build']
 }
 
-task copyFrontendTemplate(type: Copy) {
+task copyFrontend(type: Copy) {
 	dependsOn('appYarnBuild')
-	from("${project.projectDir}/papua-admin-front/build/index.html")
-	into("build/resources/main/templates")
-}
-
-task copyFrontendStatic(type: Copy) {
-	dependsOn('copyFrontendTemplate')
 	from("${project.projectDir}/papua-admin-front/build")
 	into("build/resources/main/static/")
 }
 
-compileJava.dependsOn('copyFrontendStatic')
+compileJava.dependsOn('copyFrontend')
 
 task bootRunDev(type: BootRun, dependsOn: 'build') {
 	group = 'kn.solvro'
