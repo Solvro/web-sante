@@ -1,0 +1,22 @@
+version: '3.7'
+
+services:
+  db:
+    image: mysql
+    restart: always
+    container_name: papua_mysql
+    ports:
+      - "3306:3306"
+    env_file:
+      - .env
+
+  web:
+    restart: always
+    image: registry.gitlab.com/solvro/papua/papua-admin:master
+    container_name: papua-admin
+    environment:
+      - "SPRING_PROFILES_ACTIVE=prod"
+    links:
+      - db
+    ports:
+      - "8080:8080"
