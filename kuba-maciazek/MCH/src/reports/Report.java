@@ -1,159 +1,130 @@
 package reports;
 
-import models.Pair;
+import database.AdministrationLevelModels.*;
+import database.LimeSurveyDatasource;
+import database.Month;
+import database.Year;
+import reports.report_elements.*;
 
 import java.util.ArrayList;
 
 public abstract class Report implements ReportInterface{
-    private String reportTitle;
+    protected Header header;
+    protected Vizualization vizualization;
+    protected GeneralStatistics generalStatistics;
+    protected TargetPopulation targetPopulation;
+    protected Goals goals;
+    protected NeedsAssesment needsAssesment;
+    protected Graph graph;
 
-    private String region;
-    private String province;
-    private String district;
-    private String llg;
-    private String ward;
-    private String censusUnit;
-    private String cluster;
-
-    private String visualizationLevel;
-    private String visualizationPath;
-
-    private String year;
-    private String month;
-
-    private ArrayList<String> generalStatistics;
-    private ArrayList<Pair> targetPopulation;
-
-    private ArrayList<String> goals;
-
-    private String assessmentTitle;
+    /*private String assessmentTitle;
     private ArrayList<Pair> AssessmentList;
 
     private String graph1Path;
-    private String graph2Path;
-
-    //TODO: associated reports
-    //TODO: printable lists
-
-    public Report(String reportTitle, String region, String province, String district, String llg, String ward,
-                  String censusUnit, String cluster, String visualizationLevel, String visualizationPath, String year,
-                  String month, ArrayList<String> generalStatistics, ArrayList<Pair> targetPopulation, ArrayList<String> goals,
-                  String assessmentTitle, ArrayList<Pair> assessmentList, String graph1Path, String graph2Path) {
-        this.reportTitle = reportTitle;
-        this.region = region;
-        this.province = province;
-        this.district = district;
-        this.llg = llg;
-        this.ward = ward;
-        this.censusUnit = censusUnit;
-        this.cluster = cluster;
-        this.visualizationLevel = visualizationLevel;
-        this.visualizationPath = visualizationPath;
-        this.year = year;
-        this.month = month;
-        this.generalStatistics = generalStatistics;
-        this.targetPopulation = targetPopulation;
-        this.goals = goals;
-        this.assessmentTitle = assessmentTitle;
-        AssessmentList = assessmentList;
-        this.graph1Path = graph1Path;
-        this.graph2Path = graph2Path;
-    }
-
-    public Report() {
-        this("missing", "missing", "missing", "missing", "missing", "missing",
-                "missing", "missing", "missing", "missing", "missing",
-                "missing", null, null, null,
-                "missing", null, "missing", "missing");
-    }
-
+    private String graph2Path;*/
 
     @Override
     public String getReportTitle() {
-        return reportTitle;
+        return header.getTitle();
     }
 
     @Override
     public String getRegion() {
-        return region;
+        return header.getRegion().toString();
     }
 
     @Override
     public String getProvince() {
-        return province;
+        return header.getProvince().toString();
     }
 
     @Override
     public String getDistrict() {
-        return district;
+        return header.getDistrict().toString();
     }
 
     @Override
     public String getLlg() {
-        return llg;
+        return header.getLlg().toString();
     }
 
     @Override
     public String getWard() {
-        return ward;
+        return header.getWard().toString();
     }
 
     @Override
     public String getCensusUnit() {
-        return censusUnit;
+        return header.getCensusUnit().toString();
     }
 
+    //ToDo: Add cluster
     @Override
     public String getCluster() {
-        return cluster;
-    }
-
-    @Override
-    public String getVisualizationLevel() {
-        return visualizationLevel;
-    }
-
-    @Override
-    public String getVisualizationPath() {
-        return visualizationPath;
+        return "ToDo: Add cluster";
     }
 
     @Override
     public String getYear() {
-        return year;
+        return header.getYear().toString();
     }
 
     @Override
     public String getMonth() {
-        return month;
+        return header.getMonth().toString();
     }
 
     @Override
-    public ArrayList<String> getGeneralStatistics() {
-        return generalStatistics;
+    public String getVisualizationLevel() {
+        return vizualization.getVizualizationLevel();
     }
 
     @Override
-    public ArrayList<Pair> getTargetPopulation() {
-        return targetPopulation;
+    public String getVisualizationImage() {
+        return vizualization.getVizualizationImage();
     }
 
     @Override
-    public ArrayList<String> getGoals() {
-        return goals;
+    public ArrayList<GeneralStatistics.GeneralStatistic> getGeneralStatistics() {
+        return generalStatistics.getGeneralStatistics();
+    }
+
+    @Override
+    public ArrayList<TargetPopulation.PopulationTarget> getTargetPopulation() {
+        return targetPopulation.getTargetPopulation();
     }
 
     @Override
     public String getAssessmentTitle() {
-        return assessmentTitle;
+        return needsAssesment.getTitle();
     }
 
     @Override
-    public ArrayList<Pair> getAssessmentList() {
-        return AssessmentList;
+    public String getGeneralTarget() {
+        return needsAssesment.getGeneralTarget();
     }
 
     @Override
+    public ArrayList<NeedsAssesment.Need> getAssessmentList() {
+        return needsAssesment.getNeeds();
+    }
+
+    @Override
+    public ArrayList<String> getGoals() {
+        return goals.getGoals();
+    }
+
+    @Override
+    public String getGraphTitle() {
+        return graph.getTitle();
+    }
+
+    @Override
+    public ArrayList<Graph.Series> getGraphSeries() {
+        return graph.getSeries();
+    }
+
+    /*@Override
     public String getGraph1Path() {
         return graph1Path;
     }
@@ -213,5 +184,22 @@ public abstract class Report implements ReportInterface{
     @Override
     public void setAssesment(String assessmentTitle, ArrayList<Pair> assessmentList) {
 
+    }*/
+
+    //ToDo: Add cluster and vizualization level
+    public void fillReport(String title, Region region, Province province, District district, LLG llg, Ward ward,
+                           CensusUnit censusUnit, Year year, Month month) throws Exception{
+        System.out.println("Report.fillreport");
+
+        this.header = new Header(title, region, province, district, llg, ward, censusUnit, year, month);
+
+        /*Vizualization vizualization;*/
+
+        generalStatistics = LimeSurveyDatasource.getGeneralStatistics(province, district, llg, ward, censusUnit, year, month);
+    }
+
+    @Override
+    public String toString() {
+        return "\n" + header.toString() + "\n" + generalStatistics.toString() + "\n" + needsAssesment.toString();
     }
 }

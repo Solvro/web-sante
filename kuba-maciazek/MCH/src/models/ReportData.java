@@ -3,7 +3,7 @@ package models;
 import java.util.ArrayList;
 
 public abstract class ReportData {
-    private int population;
+   /* private int population;
     private double area;
     private int households;
     private String Month;
@@ -62,5 +62,5 @@ public abstract class ReportData {
 
     public void setAssessmentList(ArrayList<Integer> assessmentList) {
         this.assessmentList = assessmentList;
-    }
+    }*/
 }

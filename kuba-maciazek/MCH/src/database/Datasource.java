@@ -12,7 +12,8 @@ public class Datasource {
     public static final String DB_NAME = "limesurvey";
     public static final String CONNECTION_STRING = "jdbc:mysql://localhost:3306/" + DB_NAME + "?serverTimezone=UTC";
 
-    protected static Connection connection = null;
+    //ToDo: switch to protected
+    public static Connection connection = null;
 
     public static boolean openConnection() {
         try {

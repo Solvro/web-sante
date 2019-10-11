@@ -1,15 +1,20 @@
 package reports.reports_classes;
 
-import models.Pair;
+import database.AdministrationLevelModels.*;
+import database.Month;
+import database.Year;
+import database.report_queries.R1_VitaminA_Deworming_Queries;
 import reports.Report1;
 
-import java.util.ArrayList;
-
 public class R1_VitaminA_Deworming extends Report1 {
-    public R1_VitaminA_Deworming(String reportTitle, String region, String province, String district, String llg, String ward, String censusUnit, String cluster, String visualizationLevel, String visualizationPath, String year, String month, ArrayList<String> generalStatistics, ArrayList<Pair> targetPopulation, ArrayList<String> goals, String assessmentTitle, ArrayList<Pair> assessmentList, String graph1Path, String graph2Path) {
-        super(reportTitle, region, province, district, llg, ward, censusUnit, cluster, visualizationLevel, visualizationPath, year, month, generalStatistics, targetPopulation, goals, assessmentTitle, assessmentList, graph1Path, graph2Path);
-    }
+    @Override
+    public void fillReport(String title, Region region, Province province, District district, LLG llg, Ward ward,
+                           CensusUnit censusUnit, Year year, Month month) throws Exception{
+        super.fillReport(title, region, province, district, llg, ward, censusUnit, year, month);
+        needsAssesment = R1_VitaminA_Deworming_Queries.getNeedsAssesment(province, district, llg, ward, censusUnit, year, month);
+        graph = R1_VitaminA_Deworming_Queries.getGraphData(province, district, llg, ward, censusUnit, year);
 
-    public R1_VitaminA_Deworming() {
+        /*TargetPopulation targetPopulation;
+        Goals goals;*/
     }
 }

@@ -1,7 +1,6 @@
 package database;
 
 import database.AdministrationLevelModels.*;
-import models.Pair;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;

@@ -1,6 +1,8 @@
 package database;
 
+import database.AdministrationLevelModels.*;
 import models.ReportDataT1;
+import reports.report_elements.GeneralStatistics;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -9,11 +11,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class LimeSurveyDatasource {
-    private static final String SCHEMA_LIMESURVEY = "limesurvey";
 
-    private static final String TABLE_ANSWERS = SCHEMA_LIMESURVEY + "." + "lime_survey_841669";
-    private static final String TABLE_PREDEFINED_ASWERS = SCHEMA_LIMESURVEY + "." + "lime_answers";
-    private static final String TABLE_MONTHS = SCHEMA_LIMESURVEY + "." + "lime_labels";
+    protected static final String SCHEMA_LIMESURVEY = "limesurvey";
+
+    protected static final String TABLE_ANSWERS = SCHEMA_LIMESURVEY + "." + "lime_survey_841669";
+    protected static final String TABLE_PREDEFINED_ASWERS = SCHEMA_LIMESURVEY + "." + "lime_answers";
+    protected static final String TABLE_MONTHS = SCHEMA_LIMESURVEY + "." + "lime_labels";
 
     public static final String COLUMN_CODE = "code";
     public static final String COLUMN_TITLE = "title";
@@ -24,10 +27,10 @@ public class LimeSurveyDatasource {
     public static final String COLUMN_LASTPAGE = "lastpage";
     public static final String COLUMN_STARTLANGUAGE = "startlanguage";
     public static final String COLUMN_SEED = "seed";
-    public static final String COLUMN_IDD000 = "841669X81X1288";
-    public static final String COLUMN_IDD001 = "841669X81X1036";
-    public static final String COLUMN_IDD002 = "841669X81X1287";
-    public static final String COLUMN_IDD003 = "841669X81X1037";
+    public static final String COLUMN_IDD000 = "841669X81X1288";    //year
+    public static final String COLUMN_IDD001 = "841669X81X1036";    //month
+    public static final String COLUMN_IDD002 = "841669X81X1287";    //geocode
+    public static final String COLUMN_IDD003 = "841669X81X1037";    //household code
     public static final String COLUMN_IDD004 = "841669X81X1038";
     public static final String COLUMN_HHH001 = "841669X80X1039";
     public static final String COLUMN_HHH002 = "841669X80X1040";
@@ -278,8 +281,49 @@ public class LimeSurveyDatasource {
     public static final String COLUMN_EEI215 = "841669X98X1285";
     public static final String COLUMN_EEI216 = "841669X98X1286";
 
+    //ToDo: Add cluster
+    public static GeneralStatistics getGeneralStatistics(Province province, District district, LLG llg, Ward ward,
+                                                  CensusUnit censusUnit, Year year, Month month) throws Exception{
+        String geoCodeFilter = getGeoCodeFilter(province, district, llg, ward, censusUnit);
+        System.out.println("LimeSurveyDatatsource.getGeneralStatistics.geoCodeFilter: " + geoCodeFilter);
+        System.out.println("SELECT COUNT(" + COLUMN_IDD000 + "), SUM(" + COLUMN_ETO177 +") FROM " +
+                TABLE_ANSWERS + " WHERE " + COLUMN_IDD000 + " LIKE \"" + year.getCode() + "\" AND " + COLUMN_IDD001 +
+                " LIKE \"" + month.getCode() + "\" AND " + COLUMN_IDD002 + " LIKE \"" +
+                geoCodeFilter + "\" GROUP BY " + COLUMN_IDD001);
 
-    public static String getGeocodeFilter(String provCode, String disCode, String llgCode, String wardCode, String censusCode) {
+        try (Statement statement = Datasource.connection.createStatement();
+             ResultSet results = statement.executeQuery("SELECT COUNT(" + COLUMN_IDD000 + "), SUM(" + COLUMN_ETO177 +") FROM " +
+                     TABLE_ANSWERS + " WHERE " + COLUMN_IDD000 + " LIKE \"" + year.getCode() + "\" AND " + COLUMN_IDD001 +
+                     " LIKE \"" + month.getCode() + "\" AND " + COLUMN_IDD002 + " LIKE \"" +
+                     geoCodeFilter + "\"")) { /*GROUP BY " + COLUMN_IDD001)) {*/
+            GeneralStatistics statistics;
+            if (results.next()) {
+                int households = results.getInt(1);
+                double population = results.getInt(2);
+                statistics = new GeneralStatistics(Double.toString(population) , "unknown",
+                        Integer.toString(households));
+            } else {
+                throw new Exception("General statisctics not found!");
+            }
+            return statistics;
+        } catch (SQLException exception) {
+            throw exception;
+        }
+    }
+
+
+
+    protected static String getGeoCodeFilter(Province province, District district, LLG llg, Ward ward, CensusUnit censusUnit) {
+        return province.getId() + "." + district.getDistrictCode() + "." + llg.getLlgCode() + "." + ward.getWardCode() +
+                "." + censusUnit.getCensusCode();
+    }
+
+
+
+
+
+
+   /* public static String getGeocodeFilter(String provCode, String disCode, String llgCode, String wardCode, String censusCode) {
         return buildCode(provCode, 2) + "." + buildCode(disCode, 2) + "." + buildCode(llgCode, 2) +
                 "." + buildCode(wardCode, 2) + "." + buildCode(censusCode, 3);
     }
@@ -292,7 +336,7 @@ public class LimeSurveyDatasource {
         return codeBuilder.toString();
     }
 
-    /*public class Answers<T> {
+    *//*public class Answers<T> {
         public List<T> getAnswers(String geoCodeFilter, String clusterFilter, String target) throws SQLException{
             //TODO: generate answers
             try (Statement statement = Datasource.connection.createStatement();
@@ -306,11 +350,17 @@ public class LimeSurveyDatasource {
 
             return null;
         }
-    }*/
+    }*//*
 
     //TODO: Add the quering only households that agreed on assesment?
     public static ArrayList<ReportDataT1> getRDImmMeaslesRubela(Year year, Month month, String geoCodeFilter,
                                                                 String clusterFilter) throws SQLException{
+        System.out.println("SELECT COUNT(" + COLUMN_IDD000 + "), SUM(" + COLUMN_ETO177 +
+                "), SUM(" + COLUMN_ECC031 + "), SUM(" + COLUMN_ECC032 + "), SUM(" + COLUMN_ECC033 + "), SUM(" + COLUMN_ECC034 +
+                "), SUM(" + COLUMN_ECC037 + "), SUM(" + COLUMN_ECC038 + "), " + COLUMN_IDD001 + " FROM " +
+                TABLE_ANSWERS + " WHERE " + COLUMN_IDD000 + " LIKE " + year.getCode() +
+                " AND " + COLUMN_IDD002 + " LIKE \"" + geoCodeFilter + "\" AND " + COLUMN_IDD003 + " LIKE \"" +
+                clusterFilter + "\" GROUP BY " + COLUMN_IDD001);
         try (Statement statement = Datasource.connection.createStatement();
              ResultSet results = statement.executeQuery("SELECT COUNT(" + COLUMN_IDD000 + "), SUM(" + COLUMN_ETO177 +
                      "), SUM(" + COLUMN_ECC031 + "), SUM(" + COLUMN_ECC032 + "), SUM(" + COLUMN_ECC033 + "), SUM(" + COLUMN_ECC034 +
@@ -370,5 +420,5 @@ public class LimeSurveyDatasource {
         } catch (SQLException exception) {
             throw exception;
         }
-    }
+    }*/
 }

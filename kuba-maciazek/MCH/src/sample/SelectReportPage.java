@@ -7,10 +7,13 @@ import database.Month;
 import database.Year;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
+import reports.ReportInterface;
 import reports.ReportType;
 
 import java.sql.SQLException;
@@ -135,6 +138,33 @@ public class SelectReportPage extends GridPane {
 
         Button getReportButton = new Button("GENERATE REPORT");
         this.add(getReportButton, 0, 14);
+        getReportButton.setOnAction(event -> {
+            System.out.println("GENERATE!");
+
+            ReportInterface report = ((ReportType) reportCategoryCB.getSelectionModel().getSelectedItem()).getReport();
+            System.out.println(((ReportType) reportCategoryCB.getSelectionModel().getSelectedItem()).toString());
+
+
+            try {
+                report.fillReport(((ReportType) reportCategoryCB.getSelectionModel().getSelectedItem()).toString(),
+                        (Region) regionCB.getSelectionModel().getSelectedItem(),
+                        (Province) provinceCB.getSelectionModel().getSelectedItem(),
+                        (District) districtCB.getSelectionModel().getSelectedItem(),
+                        (LLG) llgCB.getSelectionModel().getSelectedItem(),
+                        (Ward) wardCB.getSelectionModel().getSelectedItem(),
+                        (CensusUnit) censusCB.getSelectionModel().getSelectedItem(),
+                        (Year) yearCB.getSelectionModel().getSelectedItem(),
+                        (Month) monthCB.getSelectionModel().getSelectedItem());
+            } catch (Exception e) {
+                System.err.println("FAILED TO FILL THE REPORT!");
+                e.printStackTrace();
+            }
+
+            System.err.println("Report: " + report.toString());
+
+            //ReportPage reportPage = new ReportPage(report);
+            //reportPage.display();
+        });
 
     }
 }
