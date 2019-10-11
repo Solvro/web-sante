@@ -1,8 +1,6 @@
 package sample;
 
-import database.CensusDatasource;
-import database.Datasource;
-import database.LimeSurveyDatasource;
+import database.*;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -24,6 +22,14 @@ public class Main extends Application {
         primaryStage.setTitle("Hello World");
         primaryStage.setScene(new Scene(root, 300, 275));
         primaryStage.show();*/
+
+        /*for (Month month: Month.values()) {
+            System.out.println(month);
+        }
+
+        for (Year year: Year.values()) {
+            System.out.println(year);
+        }*/
 
         primaryStage.setScene(new Scene(new SelectReportPage(), 400, 400));
         primaryStage.show();

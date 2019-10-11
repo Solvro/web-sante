@@ -60,6 +60,14 @@ public abstract class Report implements ReportInterface{
         this.graph2Path = graph2Path;
     }
 
+    public Report() {
+        this("missing", "missing", "missing", "missing", "missing", "missing",
+                "missing", "missing", "missing", "missing", "missing",
+                "missing", null, null, null,
+                "missing", null, "missing", "missing");
+    }
+
+
     @Override
     public String getReportTitle() {
         return reportTitle;

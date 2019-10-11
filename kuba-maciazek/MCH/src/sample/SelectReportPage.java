@@ -3,12 +3,15 @@ package sample;
 import database.AdministrationLevelModels.*;
 import database.CensusDatasource;
 import database.Datasource;
+import database.Month;
+import database.Year;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
+import reports.ReportType;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -20,13 +23,13 @@ public class SelectReportPage extends GridPane {
     ArrayList<Ward> wards;
     ArrayList<CensusUnit> censusUnits;
 
-    ArrayList<String> years;
-    ArrayList<String> months;
+    ArrayList<Year> years;
+    ArrayList<Month> months;
 
     public SelectReportPage() {
         this.add(new Label("Raport on: "), 0, 0);
         ChoiceBox reportCategoryCB = new ChoiceBox();
-        reportCategoryCB.getItems().addAll("abba", "dok");
+        reportCategoryCB.getItems().addAll(ReportType.values());
         this.add(reportCategoryCB, 1, 0);
 
         this.add(new Label("LEVEL OF REPORTING"), 0, 2);
@@ -121,11 +124,13 @@ public class SelectReportPage extends GridPane {
         this.add(new Label("PERIOD"), 0, 11);
         this.add(new Label("Year: "), 0, 12);
         ChoiceBox yearCB = new ChoiceBox();
-        years = new ArrayList<>();
+        yearCB.getItems().addAll(Year.values());
+        /*years = new ArrayList<>();*/
         this.add(yearCB, 1, 12);
         this.add(new Label("Month: "), 0, 13);
         ChoiceBox monthCB = new ChoiceBox();
-        months = new ArrayList<>();
+        monthCB.getItems().addAll(Month.values());
+        /*months = new ArrayList<>();*/
         this.add(monthCB, 1, 13);
 
         Button getReportButton = new Button("GENERATE REPORT");
