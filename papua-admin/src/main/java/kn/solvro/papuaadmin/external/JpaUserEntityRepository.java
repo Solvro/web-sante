@@ -10,4 +10,5 @@ import kn.solvro.papuaadmin.external.models.UserEntity;
 @Repository
 public interface JpaUserEntityRepository extends JpaRepository<UserEntity, Long> {
     Optional<UserEntity> findByUsername(String username);
+    boolean existsByUsername(String username);
 }

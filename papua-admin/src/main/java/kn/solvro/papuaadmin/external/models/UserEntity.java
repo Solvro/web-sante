@@ -3,6 +3,7 @@ package kn.solvro.papuaadmin.external.models;
 import static javax.persistence.FetchType.EAGER;
 import static javax.persistence.GenerationType.AUTO;
 
+import kn.solvro.papuaadmin.domain.models.UserDomain;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -46,6 +47,7 @@ public class UserEntity implements UserDetails {
     @Wither
     @Column(name = "user_roles")
     private List<String> roles;
+    private boolean firstLogin;
 
     public UserEntity(String username, String password, List<String> roles) {
         this.username = username;
@@ -78,5 +80,29 @@ public class UserEntity implements UserDetails {
     @Override
     public boolean isEnabled() {
         return !deactivated;
+    }
+
+    public UserDomain toDomain(){
+        return UserDomain.builder()
+                .username(username)
+                .firstName(firstName)
+                .lastName(lastName)
+                .password(password)
+                .roles(roles)
+                .deactivated(deactivated)
+                .firstLogin(firstLogin)
+                .build();
+    }
+
+    public static UserEntity fromDomain(UserDomain userDomain){
+        return UserEntity.builder()
+                .username(userDomain.getUsername())
+                .firstName(userDomain.getFirstName())
+                .lastName(userDomain.getLastName())
+                .password(userDomain.getPassword())
+                .roles(userDomain.getRoles())
+                .deactivated(userDomain.isDeactivated())
+                .firstLogin(userDomain.isFirstLogin())
+                .build();
     }
 }

@@ -16,7 +16,6 @@ import javax.servlet.http.HttpServletRequest;
 
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
-import kn.solvro.papuaadmin.security.InvalidJwtAuthenticationException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -27,7 +26,6 @@ public class JwtTokenProvider {
     private static final String AUTHORIZATION_HEADER = "Authorization";
     private static final String BEARER_PREFIX = "Bearer ";
     private static final String CLAIMS_ROLES_KEY = "roles";
-    private static final String INVALID_TOKEN_MESSAGE = "Expired or invalid JWT token";
     private static final int BEARER_PREFIX_LENGTH = 7;
 
     private final JwtProperties jwtProperties;
@@ -77,7 +75,7 @@ public class JwtTokenProvider {
         return null;
     }
 
-    public Boolean validateToken(String token) throws InvalidJwtAuthenticationException {
+    public Boolean validateToken(String token) {
         try {
             var now = new Date();
             return Jwts.parser()
@@ -87,8 +85,16 @@ public class JwtTokenProvider {
                 .getExpiration()
                 .after(now);
         } catch (JwtException | IllegalArgumentException e) {
-            log.debug("token " + token + " invalid");
-            throw new InvalidJwtAuthenticationException(INVALID_TOKEN_MESSAGE);
+            System.out.println("token " + token + " invalid");
+            return false;
         }
+    }
+
+    public Date getExpireDate(String token){
+        return Jwts.parser()
+                .setSigningKey(secretKey)
+                .parseClaimsJws(token)
+                .getBody()
+                .getExpiration();
     }
 }
