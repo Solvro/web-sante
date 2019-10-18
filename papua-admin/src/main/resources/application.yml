@@ -6,4 +6,4 @@ security:
   jwt:
     token:
       secret-key: secret
-      expiration-length: 3600000
+      expiration-length: 180000

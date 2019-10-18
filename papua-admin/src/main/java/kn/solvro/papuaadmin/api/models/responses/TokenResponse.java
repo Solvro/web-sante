@@ -1,4 +1,4 @@
-package kn.solvro.papuaadmin.api.models;
+package kn.solvro.papuaadmin.api.models.responses;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
