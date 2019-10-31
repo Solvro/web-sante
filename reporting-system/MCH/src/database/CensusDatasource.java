@@ -1,6 +1,6 @@
 package database;
 
-import models.administration_levels.*;
+import models.objects.administration.*;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;

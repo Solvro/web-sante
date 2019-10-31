@@ -1,5 +1,7 @@
 package database;
 
+import models.objects.administration.*;
+
 public class SurveyDatasource extends Datasource{
     protected static final String SCHEMA_LIMESURVEY = "limesurvey";
 
@@ -269,4 +271,10 @@ public class SurveyDatasource extends Datasource{
     public static final String COLUMN_EEI214 = "841669X98X1284";
     public static final String COLUMN_EEI215 = "841669X98X1285";
     public static final String COLUMN_EEI216 = "841669X98X1286";
+
+    protected static String getGeoCodeFilter(Province province, District district,
+                                             LLG llg, Ward ward, CensusUnit censusUnit) {
+        return province.getId() + "." + district.getDistrictCode() + "." + llg.getLlgCode()
+                + "." + ward.getWardCode() + "." + censusUnit.getCensusCode();
+    }
 }
