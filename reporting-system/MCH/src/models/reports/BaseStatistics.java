@@ -11,8 +11,8 @@ import java.sql.Statement;
 import java.util.ArrayList;
 
 public abstract class BaseStatistics extends SurveyDatasource implements Statistics {
-    BaseReport report;
-    GeneralStatistics generalStatistics;
+    protected BaseReport report;
+    protected GeneralStatistics generalStatistics;
 
     public BaseStatistics(BaseReport report) throws SQLException{
         this.report = report;

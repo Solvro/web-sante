@@ -20,7 +20,7 @@ public class SurveyDatasource extends Datasource{
     public static final String COLUMN_SEED = "seed";
     public static final String COLUMN_IDD000 = "841669X81X1288";    //year
     public static final String COLUMN_IDD001 = "841669X81X1036";    //month
-    public static final String COLUMN_IDD002 = "841669X81X1287";    //geocode
+    public static final String COLUMN_IDD002 = "841669X81X1287";    //cluster geocode
     public static final String COLUMN_IDD003 = "841669X81X1037";    //household code
     public static final String COLUMN_IDD004 = "841669X81X1038";
     public static final String COLUMN_HHH001 = "841669X80X1039";
@@ -55,9 +55,9 @@ public class SurveyDatasource extends Datasource{
     public static final String COLUMN_HHH030 = "841669X80X1073";
     public static final String COLUMN_HHH031 = "841669X80X1074";
     public static final String COLUMN_HHH032 = "841669X80X1075";
-    public static final String COLUMN_EVA001 = "841669X82X1053";
+    public static final String COLUMN_EVA001 = "841669X82X1053"; //children 6-12 months
     public static final String COLUMN_EVA002 = "841669X82X1054";
-    public static final String COLUMN_EVA003 = "841669X82X1055";
+    public static final String COLUMN_EVA003 = "841669X82X1055"; //children 1-5 years
     public static final String COLUMN_EVA004 = "841669X82X1056";
     public static final String COLUMN_EVA005 = "841669X82X1057";
     public static final String COLUMN_ENC006 = "841669X83X1076";

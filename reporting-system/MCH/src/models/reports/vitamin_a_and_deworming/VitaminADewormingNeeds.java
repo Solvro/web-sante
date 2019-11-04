@@ -12,9 +12,11 @@ import java.util.ArrayList;
 
 public class VitaminADewormingNeeds extends SurveyDatasource implements Needs {
     BaseReport report;
+    ArrayList<Need> needs;
 
-    public VitaminADewormingNeeds(BaseReport report) {
+    public VitaminADewormingNeeds(BaseReport report) throws SQLException{
         this.report = report;
+        this.needs = generateNeeds();
     }
 
     @Override
@@ -28,18 +30,8 @@ public class VitaminADewormingNeeds extends SurveyDatasource implements Needs {
     }
 
     @Override
-    public ArrayList<Need> getNeeds() throws SQLException {
-        ArrayList<String> data = fetchNeeds();
-        ArrayList<Need> needs = new ArrayList<>();
-        needs.add(new Need("No. of children 6-12 month who need Vitamin A: ",
-                data.get(0), "TARGET B: 0"));
-        needs.add(new Need("No. of children 1-5 years old who need Vitamin A: ",
-                data.get(1), "TARGET B: 0"));
-        needs.add(new Need("No. of children 1-5 years old who need Albendazohl: ",
-                data.get(2), "TARGET B: 0"));
-        needs.add(new Need("Total no. of children who need Albendazohl or/and Vitamin A: ",
-                "unknown source", "TARGET B: 0"));
-        return needs;
+    public ArrayList<Need> getNeeds() {
+        return this.needs;
     }
 
     private ArrayList<String> fetchNeeds() throws SQLException{
@@ -78,5 +70,19 @@ public class VitaminADewormingNeeds extends SurveyDatasource implements Needs {
             System.err.println(exception.getMessage());
             throw exception;
         }
+    }
+
+    private ArrayList<Need> generateNeeds() throws SQLException{
+        ArrayList<String> data = fetchNeeds();
+        ArrayList<Need> needs = new ArrayList<>();
+        needs.add(new Need("No. of children 6-12 month who need Vitamin A: ",
+                data.get(0), "TARGET B: 0"));
+        needs.add(new Need("No. of children 1-5 years old who need Vitamin A: ",
+                data.get(1), "TARGET B: 0"));
+        needs.add(new Need("No. of children 1-5 years old who need Albendazohl: ",
+                data.get(2), "TARGET B: 0"));
+        needs.add(new Need("Total no. of children who need Albendazohl or/and Vitamin A: ",
+                "unknown source", "TARGET B: 0"));
+        return needs;
     }
 }
