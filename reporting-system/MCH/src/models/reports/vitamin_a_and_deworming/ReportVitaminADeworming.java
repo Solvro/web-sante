@@ -13,7 +13,7 @@ public class ReportVitaminADeworming extends BaseReport {
     @Override
     public void fillReport(Region region, Province province, District district,
                            LLG llg, Ward ward, CensusUnit censusUnit, Year year,
-                           Month month) throws SQLException {
+                           Month month) throws Exception {
         super.fillReport(region, province, district, llg, ward, censusUnit, year, month);
         this.title = "Vitamin A and Deworming";
         this.header = new BaseHeader(this);

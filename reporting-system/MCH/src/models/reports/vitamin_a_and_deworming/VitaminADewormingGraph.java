@@ -1,39 +1,119 @@
 package models.reports.vitamin_a_and_deworming;
 
 import database.SurveyDatasource;
+import database.reporting_period.Month;
 import models.interfaces.Graph;
 import models.objects.report_elements.GraphSeries;
 import models.objects.report_elements.GraphTarget;
 import models.reports.BaseReport;
 
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 
 public class VitaminADewormingGraph extends SurveyDatasource implements Graph {
     BaseReport report;
+    ArrayList<GraphSeries> series;
+    ArrayList<String> categories;
+    ArrayList<GraphTarget> targets;
 
-    public VitaminADewormingGraph(BaseReport report) {
+    public VitaminADewormingGraph(BaseReport report) throws Exception {
         this.report = report;
+        this.series = generateSeries();
+        this.categories = generateCategories();
+        this.targets = generateTargets();
     }
-
-    //ToDo: implement
-
+    
     @Override
     public String getTitle() {
-        return null;
+        return "Coverage of vitamin A supplementation and deworming";
     }
 
     @Override
     public ArrayList<GraphTarget> getTargets() {
-        return null;
+        return targets;
     }
 
     @Override
     public ArrayList<GraphSeries> getSeries() {
-        return null;
+        return this.series;
     }
 
     @Override
     public ArrayList<String> getCategories() {
-        return null;
+        return this.categories;
+    }
+
+    private double[][] fetchData() throws Exception {
+        String geoCodeFilter = getGeoCodeFilter(report.getHeader().getProvince(),
+                report.getHeader().getDistrict(), report.getHeader().getLLG(),
+                report.getHeader().getWard(), report.getHeader().getCensusUnit());
+
+        String query = "SELECT SUM(" + COLUMN_EVA001 + "), SUM(" + COLUMN_EVA002 + "), SUM("
+                    + COLUMN_EVA003 + "), SUM(" + COLUMN_EVA004 + "), SUM(" + COLUMN_EVA005 +
+                ") FROM " + TABLE_ANSWERS +
+                " WHERE " + COLUMN_IDD000 + " LIKE \"" + report.getHeader().getYear().getCode() +
+                "\" AND " + COLUMN_IDD002 + " LIKE \"" + geoCodeFilter + "\"" +
+                "\" GROUP BY " + COLUMN_IDD001 +
+                " ORDER BY " + COLUMN_IDD001 + " ASC";
+
+        System.out.println("VitaminADewormingGraph.fetchData.geoCodeFilter: " + geoCodeFilter);
+        System.out.println("Query: " + query);
+
+        try (Statement statement = connection.createStatement();
+             ResultSet resultSet = statement.executeQuery(query)) {
+            double[][] data = new double[3][12];
+
+            int i = 0;
+            while (resultSet.next()) {
+                data[0][i] = (resultSet.getInt(1) - resultSet.getInt(2)) / resultSet.getDouble(1);
+                data[1][i] = (resultSet.getInt(3) - resultSet.getInt(4)) / resultSet.getDouble(3);
+                data[2][i] = (resultSet.getInt(3) - resultSet.getInt(5)) / resultSet.getDouble(3);
+                i++;
+            }
+
+            return data;
+        } catch (SQLException exception) {
+            System.err.println(exception.getMessage());
+            throw exception;
+        }
+    }
+
+    private ArrayList<GraphSeries> generateSeries() throws Exception {
+        double[][] data = fetchData();
+        ArrayList<GraphSeries> series = new ArrayList<>();
+        ArrayList<Double> a1to6months = new ArrayList<>();
+        ArrayList<Double> a1to5years = new ArrayList<>();
+        ArrayList<Double> worms1to5years = new ArrayList<>();
+
+        for (int i = 0; i < 12; i++) {
+            a1to6months.add(data[0][i]);
+            a1to5years.add(data[1][i]);
+            worms1to5years.add(data[2][i]);
+        }
+
+        series.add(new GraphSeries<>("Vit A SD", a1to6months));
+        series.add(new GraphSeries<>("Vit A ST", a1to5years));
+        series.add(new GraphSeries<>("Deworming", worms1to5years));
+
+        return series;
+    }
+
+    private ArrayList<String> generateCategories() {
+        ArrayList<String> categories = new ArrayList<>();
+        for (Month month: Month.values()) {
+            categories.add(month.name());
+        }
+        return categories;
+    }
+
+    private ArrayList<GraphTarget> generateTargets() throws Exception{
+        ArrayList<GraphTarget> targets = new ArrayList<>();
+
+        GraphTarget target = new GraphTarget<Double>("Target A", 0.95, true);
+
+        targets.add(target);
+        return targets;
     }
 }

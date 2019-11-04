@@ -34,7 +34,7 @@ public abstract class BaseReport implements Report {
     @Override
     public void fillReport(Region region, Province province, District district,
                            LLG llg, Ward ward, CensusUnit censusUnit, Year year,
-                           Month month) throws SQLException {
+                           Month month) throws Exception {
         this.region = region;
         this.province = province;
         this.district = district;

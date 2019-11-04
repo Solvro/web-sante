@@ -9,7 +9,7 @@ import java.sql.SQLException;
 public interface Report {
     void fillReport(Region region, Province province, District district,
                     LLG llg, Ward ward, CensusUnit censusUnit, Year year,
-                    Month month) throws SQLException;
+                    Month month) throws Exception;
     Header getHeader();
     Statistics getStatistics();
     Targets getTargets();
