@@ -2,6 +2,8 @@ package kn.solvro.papuaadmin.security.jwt;
 
 import static io.jsonwebtoken.SignatureAlgorithm.HS256;
 
+import io.jsonwebtoken.Claims;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -27,11 +29,17 @@ public class JwtTokenProvider {
     private static final String BEARER_PREFIX = "Bearer ";
     private static final String CLAIMS_ROLES_KEY = "roles";
     private static final int BEARER_PREFIX_LENGTH = 7;
+    private static final String CLAIMS_REFRESH_KEY = "refresh_key";
+    private static final String REFRESH_VALUE = "refresh_value";
+
 
     private final JwtProperties jwtProperties;
     private final UserDetailsService userDetailsService;
 
     private String secretKey;
+
+    @Value("${security.jwt.token.expiration-length-refresh}")
+    private Long expirationLengthRefresh;
 
     @PostConstruct
     protected void init() {
@@ -50,6 +58,20 @@ public class JwtTokenProvider {
             .setExpiration(due)
             .signWith(HS256, secretKey)
             .compact();
+    }
+
+    public String createRefresh(String email, List<String> roles){
+        Claims claims = Jwts.claims().setSubject(email);
+        claims.put(CLAIMS_ROLES_KEY, roles);
+        claims.put(CLAIMS_REFRESH_KEY, REFRESH_VALUE);
+        Date now = new Date();
+        Date due = new Date(now.getTime() + expirationLengthRefresh);
+        return Jwts.builder()
+                .setClaims(claims)
+                .setIssuedAt(now)
+                .setExpiration(due)
+                .signWith(HS256, secretKey)
+                .compact();
     }
 
     public Authentication getAuthentication(String token) {
@@ -83,7 +105,7 @@ public class JwtTokenProvider {
                 .parseClaimsJws(token)
                 .getBody()
                 .getExpiration()
-                .after(now);
+                .after(now) && !isRefresh(token);
         } catch (JwtException | IllegalArgumentException e) {
             System.out.println("token " + token + " invalid");
             return false;
@@ -96,5 +118,18 @@ public class JwtTokenProvider {
                 .parseClaimsJws(token)
                 .getBody()
                 .getExpiration();
+    }
+
+    public Boolean isRefresh(String token){
+        return Jwts.parser()
+                .setSigningKey(secretKey)
+                .parseClaimsJws(token)
+                .getBody().containsKey(CLAIMS_REFRESH_KEY) &&
+                Jwts.parser()
+                        .setSigningKey(secretKey)
+                        .parseClaimsJws(token)
+                        .getBody()
+                        .getExpiration()
+                        .after(new Date());
     }
 }
