@@ -1,0 +1,100 @@
+package kn.solvro.papuaadmin.security.jwt;
+
+import static io.jsonwebtoken.SignatureAlgorithm.HS256;
+
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.stereotype.Component;
+
+import java.util.Base64;
+import java.util.Date;
+import java.util.List;
+
+import javax.annotation.PostConstruct;
+import javax.servlet.http.HttpServletRequest;
+
+import io.jsonwebtoken.JwtException;
+import io.jsonwebtoken.Jwts;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+
+@Slf4j
+@Component
+@RequiredArgsConstructor
+public class JwtTokenProvider {
+    private static final String AUTHORIZATION_HEADER = "Authorization";
+    private static final String BEARER_PREFIX = "Bearer ";
+    private static final String CLAIMS_ROLES_KEY = "roles";
+    private static final int BEARER_PREFIX_LENGTH = 7;
+
+    private final JwtProperties jwtProperties;
+    private final UserDetailsService userDetailsService;
+
+    private String secretKey;
+
+    @PostConstruct
+    protected void init() {
+        secretKey = Base64.getEncoder().encodeToString(jwtProperties.getSecretKey().getBytes());
+    }
+
+    public String createToken(String username, List<String> roles) {
+        var claims = Jwts.claims().setSubject(username);
+        claims.put(CLAIMS_ROLES_KEY, roles);
+        var now = new Date();
+        var due = new Date(now.getTime() + jwtProperties.getExpirationLength());
+
+        return Jwts.builder()
+            .setClaims(claims)
+            .setIssuedAt(now)
+            .setExpiration(due)
+            .signWith(HS256, secretKey)
+            .compact();
+    }
+
+    public Authentication getAuthentication(String token) {
+        var userDetails = userDetailsService.loadUserByUsername(getUsername(token));
+
+        return new UsernamePasswordAuthenticationToken(userDetails, "", userDetails.getAuthorities());
+    }
+
+    public String getUsername(String token) {
+        return Jwts.parser()
+            .setSigningKey(secretKey)
+            .parseClaimsJws(token)
+            .getBody()
+            .getSubject();
+    }
+
+    public String resolveToken(HttpServletRequest request) {
+        var authHeader = request.getHeader(AUTHORIZATION_HEADER);
+
+        if (authHeader != null && authHeader.startsWith(BEARER_PREFIX)) {
+            return authHeader.substring(BEARER_PREFIX_LENGTH);
+        }
+        return null;
+    }
+
+    public Boolean validateToken(String token) {
+        try {
+            var now = new Date();
+            return Jwts.parser()
+                .setSigningKey(secretKey)
+                .parseClaimsJws(token)
+                .getBody()
+                .getExpiration()
+                .after(now);
+        } catch (JwtException | IllegalArgumentException e) {
+            System.out.println("token " + token + " invalid");
+            return false;
+        }
+    }
+
+    public Date getExpireDate(String token){
+        return Jwts.parser()
+                .setSigningKey(secretKey)
+                .parseClaimsJws(token)
+                .getBody()
+                .getExpiration();
+    }
+}

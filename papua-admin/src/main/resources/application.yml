@@ -1,7 +1,9 @@
-papua:
-  resource-id: resource_id
-  client:
-    id: test
-    secret: secret
-    access-token: 5000
-    refresh-token: 20000
+spring:
+  thymeleaf:
+    enabled: false
+
+security:
+  jwt:
+    token:
+      secret-key: secret
+      expiration-length: 180000
