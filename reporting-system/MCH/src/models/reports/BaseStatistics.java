@@ -9,12 +9,15 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.logging.Logger;
 
 public abstract class BaseStatistics extends SurveyDatasource implements Statistics {
+    protected Logger logger;
     protected BaseReport report;
     protected GeneralStatistics generalStatistics;
 
     public BaseStatistics(BaseReport report) throws SQLException{
+        this.logger = Logger.getLogger(BaseStatistics.class.getName());
         this.report = report;
         this.generalStatistics = generateGeneralStatistics();
     }
@@ -35,9 +38,9 @@ public abstract class BaseStatistics extends SurveyDatasource implements Statist
                 "\" AND " + COLUMN_IDD001 + " LIKE \"" + report.getHeader().getMonth().getCode() +
                 "\" AND " + COLUMN_IDD002 + " LIKE \"" + geoCodeFilter + "\"";
 
-        System.out.println("BaseStatistics.fetchGeneralStatistics:.geoCodeFilter: " + geoCodeFilter);
-        System.out.println("Query: "+ query);
-        System.out.println("Query2: " + "SELECT COUNT(" + COLUMN_IDD000 + "), SUM(" + COLUMN_ETO177 +") FROM " +
+        logger.info("geoCodeFilter: " + geoCodeFilter);
+        logger.info("Query: "+ query);
+        logger.info("Query2: " + "SELECT COUNT(" + COLUMN_IDD000 + "), SUM(" + COLUMN_ETO177 +") FROM " +
                 TABLE_ANSWERS + " WHERE " + COLUMN_IDD000 + " LIKE \"" + report.getHeader().getYear().getCode() + "\" AND " + COLUMN_IDD001 +
                 " LIKE \"" + report.getHeader().getMonth().getCode() + "\" AND " + COLUMN_IDD002 + " LIKE \"" +
                 geoCodeFilter + "\" GROUP BY " + COLUMN_IDD001);

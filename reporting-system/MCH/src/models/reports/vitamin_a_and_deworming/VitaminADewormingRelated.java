@@ -10,6 +10,7 @@ import java.util.ArrayList;
 
 public class VitaminADewormingRelated extends SurveyDatasource implements Related {
     BaseReport report;
+    ArrayList<SummaryList> lists;
 
     public VitaminADewormingRelated(BaseReport report) {
         this.report = report;
@@ -26,4 +27,6 @@ public class VitaminADewormingRelated extends SurveyDatasource implements Relate
     public ArrayList<ReportType> getRelatedReports() {
         return null;
     }
+
+
 }

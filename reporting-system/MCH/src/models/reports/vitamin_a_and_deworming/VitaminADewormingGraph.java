@@ -24,7 +24,7 @@ public class VitaminADewormingGraph extends SurveyDatasource implements Graph {
         this.categories = generateCategories();
         this.targets = generateTargets();
     }
-    
+
     @Override
     public String getTitle() {
         return "Coverage of vitamin A supplementation and deworming";
