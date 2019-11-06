@@ -33,7 +33,7 @@ public class EducationStatistics extends BaseStatistics {
                 "\" AND " + COLUMN_IDD001 + " LIKE \"" + report.getHeader().getMonth().getCode() +
                 "\" AND " + COLUMN_IDD002 + " LIKE \"" + geoCodeFilter + "\"";
 
-        System.out.println("VitaminADeworming.fetchTargetPopulation.geoCodeFilter: " + geoCodeFilter);
+        System.out.println("Education.fetchTargetPopulation.geoCodeFilter: " + geoCodeFilter);
         System.out.println("Query: "+ query);
 
         try(Statement statement = connection.createStatement();
@@ -44,7 +44,7 @@ public class EducationStatistics extends BaseStatistics {
                 data.add(Integer.toString(results.getInt(2)));
             } else {
                 //ToDo: How to treat this scenario?
-                System.err.println("VitaminADeworming.fetchTargetPopulation: Wrong result set");
+                System.err.println("Education.fetchTargetPopulation: Wrong result set");
                 throw new SQLException();
             }
             return data;
