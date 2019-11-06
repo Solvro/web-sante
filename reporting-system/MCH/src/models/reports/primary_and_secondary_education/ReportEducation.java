@@ -14,5 +14,13 @@ public class ReportEducation extends BaseReport {
         super.fillReport(region, province, district, llg, ward, censusUnit, year, month);
         this.title = "Primary and secondary education";
         this.header = new BaseHeader(this);
+        this.statistics = new EducationStatistics(this);
+        /*
+        this.targets = new VitaminADewormingTargets();
+        this.graph = new VitaminADewormingGraph(this);
+        this.needs = new VitaminADewormingNeeds(this);
+        this.actions = new VitaminADewormingActions(this);
+        this.related = new VitaminADewormingRelated(this);
+        */
     }
 }
