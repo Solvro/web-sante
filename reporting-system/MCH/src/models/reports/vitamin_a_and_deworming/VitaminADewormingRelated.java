@@ -25,12 +25,17 @@ public class VitaminADewormingRelated extends SurveyDatasource implements Relate
 
     @Override
     public ArrayList<SummaryList> getRelatedLists() {
+<<<<<<< HEAD
         return this.relatedList;
+=======
+        return new ArrayList<>();
+>>>>>>> #32 | Report 'Primary and secondary education' implemented
     }
 
     @Override
     public ArrayList<ReportType> getRelatedReports() {
         return new ArrayList<>();
+<<<<<<< HEAD
     }
 
     private ArrayList<String[]>[] fetchData() throws Exception{
@@ -115,6 +120,8 @@ public class VitaminADewormingRelated extends SurveyDatasource implements Relate
                 "Vitamin A and Deworming list three description."));
 
         return relatedList;
+=======
+>>>>>>> #32 | Report 'Primary and secondary education' implemented
     }
 
     private SummaryList makeList(ArrayList<String[]> data, String title, String description) {
