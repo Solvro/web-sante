@@ -43,7 +43,7 @@ public class EducationNeeds extends SurveyDatasource implements Needs {
                 " FROM " + TABLE_ANSWERS +
                 " WHERE " + COLUMN_IDD000 + " LIKE \"" + report.getHeader().getYear().getCode() + "\"" +
                 " AND " + COLUMN_IDD001 + " LIKE \"" + report.getHeader().getMonth().getCode() + "\"" +
-                " AND " + COLUMN_IDD002 + " LIKE \"" + geoCodeFilter + "\"";
+                " AND " + COLUMN_IDD002 + " LIKE \"" + geoCodeFilter + "\";";
 
         System.out.println("EducationNeeds.fetchNeeds.geoCodeFilter: " + geoCodeFilter);
 
