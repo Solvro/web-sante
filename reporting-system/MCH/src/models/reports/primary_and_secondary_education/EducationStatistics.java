@@ -29,9 +29,9 @@ public class EducationStatistics extends BaseStatistics {
 
         String query = "SELECT SUM(" + COLUMN_EEE200 + "), SUM(" + COLUMN_EEE203 +
                 ") FROM " + TABLE_ANSWERS +
-                " WHERE " + COLUMN_IDD000 + " LIKE \"" + report.getHeader().getYear().getCode() +
-                "\" AND " + COLUMN_IDD001 + " LIKE \"" + report.getHeader().getMonth().getCode() +
-                "\" AND " + COLUMN_IDD002 + " LIKE \"" + geoCodeFilter + "\"";
+                " WHERE " + COLUMN_IDD000 + " LIKE \"" + report.getHeader().getYear().getCode() + "\"" +
+                " AND " + COLUMN_IDD001 + " LIKE \"" + report.getHeader().getMonth().getCode() + "\"" +
+                " AND " + COLUMN_IDD002 + " LIKE \"" + geoCodeFilter + "\";";
 
         System.out.println("Education.fetchTargetPopulation.geoCodeFilter: " + geoCodeFilter);
         System.out.println("Query: "+ query);

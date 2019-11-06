@@ -17,8 +17,8 @@ public class ReportEducation extends BaseReport {
         this.statistics = new EducationStatistics(this);
         this.targets = new EducationTargets();
         this.graph = new EducationGraph(this);
+        this.needs = new EducationNeeds(this);
         /*
-        this.needs = new VitaminADewormingNeeds(this);
         this.actions = new VitaminADewormingActions(this);
         this.related = new VitaminADewormingRelated(this);
         */

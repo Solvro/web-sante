@@ -53,9 +53,9 @@ public class EducationGraph extends SurveyDatasource implements Graph {
         String query = "SELECT SUM(" + COLUMN_EEE200 + "), SUM(" + COLUMN_EEE201 + "), " +
                 "SUM(" + COLUMN_EEE203 + "), SUM(" + COLUMN_EEE204 + ") " +
                 "FROM " + TABLE_ANSWERS +
-                " WHERE " + COLUMN_IDD000 + " LIKE \"" + report.getHeader().getYear().getCode() +
-                "\" AND " + COLUMN_IDD002 + " LIKE \"" + geoCodeFilter + "\"" +
-                "\" GROUP BY " + COLUMN_IDD001 +
+                " WHERE " + COLUMN_IDD000 + " LIKE \"" + report.getHeader().getYear().getCode() + "\""+
+                " AND " + COLUMN_IDD002 + " LIKE \"" + geoCodeFilter + "\"" +
+                " GROUP BY " + COLUMN_IDD001 +
                 " ORDER BY " + COLUMN_IDD001 + " ASC;";
 
         System.out.println("EducationGraph.fetchData.geoCodeFilter: " + geoCodeFilter);
