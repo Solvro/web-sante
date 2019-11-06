@@ -26,4 +26,14 @@ public class GraphSeries <T> {
     public ArrayList<T> getValues() {
         return values;
     }
+
+    //ToDo: Remove before release
+
+    @Override
+    public String toString() {
+        return "GraphSeries{" +
+                "title='" + title + '\'' +
+                ", values=" + values +
+                '}';
+    }
 }
