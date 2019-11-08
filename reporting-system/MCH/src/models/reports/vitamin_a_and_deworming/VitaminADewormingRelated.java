@@ -20,12 +20,12 @@ public class VitaminADewormingRelated extends SurveyDatasource implements Relate
 
     @Override
     public ArrayList<SummaryList> getRelatedLists() {
-        return null;
+        return new ArrayList<>();
     }
 
     @Override
     public ArrayList<ReportType> getRelatedReports() {
-        return null;
+        return new ArrayList<>();
     }
 
 
