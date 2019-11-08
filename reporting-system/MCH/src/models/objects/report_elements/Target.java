@@ -16,4 +16,13 @@ public class Target {
     public String getValue() {
         return value;
     }
+
+    //ToDo: Remove before release
+    @Override
+    public String toString() {
+        return "Target{" +
+                "name='" + name + '\'' +
+                ", value='" + value + '\'' +
+                '}';
+    }
 }

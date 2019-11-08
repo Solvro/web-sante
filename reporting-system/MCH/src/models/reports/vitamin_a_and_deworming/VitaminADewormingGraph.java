@@ -55,7 +55,7 @@ public class VitaminADewormingGraph extends SurveyDatasource implements Graph {
                 ") FROM " + TABLE_ANSWERS +
                 " WHERE " + COLUMN_IDD000 + " LIKE \"" + report.getHeader().getYear().getCode() +
                 "\" AND " + COLUMN_IDD002 + " LIKE \"" + geoCodeFilter + "\"" +
-                "\" GROUP BY " + COLUMN_IDD001 +
+                " GROUP BY " + COLUMN_IDD001 +
                 " ORDER BY " + COLUMN_IDD001 + " ASC";
 
         System.out.println("VitaminADewormingGraph.fetchData.geoCodeFilter: " + geoCodeFilter);

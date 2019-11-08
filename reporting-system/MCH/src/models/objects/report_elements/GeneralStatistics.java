@@ -22,4 +22,14 @@ public class GeneralStatistics {
     public String getHouseholds() {
         return households;
     }
+
+    //ToDo: Remove before release
+    @Override
+    public String toString() {
+        return "GeneralStatistics{" +
+                "population='" + population + '\'' +
+                ", area='" + area + '\'' +
+                ", households='" + households + '\'' +
+                '}';
+    }
 }
