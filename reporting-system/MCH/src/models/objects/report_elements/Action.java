@@ -26,4 +26,14 @@ public class Action {
     public String getUnit() {
         return unit;
     }
+
+    //ToDo: Remove before release
+    @Override
+    public String toString() {
+        return "Action{" +
+                "name='" + name + '\'' +
+                ", value='" + value + '\'' +
+                ", unit='" + unit + '\'' +
+                '}';
+    }
 }

@@ -26,4 +26,14 @@ public class GraphTarget <T> {
     public boolean isAbove() {
         return above;
     }
+
+    //ToDo: Remove before release
+    @Override
+    public String toString() {
+        return "GraphTarget{" +
+                "title='" + title + '\'' +
+                ", value=" + value +
+                ", above=" + above +
+                '}';
+    }
 }
