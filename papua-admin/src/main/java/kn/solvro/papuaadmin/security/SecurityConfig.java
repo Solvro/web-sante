@@ -30,9 +30,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
             .and()
             .authorizeRequests()
                 .antMatchers("/", "/static/**").permitAll()
-                .antMatchers("/auth/signin/**", "/user/signup").permitAll()
-                .antMatchers("/user/reset/").access("hasRole('ROLE_ADMIN') or hasRole('ROLE_USER')")
-                .antMatchers("/user/generate/").access("hasRole('ROLE_ADMIN')")
+                .antMatchers("/auth/signin/**", "/user/signup", "/auth/signin").permitAll()
             .and()
             .apply(new JwtConfigurer(jwtTokenProvider, jwtBlackListService));
     }

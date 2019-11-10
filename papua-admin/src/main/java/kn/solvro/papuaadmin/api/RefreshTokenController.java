@@ -3,11 +3,14 @@ package kn.solvro.papuaadmin.api;
 import kn.solvro.papuaadmin.api.models.requests.RefreshTokenRequest;
 import kn.solvro.papuaadmin.api.models.responses.TokenResponse;
 import kn.solvro.papuaadmin.domain.UserDetailsStorage;
+import kn.solvro.papuaadmin.domain.UserDomainService;
 import kn.solvro.papuaadmin.domain.exception.BadRequestException;
 import kn.solvro.papuaadmin.domain.exception.UnauthenticatedException;
+import kn.solvro.papuaadmin.domain.models.UserDomain;
 import kn.solvro.papuaadmin.security.jwt.JwtTokenProvider;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -33,6 +36,8 @@ public class RefreshTokenController {
 
     private final UserDetailsStorage userDetailsStorage;
 
+    private final UserDomainService userDomainService;
+
     private static final String UNAUTHENTICATED = "User unauthenticated";
 
     private static final String WRONG_TOKEN = "This is not a refresh token";
@@ -41,7 +46,10 @@ public class RefreshTokenController {
     public TokenResponse getTokens(Authentication auth, HttpServletResponse response, @RequestBody RefreshTokenRequest refreshTokenOld) throws
             UnauthenticatedException{
         if(auth != null){
-            if(jwtTokenProvider.isRefresh(refreshTokenOld.getRefreshToken())){
+            UserDomain user = userDomainService.findByUsername(auth.getName());
+            if(!user.getRoles().contains("ADMIN") && !user.getRoles().contains("USER"))
+                throw new UnauthenticatedException(UNAUTHENTICATED);
+            if(!refreshTokenOld.getRefreshToken().isEmpty() && jwtTokenProvider.isRefresh(refreshTokenOld.getRefreshToken())){
                 String email = auth.getName();
                 UserDetails userDetails = userDetailsStorage.findByUsername(email);
                 ArrayList<String> userRoles = (ArrayList<String>) userDetails.getAuthorities()
