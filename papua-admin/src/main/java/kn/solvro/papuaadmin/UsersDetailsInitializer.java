@@ -30,7 +30,7 @@ public class UsersDetailsInitializer implements CommandLineRunner {
         var secondUserEntity = new UserEntity(
             "admin",
             passwordEncoder.encode("password"),
-            List.of("USER", "ADMIN")
+            List.of("ADMIN", "USER")
         );
         jpaUserEntityRepository.save(secondUserEntity);
 

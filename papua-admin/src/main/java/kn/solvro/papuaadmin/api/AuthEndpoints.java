@@ -48,7 +48,8 @@ public class AuthEndpoints {
             .map(GrantedAuthority::getAuthority)
             .collect(Collectors.toList());
         var token = jwtTokenProvider.createToken(username, userRoles);
-        return new TokenResponse(username, token);
+        var refresh = jwtTokenProvider.createRefresh(username, userRoles);
+        return new TokenResponse(username, token, refresh);
     }
 
     @GetMapping("/me")

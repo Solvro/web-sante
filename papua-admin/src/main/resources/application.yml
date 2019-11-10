@@ -7,3 +7,4 @@ security:
     token:
       secret-key: secret
       expiration-length: 180000
+      expiration-length-refresh: 240000

@@ -35,7 +35,7 @@ public class UserDomainService {
         return userDomainRepository.create(userDomain);
     }
 
-    private UserDomain findByUsername(String username){
+    public UserDomain findByUsername(String username){
         Optional<UserDomain> userDomainOptional = userDomainRepository.findByUsername(username);
         return userDomainOptional.orElse(null);
     }
