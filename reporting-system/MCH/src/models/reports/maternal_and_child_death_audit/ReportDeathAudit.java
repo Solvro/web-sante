@@ -1,24 +1,18 @@
-package models.reports.primary_and_secondary_education;
+package models.reports.maternal_and_child_death_audit;
 
-import database.reporting_period.Month;
 import database.reporting_period.Year;
+import database.reporting_period.Month;
 import models.objects.administration.*;
 import models.reports.BaseHeader;
 import models.reports.BaseReport;
 
-public class ReportEducation extends BaseReport {
+public class ReportDeathAudit extends BaseReport {
     @Override
     public void fillReport(Region region, Province province, District district,
                            LLG llg, Ward ward, CensusUnit censusUnit, Year year,
                            Month month) throws Exception {
         super.fillReport(region, province, district, llg, ward, censusUnit, year, month);
-        this.title = "Primary and secondary education";
+        this.title = "Maternal and child death audit";
         this.header = new BaseHeader(this);
-        this.statistics = new EducationStatistics(this);
-        this.targets = new EducationTargets();
-        this.graph = new EducationGraph(this);
-        this.needs = new EducationNeeds(this);
-        this.actions = new EducationActions(this);
-        this.related = new EducationRelated(this);
     }
 }

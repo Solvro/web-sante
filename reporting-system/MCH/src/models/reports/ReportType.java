@@ -1,10 +1,12 @@
 package models.reports;
 
 import models.interfaces.Report;
+import models.reports.primary_and_secondary_education.ReportEducation;
 import models.reports.vitamin_a_and_deworming.ReportVitaminADeworming;
 
 public enum ReportType {
-    VITAMIN_A_AND_DEWORMING ("Vitamin A and deworming", new ReportVitaminADeworming());
+    VITAMIN_A_AND_DEWORMING ("Vitamin A and deworming", new ReportVitaminADeworming()),
+    PRIMARY_AND_SECONDARY_EDUCATION ("Primary and secondary education", new ReportEducation());
 
     String title;
     Report report;

@@ -2,3 +2,6 @@ reporting-system/MCH/.idea/
 reporting-system/MCH/src/database/
 reporting-system/MCH/out/
 reporting-system/MCH/MCH.iml
+reporting-system/MCH/src/sample
+reporting-system/MCH/src/models/reports/vitamin_a_and_deworming
+reporting-system/MCH/src/models/reports/primary_and_secondary_education
