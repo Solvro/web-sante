@@ -14,5 +14,11 @@ public class ReportDeathAudit extends BaseReport {
         super.fillReport(region, province, district, llg, ward, censusUnit, year, month);
         this.title = "Maternal and child death audit";
         this.header = new BaseHeader(this);
+        this.statistics = new DeathAuditStatistics(this);
+        this.targets = new DeathAuditTargets();
+        this.graph = new DeathAuditGraph(this);
+        this.needs = new DeathAuditNeeds(this);
+        this.actions = new DeathAuditActions(this);
+        this.related = new DeathAuditRelated(this);
     }
 }
