@@ -9,15 +9,23 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
+<<<<<<< HEAD
 import java.util.logging.Logger;
 
 public class VitaminADewormingNeeds extends SurveyDatasource implements Needs {
     protected Logger logger;
+=======
+
+public class VitaminADewormingNeeds extends SurveyDatasource implements Needs {
+>>>>>>> #47 | Resolved conflicts
     BaseReport report;
     ArrayList<Need> needs;
 
     public VitaminADewormingNeeds(BaseReport report) throws SQLException{
+<<<<<<< HEAD
         this.logger = Logger.getLogger(this.getClass().getName());
+=======
+>>>>>>> #47 | Resolved conflicts
         this.report = report;
         this.needs = generateNeeds();
     }
@@ -48,8 +56,18 @@ public class VitaminADewormingNeeds extends SurveyDatasource implements Needs {
                 "\" AND " + COLUMN_IDD001 + " LIKE \"" + report.getHeader().getMonth().getCode() +
                 "\" AND " + COLUMN_IDD002 + " LIKE \"" + geoCodeFilter + "\"";
 
+<<<<<<< HEAD
         logger.info("geoCodeFilter: " + geoCodeFilter);
         logger.info("Query: "+ query);
+=======
+        System.out.println("VitaminADewormingNeeds.fetchNeeds.geoCodeFilter: " + geoCodeFilter);
+
+        System.out.println("Query: " + query);
+        System.out.println("query1: " + "SELECT SUM(" + COLUMN_EVA002 + "), SUM(" + COLUMN_EVA004 + "), SUM(" + COLUMN_EVA005 +") FROM " +
+                TABLE_ANSWERS + " WHERE " + COLUMN_IDD000 + " LIKE \"" + report.getHeader().getYear().getCode() + "\" AND " + COLUMN_IDD001 +
+                " LIKE \"" + report.getHeader().getMonth().getCode() + "\" AND " + COLUMN_IDD002 + " LIKE \"" +
+                geoCodeFilter + "\"");
+>>>>>>> #47 | Resolved conflicts
 
         try (Statement statement = connection.createStatement();
              ResultSet results = statement.executeQuery(query)) {
@@ -59,7 +77,12 @@ public class VitaminADewormingNeeds extends SurveyDatasource implements Needs {
                 needs.add(Double.toString(results.getInt(2)));
                 needs.add(Double.toString(results.getInt(3)));
             } else {
+<<<<<<< HEAD
                 //ToDo: Issue: handling exceptions
+=======
+                //ToDo: How to treat this scenario?
+                System.err.println("VitaminADewormingNeeds.fetchNeeds: Wrong result set");
+>>>>>>> #47 | Resolved conflicts
                 throw new SQLException();
             }
             return needs;
