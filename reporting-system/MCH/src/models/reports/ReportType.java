@@ -1,9 +1,11 @@
 package models.reports;
 
 import models.interfaces.Report;
+import models.reports.newborn_care_breastfeeding_and_kmc.ReportNewbornCareBreastfeedingAndKmc;
 import models.reports.vitamin_a_and_deworming.ReportVitaminADeworming;
 
 public enum ReportType {
+    NEWBORN_CARE_BREASTFEEDING_AND_KMC("Newborn Care: Breastfeeding and KMC", new ReportNewbornCareBreastfeedingAndKmc()),
     VITAMIN_A_AND_DEWORMING ("Vitamin A and deworming", new ReportVitaminADeworming());
 
     String title;
