@@ -23,8 +23,6 @@ public class VitaminADewormingRelated extends SurveyDatasource implements Relate
         this.lists = generateLists();
     }
 
-    //ToDo: implement
-
     @Override
     public ArrayList<SummaryList> getRelatedLists() {
         return this.lists;

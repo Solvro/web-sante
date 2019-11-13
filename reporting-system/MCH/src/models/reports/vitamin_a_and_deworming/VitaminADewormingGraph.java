@@ -11,14 +11,17 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.logging.Logger;
 
 public class VitaminADewormingGraph extends SurveyDatasource implements Graph {
+    protected Logger logger;
     BaseReport report;
     ArrayList<GraphSeries> series;
     ArrayList<String> categories;
     ArrayList<GraphTarget> targets;
 
     public VitaminADewormingGraph(BaseReport report) throws Exception {
+        this.logger = Logger.getLogger(this.getClass().getName());
         this.report = report;
         this.series = generateSeries();
         this.categories = generateCategories();
@@ -58,8 +61,8 @@ public class VitaminADewormingGraph extends SurveyDatasource implements Graph {
                 "\" GROUP BY " + COLUMN_IDD001 +
                 " ORDER BY " + COLUMN_IDD001 + " ASC";
 
-        System.out.println("VitaminADewormingGraph.fetchData.geoCodeFilter: " + geoCodeFilter);
-        System.out.println("Query: " + query);
+        logger.info("geoCodeFilter: " + geoCodeFilter);
+        logger.info("Query: "+ query);
 
         try (Statement statement = connection.createStatement();
              ResultSet resultSet = statement.executeQuery(query)) {
