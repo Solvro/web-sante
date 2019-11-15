@@ -11,14 +11,17 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.logging.Logger;
 
 public class VitaminADewormingGraph extends SurveyDatasource implements Graph {
+    protected Logger logger;
     BaseReport report;
     ArrayList<GraphSeries> series;
     ArrayList<String> categories;
     ArrayList<GraphTarget> targets;
 
     public VitaminADewormingGraph(BaseReport report) throws Exception {
+        this.logger = Logger.getLogger(this.getClass().getName());
         this.report = report;
         this.series = generateSeries();
         this.categories = generateCategories();
@@ -51,15 +54,15 @@ public class VitaminADewormingGraph extends SurveyDatasource implements Graph {
                 report.getHeader().getWard(), report.getHeader().getCensusUnit());
 
         String query = "SELECT SUM(" + COLUMN_EVA001 + "), SUM(" + COLUMN_EVA002 + "), SUM("
-                    + COLUMN_EVA003 + "), SUM(" + COLUMN_EVA004 + "), SUM(" + COLUMN_EVA005 +
+                + COLUMN_EVA003 + "), SUM(" + COLUMN_EVA004 + "), SUM(" + COLUMN_EVA005 +
                 ") FROM " + TABLE_ANSWERS +
                 " WHERE " + COLUMN_IDD000 + " LIKE \"" + report.getHeader().getYear().getCode() +
-                "\" AND " + COLUMN_IDD002 + " LIKE \"" + geoCodeFilter + "\"" +
-                " GROUP BY " + COLUMN_IDD001 +
+                "\" AND " + COLUMN_IDD002 + " LIKE \"" + geoCodeFilter +
+                "\" GROUP BY " + COLUMN_IDD001 +
                 " ORDER BY " + COLUMN_IDD001 + " ASC";
 
-        System.out.println("VitaminADewormingGraph.fetchData.geoCodeFilter: " + geoCodeFilter);
-        System.out.println("Query: " + query);
+        logger.info("geoCodeFilter: " + geoCodeFilter);
+        logger.info("Query: "+ query);
 
         try (Statement statement = connection.createStatement();
              ResultSet resultSet = statement.executeQuery(query)) {
