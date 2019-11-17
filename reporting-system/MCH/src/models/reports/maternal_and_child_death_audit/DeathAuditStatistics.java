@@ -8,12 +8,15 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.logging.Logger;
 
 public class DeathAuditStatistics extends BaseStatistics {
+    protected Logger logger;
     ArrayList<Target> targetPopulation;
 
     public DeathAuditStatistics(BaseReport report) throws SQLException {
         super(report);
+        this.logger = Logger.getLogger(this.getClass().getName());
         this.targetPopulation = generateTargetPopulation();
     }
 
@@ -33,8 +36,8 @@ public class DeathAuditStatistics extends BaseStatistics {
                 "\" AND " + COLUMN_IDD001 + " LIKE \"" + report.getHeader().getMonth().getCode() +
                 "\" AND " + COLUMN_IDD002 + " LIKE \"" + geoCodeFilter + "\"";
 
-        System.out.println("DeathAudit.fetchTargetPopulation.geoCodeFilter: " + geoCodeFilter);
-        System.out.println("Query: "+ query);
+        logger.info("geoCodeFilter: " + geoCodeFilter);
+        logger.info("Query: "+ query);
 
         try(Statement statement = connection.createStatement();
             ResultSet results = statement.executeQuery(query)) {
@@ -44,8 +47,7 @@ public class DeathAuditStatistics extends BaseStatistics {
                 data.add(Integer.toString(results.getInt(2)));
                 data.add(Integer.toString(results.getInt(3)));
             } else {
-                //ToDo: How to treat this scenario?
-                System.err.println("DeathAudit.fetchTargetPopulation: Wrong result set");
+                //ToDo: issue: manage handling exceptions
                 throw new SQLException();
             }
             return data;

@@ -9,12 +9,15 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.logging.Logger;
 
 public class DeathAuditActions extends SurveyDatasource implements Actions {
+    private Logger logger;
     BaseReport report;
     ArrayList<Action> actions;
 
     public DeathAuditActions(BaseReport report) throws Exception{
+        this.logger = Logger.getLogger(this.getClass().getName());
         this.report = report;
         this.actions = generateActions();
     }
@@ -50,14 +53,8 @@ public class DeathAuditActions extends SurveyDatasource implements Actions {
                 "\" AND " + COLUMN_IDD001 + " LIKE \"" + report.getHeader().getMonth().getCode() +
                 "\" AND " + COLUMN_IDD002 + " LIKE \"" + geoCodeFilter + "\"";
 
-        System.out.println("DeathAuditNeeds.fetchActions.geoCodeFilter: " + geoCodeFilter);
-
-        System.out.println("Query: " + query);
-        System.out.println("query1: " + "SELECT SUM(" + COLUMN_EDA193 + "), SUM(" + COLUMN_EDA195 + "), SUM(" + COLUMN_EDA197 +
-                "), SUM(" + COLUMN_EDA199 + ") FROM " +
-                TABLE_ANSWERS + " WHERE " + COLUMN_IDD000 + " LIKE \"" + report.getHeader().getYear().getCode() + "\" AND " + COLUMN_IDD001 +
-                " LIKE \"" + report.getHeader().getMonth().getCode() + "\" AND " + COLUMN_IDD002 + " LIKE \"" +
-                geoCodeFilter + "\"");
+        logger.info("geoCodeFilter: " + geoCodeFilter);
+        logger.info("Query: " + query);
 
         try (Statement statement = connection.createStatement();
             ResultSet results = statement.executeQuery(query)) {
@@ -68,8 +65,7 @@ public class DeathAuditActions extends SurveyDatasource implements Actions {
                 needs.add(Double.toString(results.getInt(3)));
                 needs.add(Double.toString(results.getInt(4)));
             } else {
-                //ToDo: How to treat this scenario?
-                System.err.println("DeathAuditNeeds.fetchActions: Wrong result set");
+                //ToDo: issue: manage  handling exceptions
                 throw new SQLException();
             }
             return needs;
@@ -80,7 +76,7 @@ public class DeathAuditActions extends SurveyDatasource implements Actions {
 
     }
 
-    private ArrayList<Action> generateActions() throws Exception{
+    private ArrayList<Action> generateActions() throws Exception {
         ArrayList<String> data = fetchActions();
         ArrayList<Action> actions = new ArrayList<>();
         actions.add(new Action("Maternal deaths not audited", data.get(0)));

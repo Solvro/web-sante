@@ -11,16 +11,22 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.logging.Logger;
 
 public class DeathAuditGraph extends SurveyDatasource implements Graph {
+    protected Logger logger;
     BaseReport report;
     ArrayList<GraphSeries> series;
     ArrayList<String> categories;
+    ArrayList<GraphTarget> targets;
+
 
     public DeathAuditGraph(BaseReport report) throws Exception {
+        this.logger = Logger.getLogger(this.getClass().getName());
         this.report = report;
         this.series = generateSeries();
         this.categories = generateCategories();
+        this.targets = generateTargets();
     }
 
     @Override
@@ -30,7 +36,7 @@ public class DeathAuditGraph extends SurveyDatasource implements Graph {
 
     @Override
     public ArrayList<GraphTarget> getTargets() {
-        return new ArrayList<GraphTarget>();
+        return targets;
     }
 
     @Override
@@ -55,8 +61,8 @@ public class DeathAuditGraph extends SurveyDatasource implements Graph {
                 "\" GROUP BY " + COLUMN_IDD001 +
                 " ORDER BY " + COLUMN_IDD001 + " ASC;";
 
-        System.out.println("DeathAuditGraph.fetchData.geoCodeFilter: " + geoCodeFilter);
-        System.out.println("Query: " + query);
+        logger.info("geoCodeFilter: " + geoCodeFilter);
+        logger.info("Query: " + query);
 
         try (Statement statement = connection.createStatement();
              ResultSet resultSet = statement.executeQuery(query)) {
@@ -106,5 +112,9 @@ public class DeathAuditGraph extends SurveyDatasource implements Graph {
             categories.add(month.name());
         }
         return categories;
+    }
+
+    private ArrayList<GraphTarget> generateTargets() throws Exception{
+        return new ArrayList<>();
     }
 }
