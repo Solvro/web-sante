@@ -26,4 +26,14 @@ public class Need {
     public String getTarget() {
         return target;
     }
+
+    //ToDo: Remove before release
+    @Override
+    public String toString() {
+        return "Need{" +
+                "name='" + name + '\'' +
+                ", value='" + value + '\'' +
+                ", target='" + target + '\'' +
+                '}';
+    }
 }
