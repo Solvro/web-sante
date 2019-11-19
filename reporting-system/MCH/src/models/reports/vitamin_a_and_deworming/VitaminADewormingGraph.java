@@ -64,6 +64,7 @@ public class VitaminADewormingGraph extends SurveyDatasource implements Graph {
         logger.info("geoCodeFilter: " + geoCodeFilter);
         logger.info("Query: "+ query);
 
+
         try (Statement statement = connection.createStatement();
              ResultSet resultSet = statement.executeQuery(query)) {
             double[][] data = new double[3][12];
