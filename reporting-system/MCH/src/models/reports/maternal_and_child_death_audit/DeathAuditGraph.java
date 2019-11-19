@@ -1,4 +1,4 @@
-package models.reports.vitamin_a_and_deworming;
+package models.reports.maternal_and_child_death_audit;
 
 import database.SurveyDatasource;
 import database.reporting_period.Month;
@@ -11,14 +11,18 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.logging.Logger;
 
-public class VitaminADewormingGraph extends SurveyDatasource implements Graph {
+public class DeathAuditGraph extends SurveyDatasource implements Graph {
+    protected Logger logger;
     BaseReport report;
     ArrayList<GraphSeries> series;
     ArrayList<String> categories;
     ArrayList<GraphTarget> targets;
 
-    public VitaminADewormingGraph(BaseReport report) throws Exception {
+
+    public DeathAuditGraph(BaseReport report) throws Exception {
+        this.logger = Logger.getLogger(this.getClass().getName());
         this.report = report;
         this.series = generateSeries();
         this.categories = generateCategories();
@@ -27,7 +31,7 @@ public class VitaminADewormingGraph extends SurveyDatasource implements Graph {
 
     @Override
     public String getTitle() {
-        return "Coverage of vitamin A supplementation and deworming";
+        return "Cases of maternal, neonatal, infant and child deaths";
     }
 
     @Override
@@ -50,29 +54,28 @@ public class VitaminADewormingGraph extends SurveyDatasource implements Graph {
                 report.getHeader().getDistrict(), report.getHeader().getLLG(),
                 report.getHeader().getWard(), report.getHeader().getCensusUnit());
 
-        String query = "SELECT SUM(" + COLUMN_EVA001 + "), SUM(" + COLUMN_EVA002 + "), SUM("
-                    + COLUMN_EVA003 + "), SUM(" + COLUMN_EVA004 + "), SUM(" + COLUMN_EVA005 +
-                ") FROM " + TABLE_ANSWERS +
+        String query = "SELECT SUM(" + COLUMN_EDA192 + "), SUM(" + COLUMN_EDA194 + "), SUM(" + COLUMN_EDA196 +
+                "), SUM(" + COLUMN_EDA198 + ") FROM " + TABLE_ANSWERS +
                 " WHERE " + COLUMN_IDD000 + " LIKE \"" + report.getHeader().getYear().getCode() +
                 "\" AND " + COLUMN_IDD002 + " LIKE \"" + geoCodeFilter + "\"" +
                 " GROUP BY " + COLUMN_IDD001 +
                 " ORDER BY " + COLUMN_IDD001 + " ASC";
 
-        System.out.println("VitaminADewormingGraph.fetchData.geoCodeFilter: " + geoCodeFilter);
-        System.out.println("Query: " + query);
+        logger.info("geoCodeFilter: " + geoCodeFilter);
+        logger.info("Query: " + query);
 
         try (Statement statement = connection.createStatement();
              ResultSet resultSet = statement.executeQuery(query)) {
-            double[][] data = new double[3][12];
+            double[][] data = new double[4][12];
 
             int i = 0;
             while (resultSet.next()) {
-                data[0][i] = (resultSet.getInt(1) - resultSet.getInt(2)) / resultSet.getDouble(1);
-                data[1][i] = (resultSet.getInt(3) - resultSet.getInt(4)) / resultSet.getDouble(3);
-                data[2][i] = (resultSet.getInt(3) - resultSet.getInt(5)) / resultSet.getDouble(3);
+                data[0][i] = resultSet.getInt(1);
+                data[1][i] = resultSet.getInt(3);
+                data[2][i] = resultSet.getInt(3);
+                data[3][i] = resultSet.getInt(4);
                 i++;
             }
-
             return data;
         } catch (SQLException exception) {
             System.err.println(exception.getMessage());
@@ -83,19 +86,22 @@ public class VitaminADewormingGraph extends SurveyDatasource implements Graph {
     private ArrayList<GraphSeries> generateSeries() throws Exception {
         double[][] data = fetchData();
         ArrayList<GraphSeries> series = new ArrayList<>();
-        ArrayList<Double> a1to6months = new ArrayList<>();
-        ArrayList<Double> a1to5years = new ArrayList<>();
-        ArrayList<Double> worms1to5years = new ArrayList<>();
+        ArrayList<Double> maternalDeath = new ArrayList<>();
+        ArrayList<Double> neonatalDeath = new ArrayList<>();
+        ArrayList<Double> infantDeath = new ArrayList<>();
+        ArrayList<Double> childDeath = new ArrayList<>();
 
         for (int i = 0; i < 12; i++) {
-            a1to6months.add(data[0][i]);
-            a1to5years.add(data[1][i]);
-            worms1to5years.add(data[2][i]);
+            maternalDeath.add(data[0][i]);
+            neonatalDeath.add(data[1][i]);
+            infantDeath.add(data[2][i]);
+            childDeath.add(data[3][i]);
         }
 
-        series.add(new GraphSeries<>("Vit A SD", a1to6months));
-        series.add(new GraphSeries<>("Vit A ST", a1to5years));
-        series.add(new GraphSeries<>("Deworming", worms1to5years));
+        series.add(new GraphSeries<>("Maternal death", maternalDeath));
+        series.add(new GraphSeries<>("Neonatal death", neonatalDeath));
+        series.add(new GraphSeries<>("Infant death", infantDeath));
+        series.add(new GraphSeries<>("Child death", childDeath));
 
         return series;
     }
@@ -109,11 +115,6 @@ public class VitaminADewormingGraph extends SurveyDatasource implements Graph {
     }
 
     private ArrayList<GraphTarget> generateTargets() throws Exception{
-        ArrayList<GraphTarget> targets = new ArrayList<>();
-
-        GraphTarget target = new GraphTarget<Double>("Target A", 0.95, true);
-
-        targets.add(target);
-        return targets;
+        return new ArrayList<>();
     }
 }
