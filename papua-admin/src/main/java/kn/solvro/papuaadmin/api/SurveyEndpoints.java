@@ -19,8 +19,7 @@ public class SurveyEndpoints {
 
     @PostMapping(value = "/upload",  headers = "content-type=multipart/*")
     public StringResponse handleFileUpload(@RequestParam("file") MultipartFile file) throws StorageException {
-
         storageService.store(file);
-        return new StringResponse("File" + file.getOriginalFilename() + " successfully uploaded!");
+        return new StringResponse("File " + file.getOriginalFilename() + " successfully uploaded!");
     }
 }

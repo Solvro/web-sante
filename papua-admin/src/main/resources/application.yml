@@ -1,6 +1,10 @@
 spring:
   thymeleaf:
     enabled: false
+  servlet:
+    multipart:
+      max-file-size: 250MB
+      max-request-size: 250MB
 
 security:
   jwt:
