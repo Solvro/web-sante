@@ -1,22 +1,22 @@
-package models.reports.vitamin_a_and_deworming;
+package models.reports.maternal_and_child_death_audit;
 
-import database.SurveyDatasource;
-import models.objects.report_elements.GeneralStatistics;
 import models.objects.report_elements.Target;
 import models.reports.BaseReport;
-import models.interfaces.Statistics;
 import models.reports.BaseStatistics;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.logging.Logger;
 
-public class VitaminADewormingStatistics extends BaseStatistics {
+public class DeathAuditStatistics extends BaseStatistics {
+    protected Logger logger;
     ArrayList<Target> targetPopulation;
 
-    public VitaminADewormingStatistics(BaseReport report) throws SQLException {
+    public DeathAuditStatistics(BaseReport report) throws SQLException {
         super(report);
+        this.logger = Logger.getLogger(this.getClass().getName());
         this.targetPopulation = generateTargetPopulation();
     }
 
@@ -30,14 +30,14 @@ public class VitaminADewormingStatistics extends BaseStatistics {
                 report.getHeader().getDistrict(), report.getHeader().getLLG(),
                 report.getHeader().getWard(), report.getHeader().getCensusUnit());
 
-        String query = "SELECT SUM(" + COLUMN_EVA001 + "), SUM(" + COLUMN_EVA003 +
+        String query = "SELECT SUM(" + COLUMN_EAD149 + "), SUM(" + COLUMN_ENC006 + "), SUM(" + COLUMN_ENR115 +
                 ") FROM " + TABLE_ANSWERS +
                 " WHERE " + COLUMN_IDD000 + " LIKE \"" + report.getHeader().getYear().getCode() +
                 "\" AND " + COLUMN_IDD001 + " LIKE \"" + report.getHeader().getMonth().getCode() +
                 "\" AND " + COLUMN_IDD002 + " LIKE \"" + geoCodeFilter + "\"";
 
-        System.out.println("VitaminADeworming.fetchTargetPopulation.geoCodeFilter: " + geoCodeFilter);
-        System.out.println("Query: "+ query);
+        logger.info("geoCodeFilter: " + geoCodeFilter);
+        logger.info("Query: "+ query);
 
         try(Statement statement = connection.createStatement();
             ResultSet results = statement.executeQuery(query)) {
@@ -45,9 +45,9 @@ public class VitaminADewormingStatistics extends BaseStatistics {
             if (results.next()) {
                 data.add(Integer.toString(results.getInt(1)));
                 data.add(Integer.toString(results.getInt(2)));
+                data.add(Integer.toString(results.getInt(3)));
             } else {
-                //ToDo: How to treat this scenario?
-                System.err.println("VitaminADeworming.fetchTargetPopulation: Wrong result set");
+                //ToDo: issue: manage handling exceptions
                 throw new SQLException();
             }
             return data;
@@ -61,8 +61,9 @@ public class VitaminADewormingStatistics extends BaseStatistics {
     private ArrayList<Target> generateTargetPopulation() throws SQLException{
         ArrayList<String> data = fetchTargetPopulation();
         ArrayList<Target> targets = new ArrayList<>();
-        targets.add(new Target("Children 6-12 months old", data.get(0)));
-        targets.add(new Target("Children 1-5 years old", data.get(1)));
+        targets.add(new Target("Women in reproductive age", data.get(0)));  //In original reproductice?
+        targets.add(new Target("Newborn children", data.get(1)));
+        targets.add(new Target("Children 0-14 years old", data.get(2)));
         return targets;
     }
 }
