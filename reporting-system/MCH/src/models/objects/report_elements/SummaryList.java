@@ -1,23 +1,24 @@
 package models.objects.report_elements;
 
+import models.interfaces.Header;
 import models.reports.BaseHeader;
 
 import java.util.Arrays;
 
 public class SummaryList {
-    BaseHeader header;
+    Header header;
     String title;
     String[][] data;
     String description;
 
-    public SummaryList(BaseHeader header, String title, String[][] data, String description) {
+    public SummaryList(Header header, String title, String[][] data, String description) {
         this.header = header;
         this.title = title;
         this.data = data;
         this.description = description;
     }
 
-    public BaseHeader getParentReportHeader() {
+    public Header getParentReportHeader() {
         return header;
     }
 
@@ -52,3 +53,4 @@ public class SummaryList {
         return list.toString();
     }
 }
+
