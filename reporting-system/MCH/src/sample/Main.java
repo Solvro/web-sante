@@ -45,7 +45,7 @@ public class Main extends Application {
                 new LLG("Sumgilbar Rular", "13", "05", "14"),
                 new Ward("Megiar", "13", "05", "14", "12"),
                 new CensusUnit("Megiar", "13", "05", "14", "12", "008"),
-                Year._2018, Month.MARCH, ReportType.VITAMIN_A_AND_DEWORMING);
+                Year._2019, Month.JANUARY, ReportType.VITAMIN_A_AND_DEWORMING);
         reportController.displayReport();
         Datasource.closeConnection();
     }
