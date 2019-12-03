@@ -15,17 +15,17 @@ import java.util.logging.Logger;
 public class VitaminADewormingRelated extends SurveyDatasource implements Related {
     protected Logger logger;
     BaseReport report;
-    ArrayList<SummaryList> lists;
+    ArrayList<SummaryList> relatedList;
 
     public VitaminADewormingRelated(BaseReport report) throws Exception{
         this.logger = Logger.getLogger(this.getClass().getName());
         this.report = report;
-        this.lists = generateLists();
+        this.relatedList = generateLists();
     }
 
     @Override
     public ArrayList<SummaryList> getRelatedLists() {
-        return this.lists;
+        return this.relatedList;
     }
 
     @Override
@@ -38,10 +38,19 @@ public class VitaminADewormingRelated extends SurveyDatasource implements Relate
         for (int i = 0; i < 3; i++) {
             data[i] = new ArrayList<>();
         }
+        int vitA100ListIndex = 0;
+        int vitA200ListIndex = 1;
+        int albendazohlListIndex = 2;
 
         String geoCodeFilter = getGeoCodeFilter(report.getHeader().getProvince(),
                 report.getHeader().getDistrict(), report.getHeader().getLLG(),
                 report.getHeader().getWard(), report.getHeader().getCensusUnit());
+
+        int cluserGeocodeIndex = 1;
+        int hoseholdCodeIndex = 2;
+        int childsMissVitA100Index = 3;
+        int childsMissVitA200Index = 4;
+        int childsMissAlbendazohlIndex = 5;
 
         String query = "SELECT " + COLUMN_IDD002 + ", " + COLUMN_IDD003 + ", " + COLUMN_EVA002 + ", " +
                 COLUMN_EVA004 + ", " + COLUMN_EVA005 +
@@ -57,21 +66,21 @@ public class VitaminADewormingRelated extends SurveyDatasource implements Relate
         try (Statement statement = connection.createStatement();
              ResultSet results = statement.executeQuery(query)) {
             while (results.next()) {
-                int vitA100 = results.getInt(3);
-                int vitA200 = results.getInt(4);
-                int albendazohl = results.getInt(5);
+                int vitA100 = results.getInt(childsMissVitA100Index);
+                int vitA200 = results.getInt(childsMissVitA200Index);
+                int albendazohl = results.getInt(childsMissAlbendazohlIndex);
 
                 if (vitA100 > 0) {
-                    data[0].add(new String[]{results.getString(1),
-                            results.getString(2), Integer.toString(vitA100)});
+                    data[vitA100ListIndex].add(new String[]{results.getString(cluserGeocodeIndex),
+                            results.getString(hoseholdCodeIndex), Integer.toString(vitA100)});
                 }
                 if (vitA200 > 0) {
-                    data[1].add(new String[]{results.getString(1),
-                            results.getString(2), Integer.toString(vitA200)});
+                    data[vitA200ListIndex].add(new String[]{results.getString(cluserGeocodeIndex),
+                            results.getString(hoseholdCodeIndex), Integer.toString(vitA200)});
                 }
                 if (albendazohl > 0) {
-                    data[2].add(new String[]{results.getString(1),
-                            results.getString(2), Integer.toString(albendazohl)});
+                    data[albendazohlListIndex].add(new String[]{results.getString(cluserGeocodeIndex),
+                            results.getString(hoseholdCodeIndex), Integer.toString(albendazohl)});
                 }
             }
             return data;
@@ -84,33 +93,41 @@ public class VitaminADewormingRelated extends SurveyDatasource implements Relate
 
     private ArrayList<SummaryList> generateLists() throws Exception {
         ArrayList<String[]>[] data = fetchData();
-        ArrayList<SummaryList> lists = new ArrayList<>();
+        ArrayList<SummaryList> relatedList = new ArrayList<>();
+
+        int vitA100ListIndex = 0;
+        int vitA200ListIndex = 1;
+        int albendazohlListIndex = 2;
 
         String[] columns = new String[]{"Geocode", "Household ID", "Nr of. children"};
-        data[0].add(0, columns);
-        data[1].add(0, columns);
-        data[2].add(0, columns);
+        data[vitA100ListIndex].add(0, columns);
+        data[vitA200ListIndex].add(0, columns);
+        data[albendazohlListIndex].add(0, columns);
 
-        lists.add(makeList(data[0],
+        relatedList.add(makeList(data[vitA100ListIndex],
                 "Children who need Vitamin A 100.000 IU",
                 "Vitamin A and Deworming list one description."));
-        lists.add(makeList(data[1],
+        relatedList.add(makeList(data[vitA200ListIndex],
                 "Children who need Vitamin A 200.000 IU",
                 "Vitamin A and Deworming list two description."));
-        lists.add(makeList(data[2],
+        relatedList.add(makeList(data[albendazohlListIndex],
                 "Children who need Albendazohl tablet 400 MG",
                 "Vitamin A and Deworming list three description."));
 
-        return lists;
+        return relatedList;
     }
 
     private SummaryList makeList(ArrayList<String[]> data, String title, String description) {
         logger.info("List: " + title + " size: " + data.size());
         String[][] listData = new String[data.size()][3];
+
+        int geocodeIndex = 0;
+        int householdIndex = 1;
+        int nrOfChildernIndex = 2;
         for (int i = 0; i < data.size(); i++) {
-            listData[i][0] = data.get(i)[0];
-            listData[i][1] = data.get(i)[1];
-            listData[i][2] = data.get(i)[2];
+            listData[i][geocodeIndex] = data.get(i)[geocodeIndex];
+            listData[i][householdIndex] = data.get(i)[householdIndex];
+            listData[i][nrOfChildernIndex] = data.get(i)[nrOfChildernIndex];
         }
         return new SummaryList(report.getHeader(), title, listData, description);
     }
