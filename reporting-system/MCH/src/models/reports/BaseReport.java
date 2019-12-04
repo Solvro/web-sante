@@ -1,14 +1,18 @@
 package models.reports;
 
+import database.Datasource;
 import database.reporting_period.Month;
 import database.reporting_period.Year;
 import models.objects.administration.*;
 import models.interfaces.*;
 
 import java.sql.SQLException;
+import java.sql.SQLTimeoutException;
 
 public abstract class BaseReport implements Report {
     protected String title;
+    protected int errorsLimit = Datasource.QUERY_ERR_LIMIT;
+    protected boolean reportFilled = false;
 
     Region region;
     Province province;
@@ -30,6 +34,14 @@ public abstract class BaseReport implements Report {
     protected Needs needs;
     protected Actions actions;
     protected Related related;
+
+    public BaseReport() {
+        this.statistics = null;
+        this.graph = null;
+        this.needs = null;
+        this.actions = null;
+        this.related = null;
+    }
 
     @Override
     public void fillReport(Region region, Province province, District district,
@@ -78,5 +90,19 @@ public abstract class BaseReport implements Report {
     @Override
     public Related getRelated() {
         return related;
+    }
+
+    protected void exceptionHandler(Exception exception) throws Exception{
+        if (exception instanceof SQLTimeoutException) {
+            errorsLimit--;
+            if(errorsLimit == 0) {
+                throw exception;
+            }
+        } else if (exception instanceof SQLException) {
+            throw exception;    //Should otherwise?
+        } else {
+            throw exception;
+        }
+        Thread.sleep(Datasource.QUERY_EXEC_TIMEOUT);
     }
 }
