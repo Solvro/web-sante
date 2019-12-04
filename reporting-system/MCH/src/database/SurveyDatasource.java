@@ -2,6 +2,10 @@ package database;
 
 import models.objects.administration.*;
 
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+
 public class SurveyDatasource extends Datasource{
     protected static final String SCHEMA_LIMESURVEY = "limesurvey";
 
@@ -276,5 +280,22 @@ public class SurveyDatasource extends Datasource{
                                              LLG llg, Ward ward, CensusUnit censusUnit) {
         return province.getId() + "." + district.getDistrictCode() + "." + llg.getLlgCode()
                 + "." + ward.getWardCode() + "." + censusUnit.getCensusCode();
+    }
+
+    protected void handleQueryElements(Statement statement, ResultSet resultSet) {
+        try {
+            if (statement != null) {
+                statement.close();
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        try {
+            if (resultSet != null) {
+                resultSet.close();
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 }
