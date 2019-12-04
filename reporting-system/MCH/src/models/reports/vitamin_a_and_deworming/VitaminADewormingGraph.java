@@ -94,28 +94,6 @@ public class VitaminADewormingGraph extends SurveyDatasource implements Graph {
     private ArrayList<GraphSeries> generateSeries() throws Exception{
         double[][] data = fetchData();
 
-//        ALTERNATYWA DLA WYJĄTKU W fillReport()
-
-//        int errorLimit = QUERY_ERR_LIMIT;
-//        double[][] data = null;
-//        while (data == null) {
-//            try {
-//                data = fetchData();
-//            } catch (SQLTimeoutException e) {   //Should I throw other SQLExceptions?
-//                try {
-//                    Thread.sleep(QUERY_EXEC_TIMEOUT);
-//                    if (--errorLimit == 0) {
-//                        throw e;
-//                    }
-//                } catch (InterruptedException ex) {
-//                    ex.printStackTrace();
-//                    throw ex;
-//                }
-//            } catch (Exception e) {
-//                throw e;
-//            }
-//        }
-
         ArrayList<GraphSeries> series = new ArrayList<>();
         ArrayList<Double> a1to6months = new ArrayList<>();
         ArrayList<Double> a1to5years = new ArrayList<>();
