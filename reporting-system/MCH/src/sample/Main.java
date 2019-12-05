@@ -50,9 +50,9 @@ public class Main extends Application {
         //reportController.displayReport();
 
         MdReport report = new MdReport();
-        System.out.println(reportController.toString());
+        //System.out.println(reportController.toString());
 
-        //String out = report.generate(reportController.toString());System.out.println(out);
+        String out = report.generate(reportController.toString());System.out.println(out);
 
         Datasource.closeConnection();
     }

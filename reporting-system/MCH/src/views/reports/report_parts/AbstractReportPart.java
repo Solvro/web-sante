@@ -22,6 +22,10 @@ public abstract class AbstractReportPart implements ReportPart {
         return header;
     }
 
+    protected String getName(ArrayList<String> data, int index) {
+        return data.get(index).split(": ")[0];
+    }
+
     protected String getValue(ArrayList<String> data, int index, String regex) {
         return data.get(index).split(regex)[1];
     }

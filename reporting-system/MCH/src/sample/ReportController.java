@@ -89,7 +89,7 @@ public class ReportController {
     public String toString() {
         StringBuilder out = new StringBuilder();
         try {
-            out.append("\nCLASS: " + report.getClass().getName());
+            out.append("\nCLASS:" + report.getClass().getName());
             out.append("\nHEADER:" +
                     "\ntitle: " + report.getHeader().getTitle() +
                     "\nregion: " + report.getHeader().getRegion().getName() +
