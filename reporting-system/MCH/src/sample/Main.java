@@ -10,6 +10,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import models.objects.administration.*;
 import models.reports.ReportType;
+import views.reports.MdReport;
 
 import java.util.ArrayList;
 
@@ -46,7 +47,13 @@ public class Main extends Application {
                 new Ward("Megiar", "13", "05", "14", "12"),
                 new CensusUnit("Megiar", "13", "05", "14", "12", "008"),
                 Year._2019, Month.JANUARY, ReportType.VITAMIN_A_AND_DEWORMING);
-        reportController.displayReport();
+        //reportController.displayReport();
+
+        MdReport report = new MdReport();
+        System.out.println(reportController.toString());
+
+        //String out = report.generate(reportController.toString());System.out.println(out);
+
         Datasource.closeConnection();
     }
 }
