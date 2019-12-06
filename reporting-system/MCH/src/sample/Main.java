@@ -3,31 +3,15 @@ package sample;
 import database.Datasource;
 import database.reporting_period.Month;
 import database.reporting_period.Year;
-import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.stage.Stage;
 import models.objects.administration.*;
 import models.reports.ReportType;
-import views.reports.MdReport;
 
 import java.util.ArrayList;
 
-public class Main extends Application {
-
-    @Override
-    public void start(Stage primaryStage) throws Exception{
-        Parent root = FXMLLoader.load(getClass().getResource("sample.fxml"));
-        primaryStage.setTitle("Hello World");
-        primaryStage.setScene(new Scene(root, 300, 275));
-        primaryStage.show();
-    }
-
+public class Main {
 
     public static void main(String[] args) {
         Datasource.openConnection();
-        //launch(args);
 
         //Developement report display ToDo: Remove before release
 //        Default:
@@ -57,5 +41,6 @@ public class Main extends Application {
         System.out.println(reportController.generateMarkdown());
 
         Datasource.closeConnection();
+
     }
 }

@@ -6,7 +6,7 @@ import models.interfaces.Report;
 import models.objects.administration.*;
 import models.objects.report_elements.*;
 import models.reports.ReportType;
-import views.reports.MdReport;
+import views.reports.ReportBuilder;
 
 public class ReportController {
     Report report;
@@ -26,8 +26,8 @@ public class ReportController {
 
     //ToDo: function returning ReportView - markdown
     public String generateMarkdown() {
-        MdReport report = new MdReport();
-        return report.generate(this.report);
+        ReportBuilder report = new ReportBuilder();
+        return report.generate(this.report, "C:\\Users\\kokoc\\Desktop\\sample");
     }
 
     //ToDo: Remove before release
