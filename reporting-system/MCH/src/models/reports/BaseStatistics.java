@@ -23,7 +23,7 @@ public abstract class BaseStatistics extends SurveyDatasource implements Statist
     }
 
     @Override
-    public GeneralStatistics getGeneralStatistics() throws SQLException{
+    public GeneralStatistics getGeneralStatistics() {
        return generalStatistics;
     }
 

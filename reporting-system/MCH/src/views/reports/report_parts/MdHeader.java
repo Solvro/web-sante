@@ -1,34 +1,33 @@
 package views.reports.report_parts;
 
+import models.interfaces.Header;
+import models.interfaces.Report;
 import views.reports.interfaces.ReportPart;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 
-public class MdHeader extends AbstractReportPart {
+public class MdHeader implements ReportPart {
 
     @Override
-    public String generate(String data) {
-        ArrayList<String> headerParts = getHeaderParts(data, "HEADER:", "TARGETS:");
-
-        return getMarkdown(headerParts);
+    public String generate(Report data) {
+        return getMarkdown(data.getHeader());
     }
 
-    private String getMarkdown(ArrayList<String> data) {
-        String title = getValue(data, 1, "title: ");
-        String region = getValue(data, 2, "region: ");
-        String province = getValue(data, 3, "province: ");
-        String district = getValue(data, 4, "district: ");
-        String llg = getValue(data, 5, "llg: ");
-        String ward = getValue(data, 6, "ward: ");
-        String censusUnit = getValue(data, 7, "censusUnit: ");
-        String year = getValue(data, 8, "year: ");
-        String month = getValue(data, 9, "month: ");
+    private String getMarkdown(Header data) {
+        String title = data.getTitle();
+        String region = data.getRegion().getName();
+        String province = data.getProvince().getName();
+        String district = data.getDistrict().getName();
+        String llg = data.getLLG().getName();
+        String ward = data.getWard().getName();
+        String censusUnit = data.getCensusUnit().getName();
+        String year = data.getYear().toString();
+        String month = data.getMonth().toString();
 
 
         return "<div class=\"block header\">\n" +
                 "<div class=\"inline-blocks\">\n" +
-                "<img src=\"NationalEmbem.png\">\n" +
+                "<img src=\"./images/NationalEmblem.png\">\n" +
                 "<div class=\"title\">\n\n" +
                 "### NATIONAL DEPARTMENT OF HEALTH <br> HEALTH ACCOUNTABILITY PROGRAMME\n\n" +
                 "**Report on:** " + title + "\n\n" +

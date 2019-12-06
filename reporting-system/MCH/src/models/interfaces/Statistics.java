@@ -6,6 +6,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 
 public interface Statistics {
-    GeneralStatistics getGeneralStatistics() throws SQLException;
+    GeneralStatistics getGeneralStatistics();
     ArrayList<Target> getTargetPopulation();
 }

@@ -1,5 +1,7 @@
 package views.reports.interfaces;
 
+import models.interfaces.Report;
+
 public interface ReportPart {
-    String generate(String data);
+    String generate(Report data);
 }

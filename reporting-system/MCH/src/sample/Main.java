@@ -49,10 +49,12 @@ public class Main extends Application {
                 Year._2019, Month.JANUARY, ReportType.VITAMIN_A_AND_DEWORMING);
         //reportController.displayReport();
 
-        MdReport report = new MdReport();
+        //MdReport report = new MdReport();
         //System.out.println(reportController.toString());
 
-        String out = report.generate(reportController.toString());System.out.println(out);
+        //String out = report.generate(reportController.toString());
+
+        System.out.println(reportController.generateMarkdown());
 
         Datasource.closeConnection();
     }
