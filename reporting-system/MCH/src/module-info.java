@@ -4,6 +4,7 @@ module MCH {
     requires java.sql;
     requires java.desktop;
     requires javafx.swing;
+    requires org.apache.commons.io;
 
     opens sample;
 }

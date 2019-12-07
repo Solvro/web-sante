@@ -14,11 +14,9 @@ public class MdGraph implements ReportPart {
     }
 
     private String getMarkdown(Graph data) {
-        String title = data.getTitle();
 
         return "<div class=\"block graph\">\n\n" +
-                "**" + title + "**\n\n" +
-                "<img src=\"./images/Graph.png\">\n\n" +
+                "<img src=\"./resources/Graph.png\">\n\n" +
                 "</div>";
     }
 }

@@ -4,6 +4,7 @@ import models.interfaces.Related;
 import models.interfaces.Report;
 import models.objects.report_elements.SummaryList;
 import models.reports.ReportType;
+import views.reports.FileSupport;
 import views.reports.interfaces.ReportPart;
 
 import java.util.ArrayList;
@@ -32,13 +33,10 @@ public class MdRelated implements ReportPart {
     }
 
     private String generateMdHref(SummaryList list) {
-        String listFile = list.getTitle()
-                .toLowerCase()
-                .replace(" ", "_")
-                .replace(".", "_");
+        String listFile = new FileSupport().getFileName(list.getTitle());
 
         return "\n[Generate list: " + list.getTitle() +
-                "](./related/" + listFile + " \"" +
+                "](./" + listFile + ".md \"" +
                 list.getDescription() + "\")\n";
     }
 
@@ -47,6 +45,6 @@ public class MdRelated implements ReportPart {
 
         //TODO: Change before release
         return "\n[Generate list: " + title +
-                "](./related/" + "converted.txt" + " )\n";
+                "](./" + "converted.txt" + " )\n";
     }
 }

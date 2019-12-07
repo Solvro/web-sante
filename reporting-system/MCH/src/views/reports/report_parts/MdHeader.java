@@ -13,6 +13,10 @@ public class MdHeader implements ReportPart {
         return getMarkdown(data.getHeader());
     }
 
+    public String generate(Header data) {
+        return getMarkdown(data);
+    }
+
     private String getMarkdown(Header data) {
         String title = data.getTitle();
         String region = data.getRegion().getName();
@@ -25,9 +29,10 @@ public class MdHeader implements ReportPart {
         String month = data.getMonth().toString();
 
 
-        return "<div class=\"block header\">\n" +
+        return "<link rel=\"stylesheet\" type=\"text/css\" href=\"resources\\styles.css\">\n" +
+                "<div class=\"block header\">\n" +
                 "<div class=\"inline-blocks\">\n" +
-                "<img src=\"./images/NationalEmblem.png\">\n" +
+                "<img src=\"./resources/NationalEmblem.png\">\n" +
                 "<div class=\"title\">\n\n" +
                 "### NATIONAL DEPARTMENT OF HEALTH <br> HEALTH ACCOUNTABILITY PROGRAMME\n\n" +
                 "**Report on:** " + title + "\n\n" +

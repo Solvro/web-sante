@@ -5,6 +5,7 @@ import database.reporting_period.Month;
 import database.reporting_period.Year;
 import models.objects.administration.*;
 import models.reports.ReportType;
+import views.reports.FileSupport;
 
 import java.util.ArrayList;
 
@@ -38,9 +39,8 @@ public class Main {
 
         //String out = report.generate(reportController.toString());
 
-        System.out.println(reportController.generateMarkdown());
+        reportController.generateMarkdown();
 
         Datasource.closeConnection();
-
     }
 }

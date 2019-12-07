@@ -3,7 +3,8 @@ package views.reports;
 import models.interfaces.Report;
 import views.reports.interfaces.ReportPart;
 import views.reports.report_parts.*;
-import views.reports.resources.GraphFactory;
+import views.reports.generators.GraphGenerator;
+import views.reports.generators.ListsGenerator;
 
 
 public class ReportBuilder {
@@ -12,7 +13,11 @@ public class ReportBuilder {
     private ReportPart targets;
     private ReportPart needs;
     private ReportPart graph;
+    private ReportPart actions;
     private ReportPart related;
+
+    private GraphGenerator graphFactory;
+    private ListsGenerator listsFactory;
 
     public ReportBuilder() {
         header = new MdHeader();
@@ -20,30 +25,33 @@ public class ReportBuilder {
         targets = new MdTargets();
         needs = new MdNeeds();
         graph = new MdGraph();
+        actions = new MdActions();
         related = new MdRelated();
+
+        graphFactory = new GraphGenerator();
+        listsFactory = new ListsGenerator();
     }
 
-    public String generate(Report report, String path) {
-        GraphFactory graphFactory = new GraphFactory(report.getGraph(), path);
-        graphFactory.generateChartPng();
+    public void generate(Report report, String path) {
+        FileSupport fileSupport = new FileSupport();
+        fileSupport.copyResourcesToPath(path);
 
-        String reportMd = getMdText(report);
+        graphFactory.generateChartPng(report.getGraph(), path + "\\resources\\Graph.png");
+        listsFactory.generateLists(report.getRelated().getRelatedLists(), path + "\\");
 
-        return reportMd;
+        String filename = path + "\\" + fileSupport.getFileName(report.getHeader().getTitle()) + ".md";
+        fileSupport.printToFile(getMdText(report), filename);
     }
 
     private String getMdText(Report report) {
-        StringBuilder mdReport = new StringBuilder();
-
-        mdReport.append(header.generate(report));
-        mdReport.append(statistics.generate(report));
-        mdReport.append(targets.generate(report));
-        mdReport.append("<div class=\"inline-blocks\">\t");
-        mdReport.append(needs.generate(report));
-        mdReport.append(graph.generate(report));
-        mdReport.append("</div>");
-        mdReport.append(related.generate(report));
-
-        return mdReport.toString();
+        return  header.generate(report) +
+                statistics.generate(report) +
+                targets.generate(report) +
+                "<div class=\"inline-blocks\">\n" +
+                needs.generate(report) +
+                graph.generate(report) +
+                "</div>" +
+                actions.generate(report) +
+                related.generate(report);
     }
 }

@@ -25,9 +25,9 @@ public class ReportController {
     }
 
     //ToDo: function returning ReportView - markdown
-    public String generateMarkdown() {
+    public void generateMarkdown() {
         ReportBuilder report = new ReportBuilder();
-        return report.generate(this.report, "C:\\Users\\kokoc\\Desktop\\sample");
+        report.generate(this.report, "C:\\Users\\kokoc\\Desktop\\sample");
     }
 
     //ToDo: Remove before release
