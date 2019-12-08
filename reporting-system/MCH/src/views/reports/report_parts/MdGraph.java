@@ -10,10 +10,10 @@ import java.util.ArrayList;
 public class MdGraph implements ReportPart {
     @Override
     public String generate(Report data) {
-        return getMarkdown(data.getGraph());
+        return getMarkdown();
     }
 
-    private String getMarkdown(Graph data) {
+    private String getMarkdown() {
 
         return "<div class=\"block graph\">\n\n" +
                 "<img src=\"./resources/Graph.png\">\n\n" +
