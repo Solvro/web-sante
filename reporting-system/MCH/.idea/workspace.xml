@@ -2,21 +2,14 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="d2f7b7de-a7d5-4c8b-9b5a-d8f93ad3fc1f" name="Default Changelist" comment="">
+      <change afterPath="$PROJECT_DIR$/src/database/DatabaseExceptionHandler.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/gui/GUI.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/gui/ReportCreatorController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/gui/datamodel/ReportCreatorData.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/gui/report_creator.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/database/Datasource.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/database/Datasource.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/database/SurveyDatasource.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/database/SurveyDatasource.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/models/interfaces/Statistics.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/interfaces/Statistics.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/models/objects/report_elements/GraphTarget.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/objects/report_elements/GraphTarget.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/models/reports/BaseReport.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/reports/BaseReport.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/models/reports/BaseStatistics.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/reports/BaseStatistics.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/models/reports/vitamin_a_and_deworming/ReportVitaminADeworming.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/reports/vitamin_a_and_deworming/ReportVitaminADeworming.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/models/reports/vitamin_a_and_deworming/VitaminADewormingActions.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/reports/vitamin_a_and_deworming/VitaminADewormingActions.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/models/reports/vitamin_a_and_deworming/VitaminADewormingGraph.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/reports/vitamin_a_and_deworming/VitaminADewormingGraph.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/models/reports/vitamin_a_and_deworming/VitaminADewormingNeeds.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/reports/vitamin_a_and_deworming/VitaminADewormingNeeds.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/models/reports/vitamin_a_and_deworming/VitaminADewormingRelated.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/reports/vitamin_a_and_deworming/VitaminADewormingRelated.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/models/reports/vitamin_a_and_deworming/VitaminADewormingStatistics.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/reports/vitamin_a_and_deworming/VitaminADewormingStatistics.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/sample/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/sample/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/sample/ReportController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/sample/ReportController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/database/CensusDatasource.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/database/CensusDatasource.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/module-info.java" afterDir="false" />
     </list>
     <ignored path="$PROJECT_DIR$/out/" />
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
@@ -37,11 +30,59 @@
   </component>
   <component name="FileEditorManager">
     <leaf SIDE_TABS_SIZE_LIMIT_KEY="300">
-      <file pinned="false" current-in-tab="true">
-        <entry file="file://$PROJECT_DIR$/src/sample/Main.java">
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/src/gui/GUI.java">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="34">
-              <caret line="8" column="26" selection-start-line="8" selection-start-column="26" selection-end-line="8" selection-end-column="26" />
+            <state relative-caret-position="221">
+              <caret line="13" column="33" selection-start-line="13" selection-start-column="33" selection-end-line="13" selection-end-column="33" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="true">
+        <entry file="file://$PROJECT_DIR$/src/gui/ReportCreatorController.java">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="528">
+              <caret line="67" column="36" selection-start-line="67" selection-start-column="36" selection-end-line="67" selection-end-column="36" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/src/gui/datamodel/ReportCreatorData.java">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="412">
+              <caret line="41" column="45" selection-start-line="41" selection-start-column="45" selection-end-line="41" selection-end-column="45" />
+              <folding>
+                <element signature="method#setRegions#0;class#ReportCreatorData#0" />
+              </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/src/database/CensusDatasource.java">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="97">
+              <caret line="34" column="67" selection-start-line="34" selection-start-column="67" selection-end-line="34" selection-end-column="67" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/src/models/reports/vitamin_a_and_deworming/VitaminADewormingStatistics.java">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="-198">
+              <caret line="16" column="13" selection-start-line="16" selection-start-column="13" selection-end-line="16" selection-end-column="13" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/src/models/reports/ReportType.java">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="85">
+              <caret line="5" column="12" selection-start-line="5" selection-start-column="12" selection-end-line="5" selection-end-column="12" />
             </state>
           </provider>
         </entry>
@@ -51,6 +92,7 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
+        <option value="FxmlFile" />
         <option value="Class" />
       </list>
     </option>
@@ -86,7 +128,18 @@
         <option value="$PROJECT_DIR$/src/models/reports/BaseReport.java" />
         <option value="$PROJECT_DIR$/src/database/Datasource.java" />
         <option value="$PROJECT_DIR$/src/sample/ReportController.java" />
+        <option value="$PROJECT_DIR$/src/gui/report_controller.fxml" />
+        <option value="$PROJECT_DIR$/src/gui/Main.java" />
+        <option value="$PROJECT_DIR$/src/module-info.java" />
+        <option value="$PROJECT_DIR$/src/gui/GUI.java" />
         <option value="$PROJECT_DIR$/src/sample/Main.java" />
+        <option value="$PROJECT_DIR$/src/gui/report_creator.fxml" />
+        <option value="$PROJECT_DIR$/src/sample/datamodel/ReportBluePrint.java" />
+        <option value="$PROJECT_DIR$/src/sample/datamodel/ReportCreatorData.java" />
+        <option value="$PROJECT_DIR$/src/database/CensusDatasource.java" />
+        <option value="$PROJECT_DIR$/src/database/DatabaseExceptionHandler.java" />
+        <option value="$PROJECT_DIR$/src/gui/datamodel/ReportCreatorData.java" />
+        <option value="$PROJECT_DIR$/src/gui/ReportCreatorController.java" />
       </list>
     </option>
   </component>
@@ -103,7 +156,6 @@
     </navigator>
     <panes>
       <pane id="Scope" />
-      <pane id="PackagesPane" />
       <pane id="ProjectPane">
         <subPane>
           <expand>
@@ -118,12 +170,66 @@
             </path>
             <path>
               <item name="MCH" type="b2602c69:ProjectViewProjectNode" />
+              <item name="MCH" type="462c0819:PsiDirectoryNode" />
+              <item name="src" type="462c0819:PsiDirectoryNode" />
+              <item name="database" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="MCH" type="b2602c69:ProjectViewProjectNode" />
+              <item name="MCH" type="462c0819:PsiDirectoryNode" />
+              <item name="src" type="462c0819:PsiDirectoryNode" />
+              <item name="database" type="462c0819:PsiDirectoryNode" />
+              <item name="reporting_period" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="MCH" type="b2602c69:ProjectViewProjectNode" />
+              <item name="MCH" type="462c0819:PsiDirectoryNode" />
+              <item name="src" type="462c0819:PsiDirectoryNode" />
+              <item name="gui" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="MCH" type="b2602c69:ProjectViewProjectNode" />
+              <item name="MCH" type="462c0819:PsiDirectoryNode" />
+              <item name="src" type="462c0819:PsiDirectoryNode" />
+              <item name="gui" type="462c0819:PsiDirectoryNode" />
+              <item name="datamodel" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="MCH" type="b2602c69:ProjectViewProjectNode" />
+              <item name="MCH" type="462c0819:PsiDirectoryNode" />
+              <item name="src" type="462c0819:PsiDirectoryNode" />
+              <item name="models" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="MCH" type="b2602c69:ProjectViewProjectNode" />
+              <item name="MCH" type="462c0819:PsiDirectoryNode" />
+              <item name="src" type="462c0819:PsiDirectoryNode" />
+              <item name="models" type="462c0819:PsiDirectoryNode" />
+              <item name="reports" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="MCH" type="b2602c69:ProjectViewProjectNode" />
+              <item name="MCH" type="462c0819:PsiDirectoryNode" />
+              <item name="src" type="462c0819:PsiDirectoryNode" />
+              <item name="models" type="462c0819:PsiDirectoryNode" />
+              <item name="reports" type="462c0819:PsiDirectoryNode" />
+              <item name="vitamin_a_and_deworming" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="MCH" type="b2602c69:ProjectViewProjectNode" />
+              <item name="MCH" type="462c0819:PsiDirectoryNode" />
+              <item name="src" type="462c0819:PsiDirectoryNode" />
+              <item name="sample" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="MCH" type="b2602c69:ProjectViewProjectNode" />
               <item name="External Libraries" type="cb654da1:ExternalLibrariesNode" />
             </path>
           </expand>
           <select />
         </subPane>
       </pane>
+      <pane id="PackagesPane" />
     </panes>
   </component>
   <component name="PropertiesComponent">
@@ -144,7 +250,20 @@
       </list>
     </option>
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Application.GUI">
+    <configuration name="GUI" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="gui.GUI" />
+      <module name="MCH" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="gui.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="sample.Main" />
       <module name="MCH" />
@@ -160,6 +279,7 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Application.GUI" />
         <item itemvalue="Application.Main" />
       </list>
     </recent_temporary>
@@ -183,18 +303,19 @@
       <workItem from="1575430424025" duration="82000" />
       <workItem from="1575834176944" duration="168000" />
       <workItem from="1575834368389" duration="155000" />
-      <workItem from="1575834587687" duration="407000" />
+      <workItem from="1575834587687" duration="3151000" />
+      <workItem from="1575839839018" duration="6592000" />
     </task>
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="21023000" />
+    <option name="totallyTimeSpent" value="30359000" />
   </component>
   <component name="ToolWindowManager">
     <frame x="1358" y="-771" width="1296" height="1040" extended-state="6" />
     <editor active="true" />
     <layout>
-      <window_info active="true" content_ui="combo" id="Project" order="0" visible="true" weight="0.2224919" />
+      <window_info content_ui="combo" id="Project" order="0" visible="true" weight="0.22572815" />
       <window_info id="Structure" order="1" side_tool="true" weight="0.25" />
       <window_info id="Image Layers" order="2" />
       <window_info id="Designer" order="3" />
@@ -203,7 +324,7 @@
       <window_info id="Favorites" order="6" side_tool="true" />
       <window_info anchor="bottom" id="Message" order="0" />
       <window_info anchor="bottom" id="Find" order="1" />
-      <window_info anchor="bottom" id="Run" order="2" weight="0.21806167" />
+      <window_info active="true" anchor="bottom" id="Run" order="2" visible="true" weight="0.32488987" />
       <window_info anchor="bottom" id="Debug" order="3" weight="0.4" />
       <window_info anchor="bottom" id="Cvs" order="4" weight="0.25" />
       <window_info anchor="bottom" id="Inspection" order="5" weight="0.4" />
@@ -214,7 +335,7 @@
       <window_info anchor="bottom" id="Database Changes" order="10" />
       <window_info anchor="bottom" id="Terminal" order="11" />
       <window_info anchor="bottom" id="Event Log" order="12" side_tool="true" />
-      <window_info anchor="bottom" id="Messages" order="13" weight="0.32950193" />
+      <window_info anchor="bottom" id="Messages" order="13" weight="0.32819384" />
       <window_info anchor="right" id="Commander" order="0" weight="0.4" />
       <window_info anchor="right" id="Ant Build" order="1" weight="0.25" />
       <window_info anchor="right" content_ui="combo" id="Hierarchy" order="2" weight="0.25" />
@@ -238,22 +359,113 @@
     <entry file="file://$PROJECT_DIR$/src/models/reports/InvalidResultSetException.java" />
     <entry file="file://$PROJECT_DIR$/src/models/objects/report_elements/GraphTarget.java" />
     <entry file="file://$PROJECT_DIR$/src/models/interfaces/Statistics.java" />
-    <entry file="file://$PROJECT_DIR$/src/models/reports/vitamin_a_and_deworming/VitaminADewormingStatistics.java" />
-    <entry file="file://$PROJECT_DIR$/src/database/SurveyDatasource.java" />
-    <entry file="file://$PROJECT_DIR$/src/models/reports/vitamin_a_and_deworming/ReportVitaminADeworming.java" />
     <entry file="file://$PROJECT_DIR$/src/models/reports/vitamin_a_and_deworming/VitaminADewormingRelated.java" />
     <entry file="file://$PROJECT_DIR$/src/models/reports/BaseStatistics.java" />
     <entry file="file://$PROJECT_DIR$/src/models/reports/vitamin_a_and_deworming/VitaminADewormingGraph.java" />
     <entry file="file://$PROJECT_DIR$/src/models/reports/vitamin_a_and_deworming/VitaminADewormingActions.java" />
-    <entry file="file://$PROJECT_DIR$/src/models/reports/vitamin_a_and_deworming/VitaminADewormingNeeds.java" />
     <entry file="file://$PROJECT_DIR$/src/sample/Controller.java" />
     <entry file="file://$PROJECT_DIR$/src/models/reports/BaseReport.java" />
     <entry file="file://$PROJECT_DIR$/src/database/Datasource.java" />
-    <entry file="file://$PROJECT_DIR$/src/sample/ReportController.java" />
+    <entry file="file://$PROJECT_DIR$/src/gui/report_controller.fxml" />
     <entry file="file://$PROJECT_DIR$/src/sample/Main.java">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="34">
-          <caret line="8" column="26" selection-start-line="8" selection-start-column="26" selection-end-line="8" selection-end-column="26" />
+        <state relative-caret-position="82">
+          <caret line="35" column="61" lean-forward="true" selection-start-line="35" selection-start-column="61" selection-end-line="35" selection-end-column="61" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/models/reports/vitamin_a_and_deworming/ReportVitaminADeworming.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="136">
+          <caret line="8" column="13" selection-start-line="8" selection-start-column="13" selection-end-line="8" selection-end-column="13" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/models/reports/vitamin_a_and_deworming/VitaminADewormingNeeds.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="278">
+          <caret line="52" column="20" selection-start-line="52" selection-end-line="53" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/module-info.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="102">
+          <caret line="6" column="13" selection-start-line="6" selection-start-column="13" selection-end-line="6" selection-end-column="13" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/gui/report_creator.fxml">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="-268">
+          <caret line="16" column="88" selection-start-line="16" selection-start-column="88" selection-end-line="16" selection-end-column="88" />
+        </state>
+      </provider>
+      <provider editor-type-id="JavaFX-Scene-Builder" />
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/models/reports/ReportType.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="85">
+          <caret line="5" column="12" selection-start-line="5" selection-start-column="12" selection-end-line="5" selection-end-column="12" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/database/SurveyDatasource.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="194">
+          <caret line="289" column="24" lean-forward="true" selection-start-line="289" selection-start-column="24" selection-end-line="289" selection-end-column="24" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/models/reports/vitamin_a_and_deworming/VitaminADewormingStatistics.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="-198">
+          <caret line="16" column="13" selection-start-line="16" selection-start-column="13" selection-end-line="16" selection-end-column="13" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/sample/ReportController.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="425">
+          <caret line="34" column="17" lean-forward="true" selection-start-line="34" selection-start-column="17" selection-end-line="34" selection-end-column="17" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/database/CensusDatasource.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="97">
+          <caret line="34" column="67" selection-start-line="34" selection-start-column="67" selection-end-line="34" selection-end-column="67" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/database/DatabaseExceptionHandler.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="102">
+          <caret line="6" column="37" selection-start-line="6" selection-start-column="37" selection-end-line="6" selection-end-column="37" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/gui/GUI.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="221">
+          <caret line="13" column="33" selection-start-line="13" selection-start-column="33" selection-end-line="13" selection-end-column="33" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/gui/datamodel/ReportCreatorData.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="412">
+          <caret line="41" column="45" selection-start-line="41" selection-start-column="45" selection-end-line="41" selection-end-column="45" />
+          <folding>
+            <element signature="method#setRegions#0;class#ReportCreatorData#0" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/gui/ReportCreatorController.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="528">
+          <caret line="67" column="36" selection-start-line="67" selection-start-column="36" selection-end-line="67" selection-end-column="36" />
         </state>
       </provider>
     </entry>

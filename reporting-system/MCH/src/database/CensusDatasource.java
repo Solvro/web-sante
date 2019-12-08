@@ -32,9 +32,28 @@ public class CensusDatasource extends Datasource {
     private static final String COLUMN_PERSON = "Person";
     private static final String COLUMN_K20_p_HEAD = "K20_p_Head";
 
-    //ToDo: implement queryRegions
-    public static ArrayList<Region> queryRegions() {
-        return null;
+    public static ArrayList<Region> queryRegions() throws Exception{
+        String query = "SELECT DISTINCT " + COLUMN_REGION + " FROM " +
+                TABLE_REGIONS + " ORDER BY " + COLUMN_REGION + " DESC";
+
+        Statement statement = null;
+        ResultSet resultSet = null;
+
+        try {
+            statement = connection.createStatement();
+            statement.setQueryTimeout(QUERY_TIMEOUT);
+            resultSet = statement.executeQuery(query);
+            ArrayList<Region> regions = new ArrayList<>();
+            while (resultSet.next()) {
+                regions.add(new Region(resultSet.getString(COLUMN_REGION)));
+            }
+            return regions;
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw e;
+        } finally {
+            handleQueryElements(statement, resultSet);
+        }
     }
 
     //ToDo: implement queryProvinces
@@ -62,4 +81,21 @@ public class CensusDatasource extends Datasource {
         return null;
     }
 
+    //ToDo: convert repetition in CensusDatasource and SurveyDatasource to one quert in Datasource class
+    protected static void handleQueryElements(Statement statement, ResultSet resultSet) {
+        try {
+            if (statement != null) {
+                statement.close();
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();    //Should I throw it?
+        }
+        try {
+            if (resultSet != null) {
+                resultSet.close();
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();    //Should I throw it?
+        }
+    }
 }
