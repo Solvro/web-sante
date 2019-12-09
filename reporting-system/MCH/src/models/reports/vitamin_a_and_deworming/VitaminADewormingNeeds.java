@@ -13,10 +13,13 @@ import java.util.logging.Logger;
 
 public class VitaminADewormingNeeds extends SurveyDatasource implements Needs {
     protected Logger logger;
+
+public class VitaminADewormingNeeds extends SurveyDatasource implements Needs {
     BaseReport report;
     ArrayList<Need> needs;
 
     public VitaminADewormingNeeds(BaseReport report) throws SQLException{
+        this.logger = Logger.getLogger(this.getClass().getName());
         this.report = report;
         this.needs = generateNeeds();
     }
@@ -57,6 +60,8 @@ public class VitaminADewormingNeeds extends SurveyDatasource implements Needs {
                 needs.add(Double.toString(results.getInt(1)));
                 needs.add(Double.toString(results.getInt(2)));
                 needs.add(Double.toString(results.getInt(3)));
+            } else {
+                //ToDo: Issue: handling exceptions
                 throw new SQLException();
             }
             return needs;

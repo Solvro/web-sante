@@ -65,6 +65,8 @@ public class VitaminADewormingActions extends SurveyDatasource implements Action
                 needs.add(Double.toString(results.getInt(1)));
                 needs.add(Double.toString(results.getInt(2)));
                 needs.add(Double.toString(results.getInt(3)));
+            } else {
+                //ToDo: issue: manage handling exceptions
                 throw new SQLException();
             }
             return needs;
