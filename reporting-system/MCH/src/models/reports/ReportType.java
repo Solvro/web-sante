@@ -53,7 +53,6 @@ public enum ReportType {
         }
     };
 
-
     String title;
 
     ReportType(String title) {
