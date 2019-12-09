@@ -13,8 +13,6 @@ import java.util.logging.Logger;
 
 public class VitaminADewormingNeeds extends SurveyDatasource implements Needs {
     protected Logger logger;
-
-public class VitaminADewormingNeeds extends SurveyDatasource implements Needs {
     BaseReport report;
     ArrayList<Need> needs;
 
@@ -31,7 +29,7 @@ public class VitaminADewormingNeeds extends SurveyDatasource implements Needs {
 
     @Override
     public String getGeneralTarget() {
-        return null;
+        return "0";
     }
 
     @Override
