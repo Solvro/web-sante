@@ -17,7 +17,6 @@ public class VitaminADewormingNeeds extends SurveyDatasource implements Needs {
     ArrayList<Need> needs;
 
     public VitaminADewormingNeeds(BaseReport report) throws SQLException{
-        this.logger = Logger.getLogger(this.getClass().getName());
         this.report = report;
         this.needs = generateNeeds();
     }
@@ -37,7 +36,7 @@ public class VitaminADewormingNeeds extends SurveyDatasource implements Needs {
         return this.needs;
     }
 
-    private ArrayList<String> fetchNeeds() throws SQLException{
+    private ArrayList<String> fetchNeeds() throws SQLException {
         String geoCodeFilter = getGeoCodeFilter(report.getHeader().getProvince(),
                 report.getHeader().getDistrict(), report.getHeader().getLLG(),
                 report.getHeader().getWard(), report.getHeader().getCensusUnit());
@@ -58,8 +57,6 @@ public class VitaminADewormingNeeds extends SurveyDatasource implements Needs {
                 needs.add(Double.toString(results.getInt(1)));
                 needs.add(Double.toString(results.getInt(2)));
                 needs.add(Double.toString(results.getInt(3)));
-            } else {
-                //ToDo: Issue: handling exceptions
                 throw new SQLException();
             }
             return needs;
@@ -69,7 +66,7 @@ public class VitaminADewormingNeeds extends SurveyDatasource implements Needs {
         }
     }
 
-    private ArrayList<Need> generateNeeds() throws SQLException{
+    private ArrayList<Need> generateNeeds() throws SQLException {
         ArrayList<String> data = fetchNeeds();
         ArrayList<Need> needs = new ArrayList<>();
         needs.add(new Need("No. of children 6-12 month who need Vitamin A: ",
