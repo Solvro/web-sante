@@ -60,4 +60,115 @@ public class ReportCreatorData {
         this.regions = regions;
     }
 
+    public void setProvinces(String region) throws Exception{
+        int connErrors = Datasource.MAX_RECONNECTS;
+        ArrayList<Province> provinces = null;
+
+        while (provinces == null) {
+            try {
+                Datasource.openConnection();
+                provinces = CensusDatasource.queryProvincesByRegion(region);
+//                provinces.add(0, new Province("All", "??"));
+            } catch (Exception e) {
+                connErrors = DatabaseExceptionHandler.handleException(connErrors, e);
+            } finally {
+                try {
+                    Datasource.closeConnection();
+                } catch (SQLException e) {
+                    e.printStackTrace();    //Throw or not?
+                }
+            }
+        }
+        this.provinces = provinces;
+    }
+
+    public void setDistricts(Province province) throws Exception {
+        int connErrors = Datasource.MAX_RECONNECTS;
+        ArrayList<District> districts = null;
+
+        while (districts == null) {
+            try {
+                Datasource.openConnection();
+                districts = CensusDatasource.queryDistrict(province);
+//                districts.add(0, new District("All", "??", "??"));
+            } catch (Exception e) {
+                connErrors = DatabaseExceptionHandler.handleException(connErrors, e);
+            } finally {
+                try {
+                    Datasource.closeConnection();
+                } catch (SQLException e) {
+                    e.printStackTrace();    //Throw or not?
+                }
+            }
+        }
+        this.districts = districts;
+    }
+
+    public void setLLGs(District district) throws Exception {
+        int connErrors = Datasource.MAX_RECONNECTS;
+        ArrayList<LLG> llgs = null;
+
+        while (llgs == null) {
+            try {
+                Datasource.openConnection();
+                llgs = CensusDatasource.queryLLG(district);
+//                llgs.add(0, new LLG("All", "??", "??", "??"));
+            } catch (Exception e) {
+                connErrors = DatabaseExceptionHandler.handleException(connErrors, e);
+            } finally {
+                try {
+                    Datasource.closeConnection();
+                } catch (SQLException e) {
+                    e.printStackTrace();    //Throw or not?
+                }
+            }
+        }
+        this.llgs = llgs;
+    }
+
+    public void setWards(LLG llg) throws Exception {
+        int connErrors = Datasource.MAX_RECONNECTS;
+        ArrayList<Ward> wards = null;
+
+        while (wards == null) {
+            try {
+                Datasource.openConnection();
+                wards = CensusDatasource.queryWard(llg);
+//                wards.add(0, new Ward("All", "??", "??", "??", "??"));
+            } catch (Exception e) {
+                connErrors = DatabaseExceptionHandler.handleException(connErrors, e);
+            } finally {
+                try {
+                    Datasource.closeConnection();
+                } catch (SQLException e) {
+                    e.printStackTrace();    //Throw or not?
+                }
+            }
+        }
+        this.wards = wards;
+    }
+
+    public void setCensusUnits(Ward ward) throws Exception {
+        int connErrors = Datasource.MAX_RECONNECTS;
+        ArrayList<CensusUnit> censusUnits = null;
+
+        while (censusUnits == null) {
+            try {
+                Datasource.openConnection();
+                censusUnits = CensusDatasource.queryCensusUnit(ward);
+//                censusUnits.add(0, new CensusUnit("All", "??", "??", "??",
+//                        "??", "???"));
+            } catch (Exception e) {
+                connErrors = DatabaseExceptionHandler.handleException(connErrors, e);
+            } finally {
+                try {
+                    Datasource.closeConnection();
+                } catch (SQLException e) {
+                    e.printStackTrace();    //Throw or not?
+                }
+            }
+        }
+        this.censusUnits = censusUnits;
+    }
+
 }

@@ -1,39 +1,50 @@
 package gui;
 
+import database.CensusDatasource;
+import database.reporting_period.Month;
+import database.reporting_period.Year;
+import gui.datamodel.cencsus_cb_listeners.*;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import gui.datamodel.*;
+import models.interfaces.Report;
+import models.objects.administration.*;
+import models.reports.ReportType;
+import sample.ReportController;
 
+import java.sql.SQLException;
 import java.util.logging.Logger;
 
 public class ReportCreatorController {
     @FXML
-    private ChoiceBox categoryCB;
+    public ChoiceBox categoryCB;
     @FXML
-    private ChoiceBox regionCB;
+    public ChoiceBox regionCB;
     @FXML
-    private ChoiceBox provinceCB;
+    public ChoiceBox provinceCB;
     @FXML
-    private ChoiceBox districtCB;
+    public ChoiceBox districtCB;
     @FXML
-    private ChoiceBox llgCB;
+    public ChoiceBox llgCB;
     @FXML
-    private ChoiceBox wardCB;
+    public ChoiceBox wardCB;
     @FXML
-    private ChoiceBox censusCB;
+    public ChoiceBox censusCB;
     @FXML
-    private ChoiceBox yearCB;
+    public ChoiceBox yearCB;
     @FXML
-    private ChoiceBox monthCB;
+    public ChoiceBox monthCB;
     @FXML
-    private Button generateButton;
+    public Button generateButton;
     @FXML
-    private Label message;
+    public Label message;
 
-    protected Logger logger;
-    private ReportCreatorData creatorData;
+    public Logger logger;
+    public ReportCreatorData creatorData;
 
     public ReportCreatorController() {
         this.logger = Logger.getLogger(this.getClass().getName());
@@ -66,13 +77,54 @@ public class ReportCreatorController {
             message.setText("Failed to connect with database: " + e.getMessage() +
                     "\n Restart program in a few minutes.");
             regionCB.setDisable(true);
+            return;
         }
+
+        regionCB.getSelectionModel().selectedIndexProperty().addListener(new RegionCBListener(this));
+        provinceCB.getSelectionModel().selectedIndexProperty().addListener(new ProvinceCBListener(this));
+        districtCB.getSelectionModel().selectedIndexProperty().addListener(new DistrictCBListener(this));
+        llgCB.getSelectionModel().selectedIndexProperty().addListener(new LLGCBListener(this));
+        wardCB.getSelectionModel().selectedIndexProperty().addListener(new WardCBListener(this));
+
     }
 
     @FXML
     protected void createReport() {
-        message.setVisible(true);
-        message.setText("Generate...");
+        if (allSelected()) {
+            try {
+                ReportController reportController = new ReportController();
+                reportController.createReport(
+                        (Region) regionCB.getSelectionModel().getSelectedItem(),
+                        (Province) provinceCB.getSelectionModel().getSelectedItem(),
+                        (District) districtCB.getSelectionModel().getSelectedItem(),
+                        (LLG) llgCB.getSelectionModel().getSelectedItem(),
+                        (Ward) wardCB.getSelectionModel().getSelectedItem(),
+                        (CensusUnit) censusCB.getSelectionModel().getSelectedItem(),
+                        (Year) yearCB.getSelectionModel().getSelectedItem(),
+                        (Month) monthCB.getSelectionModel().getSelectedItem(),
+                        (ReportType) categoryCB.getSelectionModel().getSelectedItem());
+
+//                reportController.displayReport();
+                message.setVisible(true);
+                message.setText("Report was successfully created!");
+            } catch (Exception e) {
+                e.printStackTrace();
+                message.setVisible(true);
+                message.setText("Failed to create report: " + e.getMessage());
+            }
+        } else {
+            message.setVisible(true);
+            message.setText("Select all properties first!");
+        }
     }
+
+    private boolean allSelected() {
+        return !(categoryCB.getSelectionModel().isEmpty() || regionCB.getSelectionModel().isEmpty()
+            || provinceCB.getSelectionModel().isEmpty() || districtCB.getSelectionModel().isEmpty()
+            || llgCB.getSelectionModel().isEmpty() || wardCB.getSelectionModel().isEmpty()
+            || censusCB.getSelectionModel().isEmpty() || yearCB.getSelectionModel().isEmpty()
+            || monthCB.getSelectionModel().isEmpty());
+    }
+
 
 }
