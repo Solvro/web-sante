@@ -3,30 +3,16 @@ package sample;
 import database.Datasource;
 import database.reporting_period.Month;
 import database.reporting_period.Year;
-import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.stage.Stage;
 import models.objects.administration.*;
 import models.reports.ReportType;
+import views.reports.FileSupport;
 
 import java.util.ArrayList;
 
-public class Main extends Application {
-
-    @Override
-    public void start(Stage primaryStage) throws Exception{
-        Parent root = FXMLLoader.load(getClass().getResource("sample.fxml"));
-        primaryStage.setTitle("Hello World");
-        primaryStage.setScene(new Scene(root, 300, 275));
-        primaryStage.show();
-    }
-
+public class Main {
 
     public static void main(String[] args) {
         Datasource.openConnection();
-        //launch(args);
 
         //Developement report display ToDo: Remove before release
 //        Default:
@@ -46,7 +32,15 @@ public class Main extends Application {
                 new Ward("Megiar", "13", "05", "14", "12"),
                 new CensusUnit("Megiar", "13", "05", "14", "12", "008"),
                 Year._2019, Month.JANUARY, ReportType.VITAMIN_A_AND_DEWORMING);
-        reportController.displayReport();
+        //reportController.displayReport();
+
+        //MdReport report = new MdReport();
+        //System.out.println(reportController.toString());
+
+        //String out = report.generate(reportController.toString());
+
+        reportController.generateMarkdown();
+
         Datasource.closeConnection();
     }
 }
