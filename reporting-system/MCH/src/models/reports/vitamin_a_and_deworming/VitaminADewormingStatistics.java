@@ -1,6 +1,7 @@
 package models.reports.vitamin_a_and_deworming;
 
 import database.SurveyDatasource;
+import models.interfaces.Report;
 import models.objects.report_elements.GeneralStatistics;
 import models.objects.report_elements.Target;
 import models.reports.BaseReport;
@@ -11,31 +12,17 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
-<<<<<<< HEAD
 import java.util.logging.Logger;
 
 public class VitaminADewormingStatistics extends BaseStatistics {
     protected Logger logger;
-=======
 
-public class VitaminADewormingStatistics extends BaseStatistics {
-<<<<<<< HEAD
->>>>>>> #36 | Report 'Children immunizations' implemented, waiting for response from Doctor
-=======
->>>>>>> #47 | Resolved conflicts
->>>>>>> 43-maternal-and-child-death-audit
     ArrayList<Target> targetPopulation;
 
     public VitaminADewormingStatistics(BaseReport report) throws SQLException {
         super(report);
-<<<<<<< HEAD
         this.logger = Logger.getLogger(this.getClass().getName());
-=======
-<<<<<<< HEAD
->>>>>>> #36 | Report 'Children immunizations' implemented, waiting for response from Doctor
-=======
->>>>>>> #47 | Resolved conflicts
->>>>>>> 43-maternal-and-child-death-audit
+
         this.targetPopulation = generateTargetPopulation();
     }
 
@@ -55,17 +42,8 @@ public class VitaminADewormingStatistics extends BaseStatistics {
                 "\" AND " + COLUMN_IDD001 + " LIKE \"" + report.getHeader().getMonth().getCode() +
                 "\" AND " + COLUMN_IDD002 + " LIKE \"" + geoCodeFilter + "\"";
 
-<<<<<<< HEAD
         logger.info("geoCodeFilter: " + geoCodeFilter);
         logger.info("Query: "+ query);
-=======
-        System.out.println("VitaminADeworming.fetchTargetPopulation.geoCodeFilter: " + geoCodeFilter);
-        System.out.println("Query: "+ query);
-<<<<<<< HEAD
->>>>>>> #36 | Report 'Children immunizations' implemented, waiting for response from Doctor
-=======
->>>>>>> #47 | Resolved conflicts
->>>>>>> 43-maternal-and-child-death-audit
 
         try(Statement statement = connection.createStatement();
             ResultSet results = statement.executeQuery(query)) {
@@ -73,16 +51,8 @@ public class VitaminADewormingStatistics extends BaseStatistics {
             if (results.next()) {
                 data.add(Integer.toString(results.getInt(1)));
             } else {
-<<<<<<< HEAD
-                //ToDo: issue: manage handling exceptions
-=======
                 //ToDo: How to treat this scenario?
                 System.err.println("VitaminADeworming.fetchTargetPopulation: Wrong result set");
-<<<<<<< HEAD
->>>>>>> #36 | Report 'Children immunizations' implemented, waiting for response from Doctor
-=======
->>>>>>> #47 | Resolved conflicts
->>>>>>> 43-maternal-and-child-death-audit
                 throw new SQLException();
             }
             return data;
