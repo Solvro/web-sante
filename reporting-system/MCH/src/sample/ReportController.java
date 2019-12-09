@@ -17,15 +17,18 @@ public class ReportController {
     public void createReport(Region region, Province province, District district,
                              LLG llg, Ward ward, CensusUnit censusUnit, Year year,
                              Month month, ReportType reportType) throws Exception{
+        System.out.println("------------------------REPORT-----------------------");
         Report report = reportType.getReport();
         int connErrors = Datasource.MAX_RECONNECTS;
         this.report = null;
 
         while (this.report == null) {
+            System.out.println("iter");
             try {
                 Datasource.openConnection();
                 report.fillReport(region, province, district, llg, ward, censusUnit, year, month);
                 this.report = report;
+                System.out.println("this.report");
             } catch (SQLException e) {
                 e.printStackTrace();
                 connErrors--;
