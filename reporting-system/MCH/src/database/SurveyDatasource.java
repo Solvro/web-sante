@@ -19,6 +19,7 @@ public class SurveyDatasource extends Datasource{
     public static final String COLUMN_STARTLANGUAGE = "startlanguage";
     public static final String COLUMN_SEED = "seed";
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
     public static final String COLUMN_IDD000 = "841669X81X1288";    //year
@@ -276,6 +277,8 @@ public class SurveyDatasource extends Datasource{
     public static final String COLUMN_EEI216 = "841669X98X1286";
 =======
 >>>>>>> 34-skin-diseases-in-children
+=======
+>>>>>>> 43-maternal-and-child-death-audit
     public static final String COLUMN_IDD000 = "841669X2X253";
     public static final String COLUMN_IDD001 = "841669X2X1";
     public static final String COLUMN_IDD002 = "841669X2X252";
@@ -530,9 +533,12 @@ public class SurveyDatasource extends Datasource{
     public static final String COLUMN_EEI215 = "841669X19X250";
     public static final String COLUMN_EEI216 = "841669X19X251";
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> Resolved build failure
 >>>>>>> 34-skin-diseases-in-children
+=======
+>>>>>>> 43-maternal-and-child-death-audit
 
     protected static String getGeoCodeFilter(Province province, District district,
                                              LLG llg, Ward ward, CensusUnit censusUnit) {

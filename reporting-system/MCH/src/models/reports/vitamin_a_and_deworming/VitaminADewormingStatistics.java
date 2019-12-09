@@ -19,7 +19,11 @@ public class VitaminADewormingStatistics extends BaseStatistics {
 =======
 
 public class VitaminADewormingStatistics extends BaseStatistics {
+<<<<<<< HEAD
 >>>>>>> #36 | Report 'Children immunizations' implemented, waiting for response from Doctor
+=======
+>>>>>>> #47 | Resolved conflicts
+>>>>>>> 43-maternal-and-child-death-audit
     ArrayList<Target> targetPopulation;
 
     public VitaminADewormingStatistics(BaseReport report) throws SQLException {
@@ -27,7 +31,11 @@ public class VitaminADewormingStatistics extends BaseStatistics {
 <<<<<<< HEAD
         this.logger = Logger.getLogger(this.getClass().getName());
 =======
+<<<<<<< HEAD
 >>>>>>> #36 | Report 'Children immunizations' implemented, waiting for response from Doctor
+=======
+>>>>>>> #47 | Resolved conflicts
+>>>>>>> 43-maternal-and-child-death-audit
         this.targetPopulation = generateTargetPopulation();
     }
 
@@ -53,7 +61,11 @@ public class VitaminADewormingStatistics extends BaseStatistics {
 =======
         System.out.println("VitaminADeworming.fetchTargetPopulation.geoCodeFilter: " + geoCodeFilter);
         System.out.println("Query: "+ query);
+<<<<<<< HEAD
 >>>>>>> #36 | Report 'Children immunizations' implemented, waiting for response from Doctor
+=======
+>>>>>>> #47 | Resolved conflicts
+>>>>>>> 43-maternal-and-child-death-audit
 
         try(Statement statement = connection.createStatement();
             ResultSet results = statement.executeQuery(query)) {
@@ -66,7 +78,11 @@ public class VitaminADewormingStatistics extends BaseStatistics {
 =======
                 //ToDo: How to treat this scenario?
                 System.err.println("VitaminADeworming.fetchTargetPopulation: Wrong result set");
+<<<<<<< HEAD
 >>>>>>> #36 | Report 'Children immunizations' implemented, waiting for response from Doctor
+=======
+>>>>>>> #47 | Resolved conflicts
+>>>>>>> 43-maternal-and-child-death-audit
                 throw new SQLException();
             }
             return data;
