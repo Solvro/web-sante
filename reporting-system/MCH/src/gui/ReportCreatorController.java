@@ -104,7 +104,7 @@ public class ReportCreatorController {
                         (Month) monthCB.getSelectionModel().getSelectedItem(),
                         (ReportType) categoryCB.getSelectionModel().getSelectedItem());
 
-//                reportController.displayReport();
+                reportController.displayReport();
                 message.setVisible(true);
                 message.setText("Report was successfully created!");
             } catch (Exception e) {

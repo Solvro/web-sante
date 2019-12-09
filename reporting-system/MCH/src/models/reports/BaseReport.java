@@ -11,8 +11,8 @@ import java.sql.SQLTimeoutException;
 
 public abstract class BaseReport implements Report {
     protected String title;
-    protected int errorsLimit = Datasource.QUERY_ERR_LIMIT;
-    protected boolean reportFilled = false;
+    protected int errorsLimit;
+    protected boolean reportFilled;
 
     Region region;
     Province province;
@@ -41,6 +41,8 @@ public abstract class BaseReport implements Report {
         this.needs = null;
         this.actions = null;
         this.related = null;
+        this.reportFilled = false;
+        this.errorsLimit  = Datasource.QUERY_ERR_LIMIT;
     }
 
     @Override

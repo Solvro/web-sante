@@ -1,11 +1,17 @@
 package gui;
 
+import database.reporting_period.Month;
 import database.reporting_period.Year;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import models.objects.administration.*;
+import models.reports.ReportType;
+import sample.ReportController;
+
+import java.util.ArrayList;
 
 public class GUI extends Application {
 
