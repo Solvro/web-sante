@@ -41,6 +41,7 @@ public class StatisticsGraph {
         chart.setLegendSide(Side.RIGHT);
 
         Scene scene = new Scene(chart, 640, 280);
+
         scene.getStylesheets().add(getClass().getResource("GraphStyles.css").toExternalForm());
         chart.applyCss();
     }
