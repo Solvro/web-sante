@@ -31,6 +31,7 @@ public class VitaminADewormingRelated extends SurveyDatasource implements Relate
     @Override
     public ArrayList<ReportType> getRelatedReports() {
         return new ArrayList<>();
+<<<<<<< HEAD
     }
 
     private ArrayList<String[]>[] fetchData() throws Exception{
