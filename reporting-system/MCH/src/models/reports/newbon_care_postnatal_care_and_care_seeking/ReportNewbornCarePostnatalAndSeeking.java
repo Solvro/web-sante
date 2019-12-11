@@ -15,12 +15,29 @@ public class ReportNewbornCarePostnatalAndSeeking  extends BaseReport {
         super.fillReport(region, province, district, llg, ward, censusUnit, year, month);
         this.title = "Maternal and child death audit";
         this.header = new BaseHeader(this);
-        this.statistics = new NewbornCarePCAndCS_Statistics(this);
         this.targets = new NewbornCarePCAndCS_Targets();
-        this.needs = new NewbornCarePCAndCS_Needs(this);
-        this.graph = new NewbornCarePCAndCS_Graph(this);
-        this.actions = new NewbornCarePCAndCS_Actions(this);
-        this.related = new NewbornCarePCAndCS_Related(this);
 
+        while (!reportFilled) {
+            try {
+                if (this.statistics == null) {
+                    this.statistics = new NewbornCarePCAndCS_Statistics(this);
+                }
+                if (this.graph == null) {
+                    this.graph = new NewbornCarePCAndCS_Graph(this);
+                }
+                if (this.needs == null) {
+                    this.needs = new NewbornCarePCAndCS_Needs(this);
+                }
+                if (this.actions == null) {
+                    this.actions = new NewbornCarePCAndCS_Actions(this);
+                }
+                if (this.related == null) {
+                    this.related = new NewbornCarePCAndCS_Related(this);
+                }
+                reportFilled = true;
+            } catch (Exception exception) {
+                exceptionHandler(exception);
+            }
+        }
     }
 }

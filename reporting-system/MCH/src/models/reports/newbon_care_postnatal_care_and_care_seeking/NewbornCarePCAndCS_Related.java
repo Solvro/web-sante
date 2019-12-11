@@ -50,13 +50,20 @@ public class NewbornCarePCAndCS_Related extends SurveyDatasource implements Rela
                 " FROM " + TABLE_ANSWERS +
                 " WHERE " + COLUMN_IDD000 + " LIKE \"" + report.getHeader().getYear().getCode() +
                 "\" AND " + COLUMN_IDD001 + " LIKE \"" + report.getHeader().getMonth().getCode() +
-                "\" AND " + COLUMN_IDD002 + " LIKE \"" + geoCodeFilter + "\"";
+                "\" AND " + COLUMN_IDD002 + " LIKE \"" + geoCodeFilter + "\"" +
+                " AND  (" + COLUMN_ENC010 + " > 0 OR " + COLUMN_ENC015 + " > 0)";
 
         logger.info("geoCodeFilter: " + geoCodeFilter);
         logger.info("Query: "+ query);
 
-        try (Statement statement = connection.createStatement();
-             ResultSet results = statement.executeQuery(query)) {
+        Statement statement = null;
+        ResultSet results = null;
+
+        try {
+            statement = connection.createStatement();
+            statement.setQueryTimeout(QUERY_TIMEOUT);
+            logger.info("Query timeout: "+ statement.getQueryTimeout());
+            results = statement.executeQuery(query);
             while (results.next()) {
                 int postnatal = results.getInt(3);
                 int doctor = results.getInt(4);
@@ -73,9 +80,10 @@ public class NewbornCarePCAndCS_Related extends SurveyDatasource implements Rela
 
             return data;
         } catch (SQLException exception) {
-            //ToDo: issue: manage handling exceptions
             exception.printStackTrace();
             throw exception;
+        } finally {
+            handleQueryElements(statement, results);
         }
     }
 
