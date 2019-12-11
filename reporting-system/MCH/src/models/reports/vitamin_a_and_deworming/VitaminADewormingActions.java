@@ -13,7 +13,6 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.logging.Logger;
 
-
 public class VitaminADewormingActions extends SurveyDatasource implements Actions {
     protected Logger logger;
     BaseReport report;

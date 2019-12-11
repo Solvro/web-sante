@@ -1,6 +1,7 @@
 package models.reports.vitamin_a_and_deworming;
 
 import database.SurveyDatasource;
+import models.interfaces.Report;
 import models.objects.report_elements.GeneralStatistics;
 import models.objects.report_elements.Target;
 import models.reports.BaseReport;
@@ -15,11 +16,13 @@ import java.util.logging.Logger;
 
 public class VitaminADewormingStatistics extends BaseStatistics {
     protected Logger logger;
+
     ArrayList<Target> targetPopulation;
 
     public VitaminADewormingStatistics(BaseReport report) throws SQLException {
         super(report);
         this.logger = Logger.getLogger(this.getClass().getName());
+
         this.targetPopulation = generateTargetPopulation();
     }
 
@@ -47,9 +50,9 @@ public class VitaminADewormingStatistics extends BaseStatistics {
             ArrayList<String> data = new ArrayList<>();
             if (results.next()) {
                 data.add(Integer.toString(results.getInt(1)));
-                data.add(Integer.toString(results.getInt(2)));
             } else {
-                //ToDo: issue: manage handling exceptions
+                //ToDo: How to treat this scenario?
+                System.err.println("VitaminADeworming.fetchTargetPopulation: Wrong result set");
                 throw new SQLException();
             }
             return data;

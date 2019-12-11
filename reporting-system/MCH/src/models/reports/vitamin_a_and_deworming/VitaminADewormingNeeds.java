@@ -29,7 +29,7 @@ public class VitaminADewormingNeeds extends SurveyDatasource implements Needs {
 
     @Override
     public String getGeneralTarget() {
-        return null;
+        return "0";
     }
 
     @Override
@@ -37,7 +37,7 @@ public class VitaminADewormingNeeds extends SurveyDatasource implements Needs {
         return this.needs;
     }
 
-    private ArrayList<String> fetchNeeds() throws SQLException{
+    private ArrayList<String> fetchNeeds() throws SQLException {
         String geoCodeFilter = getGeoCodeFilter(report.getHeader().getProvince(),
                 report.getHeader().getDistrict(), report.getHeader().getLLG(),
                 report.getHeader().getWard(), report.getHeader().getCensusUnit());
@@ -69,7 +69,7 @@ public class VitaminADewormingNeeds extends SurveyDatasource implements Needs {
         }
     }
 
-    private ArrayList<Need> generateNeeds() throws SQLException{
+    private ArrayList<Need> generateNeeds() throws SQLException {
         ArrayList<String> data = fetchNeeds();
         ArrayList<Need> needs = new ArrayList<>();
         needs.add(new Need("No. of children 6-12 month who need Vitamin A: ",

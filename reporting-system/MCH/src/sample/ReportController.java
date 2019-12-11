@@ -6,8 +6,7 @@ import models.interfaces.Report;
 import models.objects.administration.*;
 import models.objects.report_elements.*;
 import models.reports.ReportType;
-
-import java.util.Locale;
+import views.reports.ReportBuilder;
 
 public class ReportController {
     Report report;
@@ -26,6 +25,10 @@ public class ReportController {
     }
 
     //ToDo: function returning ReportView - markdown
+    public void generateMarkdown() {
+        ReportBuilder report = new ReportBuilder();
+        report.generate(this.report, "C:\\Users\\kokoc\\Desktop\\sample");
+    }
 
     //ToDo: Remove before release
     public void displayReport() {
@@ -41,7 +44,7 @@ public class ReportController {
                     "\ncensusUnit: " + report.getHeader().getCensusUnit().getName() +
                     "\nyear: " + report.getHeader().getYear().toString() +
                     "\nmonth: " + report.getHeader().getMonth().toString());
-            System.out.println("\nTARGETS:");
+            System.out.println("\nTARGETS:\n");
             for (String target: report.getTargets().getTargets()) {
                 System.out.println(target);
             }
@@ -82,6 +85,75 @@ public class ReportController {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
 
+
+    //TODO remove before release
+    @Override
+    public String toString() {
+        StringBuilder out = new StringBuilder();
+        try {
+            out.append("\nCLASS:" + report.getClass().getName());
+            out.append("\nHEADER:" +
+                    "\ntitle: " + report.getHeader().getTitle() +
+                    "\nregion: " + report.getHeader().getRegion().getName() +
+                    "\nprovince: " + report.getHeader().getProvince().getName() +
+                    "\ndistrict: " + report.getHeader().getDistrict().getName() +
+                    "\nllg: " + report.getHeader().getLLG().getName() +
+                    "\nward: " + report.getHeader().getWard().getName() +
+                    "\ncensusUnit: " + report.getHeader().getCensusUnit().getName() +
+                    "\nyear: " + report.getHeader().getYear().toString() +
+                    "\nmonth: " + report.getHeader().getMonth().toString());
+            out.append("\nSTATISTICS:" +
+                    "\npopulation: " + report.getStatistics().getGeneralStatistics().getPopulation() +
+                    "\narea: " + report.getStatistics().getGeneralStatistics().getArea() +
+                    "\nhouseholds: " + report.getStatistics().getGeneralStatistics().getHouseholds());
+
+            for (Target target: report.getStatistics().getTargetPopulation()) {
+                out.append("\n" + target.getName() + ": " + target.getValue());
+            }
+
+            out.append("\nTARGETS:");
+            for (String target: report.getTargets().getTargets()) {
+                out.append("\n" + target);
+            }
+            out.append("\nNEEDS:" +
+                    "\ntitle: " + report.getNeeds().getTitle() +
+                    "\ngeneral target: " + report.getNeeds().getGeneralTarget());
+            for (Need need: report.getNeeds().getNeeds()) {
+                out.append("\n" + need.getName() + need.getValue() + ": target: " + need.getTarget());
+            }
+            out.append("\nGRAPH:" +
+                    "\ntitle:  " + report.getGraph().getTitle());
+            out.append("\ncategories:");
+            for (String category: report.getGraph().getCategories()) {
+                out.append("\n" + category);
+            }
+            out.append("\nSeries:");
+            for (GraphSeries series: report.getGraph().getSeries()) {
+                out.append("\n" + series.toString());
+            }
+            out.append("\nTargets:");
+            for (GraphTarget target: report.getGraph().getTargets()) {
+                out.append("\n" + target.toString());
+            }
+            out.append("\nACTIONS:" +
+                    "\ntitle: " + report.getActions().getTitle() +
+                    "\ntarget: " + report.getActions().getTarget() +
+                    "\ncomment: " + report.getActions().getComment() +
+                    "\nactions: ");
+            for (Action action: report.getActions().getActions()) {
+                out.append("\n" + action.toString());
+            }
+            out.append("\nRELATED:" +
+                    "\nrelated reports: " + report.getRelated().getRelatedReports().toString() +
+                    "\nrelated lists:");
+            for (SummaryList list: report.getRelated().getRelatedLists()) {
+                out.append("\n" + list);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return out.toString();
     }
 }
