@@ -1,6 +1,5 @@
 package sample;
 
-import database.Datasource;
 import database.reporting_period.Month;
 import database.reporting_period.Year;
 import models.interfaces.Report;
@@ -8,7 +7,6 @@ import models.objects.administration.*;
 import models.objects.report_elements.*;
 import models.reports.ReportType;
 
-import java.sql.SQLException;
 import java.util.Locale;
 
 public class ReportController {
@@ -16,39 +14,15 @@ public class ReportController {
 
     public void createReport(Region region, Province province, District district,
                              LLG llg, Ward ward, CensusUnit censusUnit, Year year,
-                             Month month, ReportType reportType) throws Exception{
+                             Month month, ReportType reportType) {
         Report report = reportType.getReport();
-
-        int connErrors = Datasource.MAX_RECONNECTS;
-        this.report = null;
-
-        while (this.report == null) {
-            try {
-                Datasource.openConnection();
-                report.fillReport(region, province, district, llg, ward, censusUnit, year, month);
-                this.report = report;
-            } catch (SQLException e) {
-                e.printStackTrace();
-                connErrors--;
-                if (connErrors == 0) {
-                    throw e;
-                }
-                try {
-                    Thread.sleep(Datasource.INITIAL_TIMEOUT*1000);
-                } catch (InterruptedException ex) {
-                    ex.printStackTrace();
-                }
-            } catch (Exception e) {
-                e.printStackTrace();
-                throw e;
-            } finally {
-                try {
-                    Datasource.closeConnection();
-                } catch (SQLException e) {
-                    e.printStackTrace();
-                }
-            }
+        try {
+            report.fillReport(region, province, district, llg, ward, censusUnit, year, month);
+        } catch (Exception e) {
+            //ToDo: Issue #47 - Reports generating and database exceptions handling
+            e.printStackTrace();
         }
+        this.report = report;
     }
 
     //ToDo: function returning ReportView - markdown

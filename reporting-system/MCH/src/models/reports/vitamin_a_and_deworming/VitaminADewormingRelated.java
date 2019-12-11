@@ -63,14 +63,8 @@ public class VitaminADewormingRelated extends SurveyDatasource implements Relate
         logger.info("geoCodeFilter: " + geoCodeFilter);
         logger.info("Query: "+ query);
 
-        Statement statement = null;
-        ResultSet results = null;
-
-        try {
-            statement = connection.createStatement();
-            statement.setQueryTimeout(QUERY_TIMEOUT);
-            logger.info("Query timeout: "+ statement.getQueryTimeout());
-            results = statement.executeQuery(query);
+        try (Statement statement = connection.createStatement();
+             ResultSet results = statement.executeQuery(query)) {
             while (results.next()) {
                 int vitA100 = results.getInt(childsMissVitA100Index);
                 int vitA200 = results.getInt(childsMissVitA200Index);
@@ -91,10 +85,9 @@ public class VitaminADewormingRelated extends SurveyDatasource implements Relate
             }
             return data;
         } catch (SQLException exception) {
+            //ToDo: issue: manage handling exceptions
             exception.printStackTrace();
             throw exception;
-        } finally {
-            handleQueryElements(statement, results);
         }
     }
 
