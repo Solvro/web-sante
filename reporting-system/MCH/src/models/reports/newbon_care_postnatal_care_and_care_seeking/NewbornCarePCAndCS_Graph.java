@@ -4,6 +4,7 @@ import database.reporting_period.Month;
 import models.interfaces.Graph;
 import models.objects.report_elements.GraphSeries;
 import models.objects.report_elements.GraphTarget;
+import models.objects.report_elements.InvalidGraphTargetException;
 import models.reports.BaseReport;
 
 import java.sql.ResultSet;
@@ -55,9 +56,10 @@ public class NewbornCarePCAndCS_Graph extends SurveyDatasource implements Graph 
                 report.getHeader().getDistrict(), report.getHeader().getLLG(),
                 report.getHeader().getWard(), report.getHeader().getCensusUnit());
 
-        String query = "SELECT SUM((" + COLUMN_ENC006 + " - " + COLUMN_ENC010  + ") / " + COLUMN_ENC006 + "), " +
-                "SUM((" + COLUMN_ENC006 + " - " + COLUMN_ENC011 + ") / " + COLUMN_ENC006 + "), " +
-                "SUM((" + COLUMN_ENC006 + " - " + COLUMN_ENC015 + ") / " + COLUMN_ENC006 + ") " +
+        String query = "SELECT SUM(" + COLUMN_ENC006 + "), " +  // All children 0-1 months
+                "SUM(" + COLUMN_ENC010 + "), " +                // Newborns who were not seen by health worker at least twice since born
+                "SUM(" + COLUMN_ENC011 + "), " +                // Newborns who were not seen by health worker during 7 days after born
+                "SUM(" + COLUMN_ENC015 + ") " +                 // Newborns who were not seen by health worker and were sick
                 "FROM " + TABLE_ANSWERS +
                 " WHERE " + COLUMN_IDD000 + " LIKE \"" + report.getHeader().getYear().getCode()+
                 "\" AND " + COLUMN_IDD002 + " LIKE \"" + geoCodeFilter + "\"" +
@@ -66,21 +68,29 @@ public class NewbornCarePCAndCS_Graph extends SurveyDatasource implements Graph 
         logger.info("geoCodeFilter: " + geoCodeFilter);
         logger.info("Query: " + query);
 
-        try (Statement statement = connection.createStatement();
-             ResultSet resultSet = statement.executeQuery(query)) {
+        Statement statement = null;
+        ResultSet resultSet = null;
+
+        try {
+            statement = connection.createStatement();
+            statement.setQueryTimeout(QUERY_TIMEOUT);
+            logger.info("Query timeout: "+ statement.getQueryTimeout());
+            resultSet = statement.executeQuery(query);
             double[][] data = new double[3][12];
 
             int i = 0;
             while (resultSet.next()) {
-                data[0][i] = resultSet.getDouble(1);
-                data[1][i] = resultSet.getDouble(2);
-                data[2][i] = resultSet.getDouble(3);
+                data[0][i] = (resultSet.getDouble(1) - resultSet.getDouble(2)) /resultSet.getDouble(1);
+                data[1][i] = (resultSet.getDouble(1) - resultSet.getDouble(3)) /resultSet.getDouble(1);
+                data[2][i] = (resultSet.getDouble(1) - resultSet.getDouble(4)) /resultSet.getDouble(1);
                 i++;
             }
             return data;
         } catch (SQLException exception) {
-            System.err.println(exception.getMessage());
+            exception.printStackTrace();
             throw exception;
+        } finally {
+            handleQueryElements(statement, resultSet);
         }
     }
 
@@ -112,7 +122,7 @@ public class NewbornCarePCAndCS_Graph extends SurveyDatasource implements Graph 
         return categories;
     }
 
-    private ArrayList<GraphTarget> generateTargets() throws Exception{
+    private ArrayList<GraphTarget> generateTargets() throws InvalidGraphTargetException {
         ArrayList<GraphTarget> targets = new ArrayList<>();
         targets.add(new GraphTarget<>("Target A", 0.95, true));
         return targets;
