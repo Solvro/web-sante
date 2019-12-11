@@ -33,7 +33,7 @@ public class SkinDiseasesRelated extends SurveyDatasource implements Related {
         return new ArrayList<>();
     }
 
-    private ArrayList<String[]>[] fetchData() throws SQLException {
+    private ArrayList<String[]>[] fetchData() throws Exception {
         ArrayList<String[]>[] data = new ArrayList[3];
         for (int i = 0; i < 3; i++) {
             data[i] = new ArrayList<>();
@@ -44,19 +44,24 @@ public class SkinDiseasesRelated extends SurveyDatasource implements Related {
                 report.getHeader().getWard(), report.getHeader().getCensusUnit());
 
         String query = "SELECT " + COLUMN_IDD002 + ", " + COLUMN_IDD003 + ", " +
-                "SUM(" + COLUMN_EIB083 + " + " + COLUMN_EIA106 + "), " +
-                "SUM(" + COLUMN_EIB082 + " + " + COLUMN_EIA107 + ") " +
+                COLUMN_EIB083 + " + " + COLUMN_EIA106 + ", " +
+                COLUMN_EIB085 + " + " + COLUMN_EIA108 + " " +
                 "FROM " + TABLE_ANSWERS +
                 " WHERE " + COLUMN_IDD000 + " LIKE \"" + report.getHeader().getYear().getCode() +
                 "\" AND " + COLUMN_IDD001 + " LIKE \"" + report.getHeader().getMonth().getCode() +
-                "\" AND " + COLUMN_IDD002 + " LIKE \"" + geoCodeFilter + "\"" +
-                "GROUP BY " + COLUMN_IDD002 + ", " + COLUMN_IDD003 + ";";
+                "\" AND " + COLUMN_IDD002 + " LIKE \"" + geoCodeFilter + "\"";
 
         logger.info("geoCodeFilter: " + geoCodeFilter);
         logger.info("Query: "+ query);
 
-        try (Statement statement = connection.createStatement();
-             ResultSet results = statement.executeQuery(query)) {
+        Statement statement = null;
+        ResultSet results = null;
+
+        try {
+            statement = connection.createStatement();
+            statement.setQueryTimeout(QUERY_TIMEOUT);
+            logger.info("Query timeout: "+ statement.getQueryTimeout());
+            results = statement.executeQuery(query);
             while (results.next()) {
                 int diseases = results.getInt(3);
                 int diseasesUntreated = results.getInt(4);
@@ -73,9 +78,10 @@ public class SkinDiseasesRelated extends SurveyDatasource implements Related {
 
             return data;
         } catch (SQLException exception) {
-            //ToDo: issue: manage handling exceptions
             exception.printStackTrace();
             throw exception;
+        } finally {
+            handleQueryElements(statement, results);
         }
     }
 

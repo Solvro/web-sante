@@ -4,6 +4,7 @@ import database.SurveyDatasource;
 import models.interfaces.Actions;
 import models.objects.report_elements.Action;
 import models.reports.BaseReport;
+import models.reports.InvalidResultSetException;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -16,7 +17,7 @@ public class SkinDiseasesActions extends SurveyDatasource implements Actions {
     private BaseReport report;
     private ArrayList<Action> actions;
 
-    public SkinDiseasesActions(BaseReport report) throws Exception{
+    public SkinDiseasesActions(BaseReport report) throws Exception {
         this.logger = Logger.getLogger(this.getClass().getName());
         this.report = report;
         this.actions = generateActions();
@@ -59,8 +60,14 @@ public class SkinDiseasesActions extends SurveyDatasource implements Actions {
         logger.info("geoCodeFilter: " + geoCodeFilter);
         logger.info("Query: " + query);
 
-        try (Statement statement = connection.createStatement();
-             ResultSet results = statement.executeQuery(query)) {
+        Statement statement = null;
+        ResultSet results = null;
+
+        try {
+            statement = connection.createStatement();
+            statement.setQueryTimeout(QUERY_TIMEOUT);
+            logger.info("Query timeout: "+ statement.getQueryTimeout());
+            results = statement.executeQuery(query);
             ArrayList<String> needs = new ArrayList<>();
             if (results.next()) {
                 needs.add(Double.toString(results.getInt(1)));
@@ -68,13 +75,14 @@ public class SkinDiseasesActions extends SurveyDatasource implements Actions {
                 needs.add(Double.toString(results.getInt(3)));
                 needs.add(Double.toString(results.getInt(4)));
             } else {
-                //ToDo: issue: manage  handling exceptions
-                throw new SQLException();
+                throw new InvalidResultSetException(this.getClass().getName() +" : Wrong result set");
             }
             return needs;
         } catch (SQLException exception) {
-            System.err.println(exception.getMessage());
+            exception.printStackTrace();
             throw exception;
+        } finally {
+            handleQueryElements(statement, results);
         }
 
     }

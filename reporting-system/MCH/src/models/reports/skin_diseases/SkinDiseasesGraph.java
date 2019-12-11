@@ -5,6 +5,7 @@ import database.reporting_period.Month;
 import models.interfaces.Graph;
 import models.objects.report_elements.GraphSeries;
 import models.objects.report_elements.GraphTarget;
+import models.objects.report_elements.InvalidGraphTargetException;
 import models.reports.BaseReport;
 
 import java.sql.ResultSet;
@@ -54,7 +55,9 @@ public class SkinDiseasesGraph extends SurveyDatasource implements Graph {
                 report.getHeader().getDistrict(), report.getHeader().getLLG(),
                 report.getHeader().getWard(), report.getHeader().getCensusUnit());
 
-        String query = "SELECT SUM(" + COLUMN_EIB083 + "), " +
+        String query = "SELECT SUM(" + COLUMN_EIB061 + "), " +
+                "SUM(" + COLUMN_EIB083 + "), " +
+                "SUM(" + COLUMN_EIA086 + "), " +
                 "SUM(" + COLUMN_EIA106 + ") " +
                 "FROM " + TABLE_ANSWERS +
                 " WHERE " + COLUMN_IDD000 + " LIKE \"" + report.getHeader().getYear().getCode() +
@@ -65,20 +68,28 @@ public class SkinDiseasesGraph extends SurveyDatasource implements Graph {
         logger.info("geoCodeFilter: " + geoCodeFilter);
         logger.info("Query: " + query);
 
-        try (Statement statement = connection.createStatement();
-             ResultSet resultSet = statement.executeQuery(query)) {
+        Statement statement = null;
+        ResultSet resultSet = null;
+
+        try {
+            statement = connection.createStatement();
+            statement.setQueryTimeout(QUERY_TIMEOUT);
+            logger.info("Query timeout: "+ statement.getQueryTimeout());
+            resultSet = statement.executeQuery(query);
             double[][] data = new double[2][12];
 
             int i = 0;
             while (resultSet.next()) {
-                data[0][i] = resultSet.getInt(1);
-                data[1][i] = resultSet.getInt(2);
+                data[0][i] = (resultSet.getDouble(1) - resultSet.getDouble(2)) / resultSet.getDouble(1);
+                data[1][i] = (resultSet.getDouble(3) - resultSet.getDouble(4)) / resultSet.getDouble(3);
                 i++;
             }
             return data;
         } catch (SQLException exception) {
-            System.err.println(exception.getMessage());
+            exception.printStackTrace();
             throw exception;
+        } finally {
+            handleQueryElements(statement, resultSet);
         }
     }
 
@@ -107,7 +118,7 @@ public class SkinDiseasesGraph extends SurveyDatasource implements Graph {
         return categories;
     }
 
-    private ArrayList<GraphTarget> generateTargets() throws Exception{
+    private ArrayList<GraphTarget> generateTargets() throws InvalidGraphTargetException {
         ArrayList<GraphTarget> targets = new ArrayList<>();
         targets.add(new GraphTarget<>("Target A", 0.05, false));
         return targets;

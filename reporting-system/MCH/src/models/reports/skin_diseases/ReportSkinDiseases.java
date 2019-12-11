@@ -14,12 +14,29 @@ public class ReportSkinDiseases extends BaseReport {
         super.fillReport(region, province, district, llg, ward, censusUnit, year, month);
         this.title = "Skin diseases in children";
         this.header = new BaseHeader(this);
-        this.statistics = new SkinDiseasesStatistics(this);
         this.targets = new SkinDiseasesTargets();
-        this.needs = new SkinDiseasesNeeds(this);
-        this.graph = new SkinDiseasesGraph(this);
-        this.actions = new SkinDiseasesActions(this);
-        this.related = new SkinDiseasesRelated(this);
+        while (!reportFilled) {
+            try {
+                if (this.statistics == null) {
+                    this.statistics = new SkinDiseasesStatistics(this);
+                }
+                if (this.graph == null) {
+                    this.graph = new SkinDiseasesGraph(this);
+                }
+                if (this.needs == null) {
+                    this.needs = new SkinDiseasesNeeds(this);
+                }
+                if (this.actions == null) {
+                    this.actions = new SkinDiseasesActions(this);
+                }
+                if (this.related == null) {
+                    this.related = new SkinDiseasesRelated(this);
+                }
+                reportFilled = true;
+            } catch (Exception exception) {
+                exceptionHandler(exception);
+            }
+        }
     }
     //Suggestions:
     //List three in related links to names of children. I didn't created it due to no data.
