@@ -5,8 +5,8 @@ import database.reporting_period.Month;
 import models.interfaces.Graph;
 import models.objects.report_elements.GraphSeries;
 import models.objects.report_elements.GraphTarget;
-import models.objects.report_elements.InvalidGraphTargetException;
 import models.reports.BaseReport;
+
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -64,14 +64,8 @@ public class VitaminADewormingGraph extends SurveyDatasource implements Graph {
         logger.info("geoCodeFilter: " + geoCodeFilter);
         logger.info("Query: "+ query);
 
-        Statement statement = null;
-        ResultSet resultSet = null;
-
-        try {
-            statement = connection.createStatement();
-            statement.setQueryTimeout(QUERY_TIMEOUT);
-            logger.info("Query timeout: "+ statement.getQueryTimeout());
-            resultSet = statement.executeQuery(query);
+        try (Statement statement = connection.createStatement();
+             ResultSet resultSet = statement.executeQuery(query)) {
             double[][] data = new double[3][12];
 
             int i = 0;
@@ -84,16 +78,13 @@ public class VitaminADewormingGraph extends SurveyDatasource implements Graph {
 
             return data;
         } catch (SQLException exception) {
-            exception.printStackTrace();
+            System.err.println(exception.getMessage());
             throw exception;
-        } finally {
-            handleQueryElements(statement, resultSet);
         }
     }
 
-    private ArrayList<GraphSeries> generateSeries() throws Exception{
+    private ArrayList<GraphSeries> generateSeries() throws Exception {
         double[][] data = fetchData();
-
         ArrayList<GraphSeries> series = new ArrayList<>();
         ArrayList<Double> a1to6months = new ArrayList<>();
         ArrayList<Double> a1to5years = new ArrayList<>();
@@ -120,7 +111,7 @@ public class VitaminADewormingGraph extends SurveyDatasource implements Graph {
         return categories;
     }
 
-    private ArrayList<GraphTarget> generateTargets() throws InvalidGraphTargetException {
+    private ArrayList<GraphTarget> generateTargets() throws Exception{
         ArrayList<GraphTarget> targets = new ArrayList<>();
 
         GraphTarget target = new GraphTarget<Double>("Target A", 0.95, true);

@@ -5,8 +5,6 @@ import database.SurveyDatasource;
 import models.interfaces.Needs;
 import models.objects.report_elements.Need;
 import models.reports.BaseReport;
-import models.reports.InvalidResultSetException;
-
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -18,7 +16,7 @@ public class VitaminADewormingNeeds extends SurveyDatasource implements Needs {
     BaseReport report;
     ArrayList<Need> needs;
 
-    public VitaminADewormingNeeds(BaseReport report) throws Exception{
+    public VitaminADewormingNeeds(BaseReport report) throws SQLException{
         this.logger = Logger.getLogger(this.getClass().getName());
         this.report = report;
         this.needs = generateNeeds();
@@ -39,7 +37,7 @@ public class VitaminADewormingNeeds extends SurveyDatasource implements Needs {
         return this.needs;
     }
 
-    private ArrayList<String> fetchNeeds() throws Exception{
+    private ArrayList<String> fetchNeeds() throws SQLException{
         String geoCodeFilter = getGeoCodeFilter(report.getHeader().getProvince(),
                 report.getHeader().getDistrict(), report.getHeader().getLLG(),
                 report.getHeader().getWard(), report.getHeader().getCensusUnit());
@@ -53,32 +51,25 @@ public class VitaminADewormingNeeds extends SurveyDatasource implements Needs {
         logger.info("geoCodeFilter: " + geoCodeFilter);
         logger.info("Query: "+ query);
 
-        Statement statement = null;
-        ResultSet results = null;
-
-        try {
-            statement = connection.createStatement();
-            statement.setQueryTimeout(QUERY_TIMEOUT);
-            logger.info("Query timeout: "+ statement.getQueryTimeout());
-            results = statement.executeQuery(query);
+        try (Statement statement = connection.createStatement();
+             ResultSet results = statement.executeQuery(query)) {
             ArrayList<String> needs = new ArrayList<>();
             if (results.next()) {
                 needs.add(Double.toString(results.getInt(1)));
                 needs.add(Double.toString(results.getInt(2)));
                 needs.add(Double.toString(results.getInt(3)));
             } else {
-                throw new InvalidResultSetException(this.getClass().getName() +" : Wrong result set");
+                //ToDo: Issue: handling exceptions
+                throw new SQLException();
             }
             return needs;
         } catch (SQLException exception) {
-            exception.printStackTrace();
+            System.err.println(exception.getMessage());
             throw exception;
-        } finally {
-            handleQueryElements(statement, results);
         }
     }
 
-    private ArrayList<Need> generateNeeds() throws Exception{
+    private ArrayList<Need> generateNeeds() throws SQLException{
         ArrayList<String> data = fetchNeeds();
         ArrayList<Need> needs = new ArrayList<>();
         needs.add(new Need("No. of children 6-12 month who need Vitamin A: ",
