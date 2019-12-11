@@ -59,28 +59,21 @@ public class VitaminADewormingActions extends SurveyDatasource implements Action
         logger.info("geoCodeFilter: " + geoCodeFilter);
         logger.info("Query: "+ query);
 
-        Statement statement = null;
-        ResultSet results = null;
-
-        try {
-            statement = connection.createStatement();
-            statement.setQueryTimeout(QUERY_TIMEOUT);
-            logger.info("Query timeout: "+ statement.getQueryTimeout());
-            results = statement.executeQuery(query);
+        try (Statement statement = connection.createStatement();
+             ResultSet results = statement.executeQuery(query)) {
             ArrayList<String> needs = new ArrayList<>();
             if (results.next()) {
                 needs.add(Double.toString(results.getInt(1)));
                 needs.add(Double.toString(results.getInt(2)));
                 needs.add(Double.toString(results.getInt(3)));
             } else {
-                throw new InvalidResultSetException(this.getClass().getName() +" : Wrong result set");
+                //ToDo: issue: manage handling exceptions
+                throw new SQLException();
             }
             return needs;
         } catch (SQLException exception) {
-            exception.printStackTrace();
+            System.err.println(exception.getMessage());
             throw exception;
-        } finally {
-            handleQueryElements(statement, results);
         }
 
     }
