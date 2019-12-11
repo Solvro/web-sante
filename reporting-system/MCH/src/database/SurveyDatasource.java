@@ -288,14 +288,14 @@ public class SurveyDatasource extends Datasource{
                 statement.close();
             }
         } catch (SQLException e) {
-            e.printStackTrace();    //Should I throw it?
+            e.printStackTrace();
         }
         try {
             if (resultSet != null) {
                 resultSet.close();
             }
         } catch (SQLException e) {
-            e.printStackTrace();    //Should I throw it?
+            e.printStackTrace();
         }
     }
 }

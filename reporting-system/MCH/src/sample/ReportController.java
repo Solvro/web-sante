@@ -36,7 +36,7 @@ public class ReportController {
                 try {
                     Thread.sleep(Datasource.INITIAL_TIMEOUT*1000);
                 } catch (InterruptedException ex) {
-                    ex.printStackTrace();   //Throw or not?
+                    ex.printStackTrace();
                 }
             } catch (Exception e) {
                 e.printStackTrace();
@@ -45,7 +45,7 @@ public class ReportController {
                 try {
                     Datasource.closeConnection();
                 } catch (SQLException e) {
-                    e.printStackTrace();    //Throw or not?
+                    e.printStackTrace();
                 }
             }
         }

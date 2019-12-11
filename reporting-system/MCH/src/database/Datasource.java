@@ -27,19 +27,17 @@ public class Datasource {
         Properties properties = new Properties();
         properties.setProperty("user", USER);
         properties.setProperty("password", PASSWORD);
-        properties.setProperty("loginTimeout", Integer.toString(LOGIN_TIMEOUT));   //login timeout [ms]
-        DriverManager.setLoginTimeout(LOGIN_TIMEOUT);   //login timeout -> not sure above works with mysql [ms]
-        properties.setProperty("connectTimeout", Integer.toString(CONNECT_TIMEOUT));    //server connecting timeout [ms]
-        properties.setProperty("socketTimeout", Integer.toString(SOCKET_TIMEOUT));  //read operation timeout [ms] -> equal to connection.networkTimeout, might be because of localhost
+        properties.setProperty("loginTimeout", Integer.toString(LOGIN_TIMEOUT));
+        DriverManager.setLoginTimeout(LOGIN_TIMEOUT);
+        properties.setProperty("connectTimeout", Integer.toString(CONNECT_TIMEOUT));
+        properties.setProperty("socketTimeout", Integer.toString(SOCKET_TIMEOUT));
 
-        properties.setProperty("autoReconnect", Boolean.toString(ENABLE_AUTO_RECONNECT));  //automatically try to reconnect -> not recomended to use
-        properties.setProperty("initialTimeout", Integer.toString(INITIAL_TIMEOUT));  //time bwtween reconnects [s]
-        properties.setProperty("maxReconnects", Integer.toString(MAX_RECONNECTS));  //number of reconnect attempts
+        properties.setProperty("autoReconnect", Boolean.toString(ENABLE_AUTO_RECONNECT));
+        properties.setProperty("initialTimeout", Integer.toString(INITIAL_TIMEOUT));
+        properties.setProperty("maxReconnects", Integer.toString(MAX_RECONNECTS));
 
-        properties.setProperty("enableQueryTimeouts", Boolean.toString(ENABLE_QUERY_TIMEOUTS));  //enable query timeouts set in statements [s]
+        properties.setProperty("enableQueryTimeouts", Boolean.toString(ENABLE_QUERY_TIMEOUTS));
         connection = DriverManager.getConnection(CONNECTION_STRING, properties);
-
-//            connection = DriverManager.getConnection(CONNECTION_STRING, USER, PASSWORD);  //PREVIOUSLY
     }
 
     public static void closeConnection() throws SQLException {
