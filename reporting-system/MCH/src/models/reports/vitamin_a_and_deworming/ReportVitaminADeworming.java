@@ -5,6 +5,9 @@ import database.reporting_period.Year;
 import models.objects.administration.*;
 import models.reports.BaseHeader;
 import models.reports.BaseReport;
+import models.reports.vitamin_a_and_deworming.*;
+
+import java.sql.SQLException;
 
 public class ReportVitaminADeworming extends BaseReport {
     @Override
@@ -14,29 +17,11 @@ public class ReportVitaminADeworming extends BaseReport {
         super.fillReport(region, province, district, llg, ward, censusUnit, year, month);
         this.title = "Vitamin A and Deworming";
         this.header = new BaseHeader(this);
+        this.statistics = new VitaminADewormingStatistics(this);
         this.targets = new VitaminADewormingTargets();
-
-        while (!reportFilled) {
-            try {
-                if (this.statistics == null) {
-                    this.statistics = new VitaminADewormingStatistics(this);
-                }
-                if (this.graph == null) {
-                    this.graph = new VitaminADewormingGraph(this);
-                }
-                if (this.needs == null) {
-                    this.needs = new VitaminADewormingNeeds(this);
-                }
-                if (this.actions == null) {
-                    this.actions = new VitaminADewormingActions(this);
-                }
-                if (this.related == null) {
-                    this.related = new VitaminADewormingRelated(this);
-                }
-                reportFilled = true;
-            } catch (Exception exception) {
-                exceptionHandler(exception);
-            }
-        }
+        this.graph = new VitaminADewormingGraph(this);
+        this.needs = new VitaminADewormingNeeds(this);
+        this.actions = new VitaminADewormingActions(this);
+        this.related = new VitaminADewormingRelated(this);
     }
 }

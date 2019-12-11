@@ -5,13 +5,13 @@ public class GraphTarget <T> {
     T value;
     boolean above;
 
-    public GraphTarget(String title, T value, boolean above) throws InvalidGraphTargetException{
+    public GraphTarget(String title, T value, boolean above) throws Exception{
         if (value instanceof Double || value instanceof Integer) {
             this.title = title;
             this.value = value;
             this.above = above;
         } else {
-            throw new InvalidGraphTargetException("Invalid graph target format: " + value.toString());
+            throw new Exception("Invalid graph target format: " + value.toString());
         }
     }
 
