@@ -16,18 +16,18 @@ public abstract class BaseStatistics extends SurveyDatasource implements Statist
     protected BaseReport report;
     protected GeneralStatistics generalStatistics;
 
-    public BaseStatistics(BaseReport report) throws SQLException{
+    public BaseStatistics(BaseReport report) throws Exception{
         this.logger = Logger.getLogger(BaseStatistics.class.getName());
         this.report = report;
         this.generalStatistics = generateGeneralStatistics();
     }
 
     @Override
-    public GeneralStatistics getGeneralStatistics() throws SQLException{
+    public GeneralStatistics getGeneralStatistics() {
        return generalStatistics;
     }
 
-    private ArrayList<String> fetchGeneralStatistics() throws SQLException{
+    private ArrayList<String> fetchGeneralStatistics() throws Exception{
         String geoCodeFilter = getGeoCodeFilter(report.getHeader().getProvince(),
                 report.getHeader().getDistrict(), report.getHeader().getLLG(),
                 report.getHeader().getWard(), report.getHeader().getCensusUnit());
@@ -45,26 +45,31 @@ public abstract class BaseStatistics extends SurveyDatasource implements Statist
                 " LIKE \"" + report.getHeader().getMonth().getCode() + "\" AND " + COLUMN_IDD002 + " LIKE \"" +
                 geoCodeFilter + "\" GROUP BY " + COLUMN_IDD001);
 
-        try (Statement statement = connection.createStatement();
-             ResultSet results = statement.executeQuery(query)) {
+        Statement statement = null;
+        ResultSet resultSet = null;
+
+        try {
+            statement = connection.createStatement();
+            statement.setQueryTimeout(QUERY_TIMEOUT);
+            logger.info("Query timeout: "+ statement.getQueryTimeout());
+            resultSet = statement.executeQuery(query);
             ArrayList<String> data = new ArrayList<>();
-            if (results.next()) {
-                data.add(Integer.toString(results.getInt(1)));
-                data.add(Double.toString(results.getDouble(2)));
+            if (resultSet.next()) {
+                data.add(Integer.toString(resultSet.getInt(1)));
+                data.add(Double.toString(resultSet.getDouble(2)));
             } else {
-                //ToDo: How to treat this scenario?
-                System.err.println("BaseStatistics.fetchGeneralStatistics: Wrong result set");
-                throw new SQLException();
+                throw new InvalidResultSetException("BaseStatistics.fetchGeneralStatistics: Wrong result set");
             }
             return data;
         } catch (SQLException exception) {
             exception.printStackTrace();
             throw exception;
+        } finally {
+            handleQueryElements(statement, resultSet);
         }
-
     }
 
-    private GeneralStatistics generateGeneralStatistics() throws SQLException{
+    private GeneralStatistics generateGeneralStatistics() throws Exception{
         ArrayList<String> data = fetchGeneralStatistics();
         GeneralStatistics generalStatistics = new GeneralStatistics(data.get(1),
                 "unknown source", data.get(0));

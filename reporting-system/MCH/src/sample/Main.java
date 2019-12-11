@@ -25,28 +25,18 @@ public class Main extends Application {
 
 
     public static void main(String[] args) {
-        Datasource.openConnection();
-        //launch(args);
-
-        //Developement report display ToDo: Remove before release
-//        Default:
-//        ReportController reportController = new ReportController();
-//        reportController.createReport(new Region("Momase", new ArrayList<>()),
-//                new Province("Madang", "13"),
-//                new District("Sumkar", "13", "05"),
-//                new LLG("Sumgilbar Rular", "13", "05", "14"),
-//                new Ward("Megiar", "13", "05", "14", "12"),
-//                new CensusUnit("Megiar", "13", "05", "14", "12", "008"),
-//                Year._2018, Month.MARCH, ReportType.VITAMIN_A_AND_DEWORMING);
         ReportController reportController = new ReportController();
-        reportController.createReport(new Region("Momase", new ArrayList<>()),
-                new Province("Madang", "13"),
-                new District("Sumkar", "13", "05"),
-                new LLG("Sumgilbar Rular", "13", "05", "14"),
-                new Ward("Megiar", "13", "05", "14", "12"),
-                new CensusUnit("Megiar", "13", "05", "14", "12", "008"),
-                Year._2019, Month.JANUARY, ReportType.VITAMIN_A_AND_DEWORMING);
+        try {
+            reportController.createReport(new Region("Momase", new ArrayList<>()),
+                    new Province("Madang", "13"),
+                    new District("Sumkar", "13", "05"),
+                    new LLG("Sumgilbar Rular", "13", "05", "14"),
+                    new Ward("Megiar", "13", "05", "14", "12"),
+                    new CensusUnit("Megiar", "13", "05", "14", "12", "008"),
+                    Year._2019, Month.JANUARY, ReportType.VITAMIN_A_AND_DEWORMING);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         reportController.displayReport();
-        Datasource.closeConnection();
     }
 }
