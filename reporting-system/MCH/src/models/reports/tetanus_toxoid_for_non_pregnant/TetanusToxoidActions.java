@@ -72,12 +72,9 @@ public class TetanusToxoidActions extends SurveyDatasource implements Actions {
             results = statement.executeQuery(query);
             ArrayList<String> needs = new ArrayList<>();
             if (results.next()) {
-                needs.add(Double.toString(results.getInt(1)));
-                needs.add(Double.toString(results.getInt(2)));
-                needs.add(Double.toString(results.getInt(3)));
-                needs.add(Double.toString(results.getInt(4)));
-                needs.add(Double.toString(results.getInt(5)));
-                needs.add(Double.toString(results.getInt(6)));
+                for(int i = 1; i <= 6; ++i) {
+                    needs.add(Integer.toString(results.getInt(i)));
+                }
             } else {
                 throw new InvalidResultSetException(this.getClass().getName() +" : Wrong result set");
             }

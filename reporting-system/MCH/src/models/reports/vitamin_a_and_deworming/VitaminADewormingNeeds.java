@@ -63,9 +63,9 @@ public class VitaminADewormingNeeds extends SurveyDatasource implements Needs {
             results = statement.executeQuery(query);
             ArrayList<String> needs = new ArrayList<>();
             if (results.next()) {
-                needs.add(Double.toString(results.getInt(1)));
-                needs.add(Double.toString(results.getInt(2)));
-                needs.add(Double.toString(results.getInt(3)));
+                needs.add(Integer.toString(results.getInt(1)));
+                needs.add(Integer.toString(results.getInt(2)));
+                needs.add(Integer.toString(results.getInt(3)));
             } else {
                 throw new InvalidResultSetException(this.getClass().getName() +" : Wrong result set");
             }
