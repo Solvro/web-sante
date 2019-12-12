@@ -8,8 +8,10 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import javafx.util.Builder;
 import models.objects.administration.*;
 import models.reports.ReportType;
+import views.reports.ReportBuilder;
 
 import java.util.ArrayList;
 
@@ -33,7 +35,9 @@ public class Main extends Application {
                     new LLG("Sumgilbar Rular", "13", "05", "14"),
                     new Ward("Megiar", "13", "05", "14", "12"),
                     new CensusUnit("Megiar", "13", "05", "14", "12", "008"),
-                    Year._2019, Month.JANUARY, ReportType.VITAMIN_A_AND_DEWORMING);
+                    Year._2019, Month.JANUARY, ReportType.MATERNAL_AND_CHILD_DEATH_AUDIT);
+            ReportBuilder builder = new ReportBuilder();
+            builder.generate(reportController.report, "C:\\Users\\kokoc\\Desktop\\Report");
         } catch (Exception e) {
             e.printStackTrace();
         }
