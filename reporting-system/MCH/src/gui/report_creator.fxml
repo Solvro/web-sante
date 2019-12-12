@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="gui.ReportCreatorController"
+            prefHeight="400.0" prefWidth="600.0">
+
+    <center>
+        <GridPane vgap="10" hgap="10">
+            <Label text="Report on:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <ChoiceBox fx:id="categoryCB" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="LEVEL OF REPORTING" GridPane.rowIndex="1" GridPane.columnIndex="0" GridPane.columnSpan="2"/>
+
+            <Label text="Region:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <ChoiceBox fx:id="regionCB" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <Label text="Province:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <ChoiceBox fx:id="provinceCB" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            <Label text="District:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <ChoiceBox fx:id="districtCB" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+            <Label text="LLG:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+            <ChoiceBox fx:id="llgCB" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+            <Label text="Ward:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+            <ChoiceBox fx:id="wardCB" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+            <Label text="Census Unit:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+            <ChoiceBox fx:id="censusCB" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+            <Label text="REPORTING PERIOD" GridPane.rowIndex="8" GridPane.columnIndex="0" GridPane.columnSpan="2"/>
+
+            <Label text="Year:" GridPane.rowIndex="9" GridPane.columnIndex="0"/>
+            <ChoiceBox fx:id="yearCB" GridPane.rowIndex="9" GridPane.columnIndex="1"/>
+            <Label text="Month:" GridPane.rowIndex="10" GridPane.columnIndex="0"/>
+            <ChoiceBox fx:id="monthCB" GridPane.rowIndex="10" GridPane.columnIndex="1"/>
+
+            <Button fx:id="generateButton" text="GENERATE" GridPane.rowIndex="11" GridPane.columnIndex="1"
+                    onAction="#createReport"/>
+
+            <Label fx:id="message" text="WARNING" GridPane.rowIndex="12" GridPane.columnIndex="0" GridPane.columnSpan="2"/>
+
+
+
+        </GridPane>
+    </center>
+
+</BorderPane>
