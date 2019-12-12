@@ -49,7 +49,7 @@ public class DeathAuditGraph extends SurveyDatasource implements Graph {
         return this.categories;
     }
 
-    private double[][] fetchData() throws Exception {
+    private int[][] fetchData() throws Exception {
         String geoCodeFilter = getGeoCodeFilter(report.getHeader().getProvince(),
                 report.getHeader().getDistrict(), report.getHeader().getLLG(),
                 report.getHeader().getWard(), report.getHeader().getCensusUnit());
@@ -75,7 +75,7 @@ public class DeathAuditGraph extends SurveyDatasource implements Graph {
             statement.setQueryTimeout(QUERY_TIMEOUT);
             logger.info("Query timeout: "+ statement.getQueryTimeout());
             resultSet = statement.executeQuery(query);
-            double[][] data = new double[4][12];
+            int[][] data = new int[4][12];
 
             int i = 0;
             while (resultSet.next()) {
@@ -95,12 +95,12 @@ public class DeathAuditGraph extends SurveyDatasource implements Graph {
     }
 
     private ArrayList<GraphSeries> generateSeries() throws Exception {
-        double[][] data = fetchData();
+        int[][] data = fetchData();
         ArrayList<GraphSeries> series = new ArrayList<>();
-        ArrayList<Double> maternalDeath = new ArrayList<>();
-        ArrayList<Double> neonatalDeath = new ArrayList<>();
-        ArrayList<Double> infantDeath = new ArrayList<>();
-        ArrayList<Double> childDeath = new ArrayList<>();
+        ArrayList<Integer> maternalDeath = new ArrayList<>();
+        ArrayList<Integer> neonatalDeath = new ArrayList<>();
+        ArrayList<Integer> infantDeath = new ArrayList<>();
+        ArrayList<Integer> childDeath = new ArrayList<>();
 
         for (int i = 0; i < 12; i++) {
             maternalDeath.add(data[0][i]);

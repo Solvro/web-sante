@@ -14,7 +14,7 @@ public class MdActions implements ReportPart {
     private String getMarkdown(Actions actions) {
         String title = (actions.getTitle() == null? "ACTIONS:": actions.getTitle());
         String comment = (actions.getComment() == null? "": " *(" + actions.getComment() + ")*");
-        String target = (actions.getTarget() == null? "": "**(" + actions.getTarget() + ")**");
+        String target = (actions.getTarget() == null? "": "**(TARGET: " + actions.getTarget() + ")**");
 
 
         StringBuilder table = new StringBuilder("| | |\n|--|--|\n");
@@ -37,7 +37,7 @@ public class MdActions implements ReportPart {
         return "<div class=\"block actions\">\n" +
                 "<div class=\"title\">\n" +
                 "\n" +
-                "### " + title +" " + comment + "\n" +
+                "### " + title +" \n" + comment + "\n" +
                 target + "\n" +
                 "</div>\n\n" +
                 "<div class=\"action\">\n\n" +
