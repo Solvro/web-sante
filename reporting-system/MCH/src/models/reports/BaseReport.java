@@ -99,7 +99,7 @@ public abstract class BaseReport implements Report {
                 throw exception;
             }
         } else if (exception instanceof SQLException) {
-            throw exception;    //Should otherwise?
+            throw exception;
         } else {
             throw exception;
         }
