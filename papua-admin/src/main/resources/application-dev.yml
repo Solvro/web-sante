@@ -1,6 +1,6 @@
 spring:
   datasource:
-    url: jdbc:mysql://localhost:3306/papua_admin_db
+    url: jdbc:mysql://localhost:3306/papua_admin_db?createDatabaseIfNotExist=true
     username: papua_user
     password: papua_user_pass
     hikari:
