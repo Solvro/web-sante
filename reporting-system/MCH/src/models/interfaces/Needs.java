@@ -8,5 +8,5 @@ import java.util.ArrayList;
 public interface Needs {
     String getTitle();
     String getGeneralTarget();
-    ArrayList<Need> getNeeds() throws SQLException;
+    ArrayList<Need> getNeeds();
 }
