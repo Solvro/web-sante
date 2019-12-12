@@ -1,8 +1,6 @@
 package database;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.Properties;
 
 public class Datasource {
@@ -48,6 +46,23 @@ public class Datasource {
         } catch (SQLException e) {
             e.printStackTrace();
             throw e;
+        }
+    }
+
+    protected static void handleQueryElements(Statement statement, ResultSet resultSet) {
+        try {
+            if (statement != null) {
+                statement.close();
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        try {
+            if (resultSet != null) {
+                resultSet.close();
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
     }
 }

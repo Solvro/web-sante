@@ -18,7 +18,6 @@ public class ReportController {
                              LLG llg, Ward ward, CensusUnit censusUnit, Year year,
                              Month month, ReportType reportType) throws Exception{
         Report report = reportType.getReport();
-
         int connErrors = Datasource.MAX_RECONNECTS;
         this.report = null;
 

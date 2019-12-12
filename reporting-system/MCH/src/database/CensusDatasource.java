@@ -32,34 +32,161 @@ public class CensusDatasource extends Datasource {
     private static final String COLUMN_PERSON = "Person";
     private static final String COLUMN_K20_p_HEAD = "K20_p_Head";
 
-    //ToDo: implement queryRegions
-    public static ArrayList<Region> queryRegions() {
-        return null;
+    public static ArrayList<Region> queryRegions() throws Exception{
+        String query = "SELECT DISTINCT " + COLUMN_REGION + " FROM " +
+                TABLE_REGIONS + " ORDER BY " + COLUMN_REGION + " DESC";
+
+        Statement statement = null;
+        ResultSet resultSet = null;
+
+        try {
+            statement = connection.createStatement();
+            statement.setQueryTimeout(QUERY_TIMEOUT);
+            resultSet = statement.executeQuery(query);
+            ArrayList<Region> regions = new ArrayList<>();
+            while (resultSet.next()) {
+                regions.add(new Region(resultSet.getString(COLUMN_REGION)));
+            }
+            return regions;
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw e;
+        } finally {
+            handleQueryElements(statement, resultSet);
+        }
     }
 
-    //ToDo: implement queryProvinces
-    public static ArrayList<Province> queryProvincesByRegion() throws SQLException{
-        return null;
+    public static ArrayList<Province> queryProvincesByRegion(String region) throws SQLException{
+        String query = "SELECT " + COLUMN_PROVINCE + ", " + COLUMN_NAME + " FROM " +
+                TABLE_PROVINCE + " WHERE " + COLUMN_PROVINCE + " IN " +
+                " (SELECT " + COLUMN_PROVINCE + " FROM " + TABLE_REGIONS + " WHERE " + COLUMN_REGION + " LIKE \"" +
+                region +"\")";
+
+        Statement statement = null;
+        ResultSet resultSet = null;
+
+        try {
+            statement = connection.createStatement();
+            statement.setQueryTimeout(QUERY_TIMEOUT);
+            resultSet = statement.executeQuery(query);
+            ArrayList<Province> provinces = new ArrayList<>();
+            while (resultSet.next()) {
+                provinces.add(new Province(resultSet.getString(COLUMN_NAME), resultSet.getString(COLUMN_PROVINCE)));
+            }
+            return provinces;
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw e;
+        } finally {
+            handleQueryElements(statement, resultSet);
+        }
     }
 
-    //ToDo: implement queryDistricts
-    public static ArrayList<District> queryDistrict() throws SQLException{
-        return null;
+    public static ArrayList<District> queryDistrict(Province province) throws Exception{
+        String query = "SELECT " + COLUMN_DISTRICT + ", " + COLUMN_NAME + "," +
+                COLUMN_PROVINCE + " FROM " + TABLE_DISTRICT + " WHERE " + COLUMN_PROVINCE + " LIKE \"" + province.getId() + "\"";
+
+        Statement statement = null;
+        ResultSet results = null;
+
+        try {
+            statement = connection.createStatement();
+            statement.setQueryTimeout(QUERY_TIMEOUT);
+            results = statement.executeQuery(query);
+            ArrayList<District> districts = new ArrayList<>();
+            while (results.next()) {
+                districts.add(new District(results.getString(COLUMN_NAME), results.getString(COLUMN_PROVINCE),
+                        results.getString(COLUMN_DISTRICT)));
+            }
+            return districts;
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw e;
+        } finally {
+            handleQueryElements(statement, results);
+        }
     }
 
-    //ToDo: implement queryLLGs
-    public static ArrayList<LLG> queryLLG() throws SQLException {
-        return null;
+    public static ArrayList<LLG> queryLLG(District district) throws Exception {
+        String query = "SELECT " + COLUMN_LLG + ", " + COLUMN_PROVINCE + ", " + COLUMN_DISTRICT + ", " + COLUMN_NAME + " FROM " +
+                TABLE_LLG + " WHERE " + COLUMN_DISTRICT + " LIKE \"" + district.getDistrictCode() + "\" AND " + COLUMN_PROVINCE +
+                " LIKE \"" + district.getProvinceCode() + "\"";
+
+        Statement statement = null;
+        ResultSet results = null;
+
+        try {
+            statement = connection.createStatement();
+            statement.setQueryTimeout(QUERY_TIMEOUT);
+            results = statement.executeQuery(query);
+            ArrayList<LLG> llgs = new ArrayList<>();
+            while (results.next()) {
+                llgs.add(new LLG(results.getString(COLUMN_NAME), results.getString(COLUMN_PROVINCE),
+                        results.getString(COLUMN_DISTRICT), results.getString(COLUMN_LLG)));
+            }
+            return llgs;
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw e;
+        } finally {
+            handleQueryElements(statement, results);
+        }
     }
 
-    //ToDo: implement queryWards
-    public static ArrayList<Ward> queryWard() throws SQLException {
-        return null;
+    public static ArrayList<Ward> queryWard(LLG llg) throws Exception {
+        String query = "SELECT * FROM " + TABLE_WARD + " WHERE " + COLUMN_LLG + " LIKE \"" + llg.getLlgCode() + "\" AND " +
+                COLUMN_DISTRICT + " LIKE \"" + llg.getDistrictCode() + "\" AND " + COLUMN_PROVINCE + " LIKE \"" + llg.getProvinceCode() + "\"";
+
+        Statement statement = null;
+        ResultSet results = null;
+
+        try {
+            statement = connection.createStatement();
+            statement.setQueryTimeout(QUERY_TIMEOUT);
+            results = statement.executeQuery(query);
+            ArrayList<Ward> wards = new ArrayList<>();
+            while (results.next()) {
+                wards.add(new Ward(results.getString(COLUMN_NAME), results.getString(COLUMN_PROVINCE),
+                        results.getString(COLUMN_DISTRICT), results.getString(COLUMN_LLG), results.getString(COLUMN_WARD)));
+            }
+            return wards;
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw e;
+        } finally {
+            handleQueryElements(statement, results);
+        }
     }
 
-    //ToDo: implement queryCensusUnits
-    public static ArrayList<CensusUnit> queryCensusUnit() throws SQLException {
-        return null;
+    public static ArrayList<CensusUnit> queryCensusUnit(Ward ward) throws Exception {
+        String query = "SELECT " + COLUMN_NAME + ", " + COLUMN_PROVINCE + ", " + COLUMN_DISTRICT + ", " + COLUMN_LLG + ", " +
+                    COLUMN_WARD + ", " + COLUMN_CENSUS_UNIT +
+                " FROM " + TABLE_CENSUS_UNIT +
+                " WHERE " + COLUMN_WARD + " LIKE \"" + ward.getWardCode()  +
+                "\" AND " + COLUMN_LLG + " LIKE \"" + ward.getLlgCode() +
+                "\" AND " + COLUMN_DISTRICT + " LIKE \"" + ward.getDistrictCode() +
+                "\" AND " + COLUMN_PROVINCE + " LIKE \"" + ward.getProvinceCode() + "\"";
+
+        Statement statement = null;
+        ResultSet results = null;
+
+        try {
+            statement = connection.createStatement();
+            statement.setQueryTimeout(QUERY_TIMEOUT);
+            results = statement.executeQuery(query);
+            ArrayList<CensusUnit> units = new ArrayList<>();
+            while (results.next()) {
+                units.add(new CensusUnit(results.getString(COLUMN_NAME), results.getString(COLUMN_PROVINCE),
+                        results.getString(COLUMN_DISTRICT), results.getString(COLUMN_LLG), results.getString(COLUMN_WARD),
+                        results.getString(COLUMN_CENSUS_UNIT)));
+            }
+            return units;
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw e;
+        } finally {
+            handleQueryElements(statement, results);
+        }
     }
 
 }
