@@ -282,20 +282,4 @@ public class SurveyDatasource extends Datasource{
                 + "." + ward.getWardCode() + "." + censusUnit.getCensusCode();
     }
 
-    protected void handleQueryElements(Statement statement, ResultSet resultSet) {
-        try {
-            if (statement != null) {
-                statement.close();
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-        try {
-            if (resultSet != null) {
-                resultSet.close();
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-    }
 }

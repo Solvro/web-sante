@@ -1,14 +1,11 @@
 package gui.datamodel;
-
 import database.CensusDatasource;
 import database.DatabaseExceptionHandler;
 import database.Datasource;
 import database.reporting_period.*;
 import models.objects.administration.*;
 import models.reports.ReportType;
-
 import java.sql.SQLException;
-import java.sql.SQLTimeoutException;
 import java.util.ArrayList;
 import java.util.Arrays;
 
@@ -53,7 +50,7 @@ public class ReportCreatorData {
                 try {
                     Datasource.closeConnection();
                 } catch (SQLException e) {
-                    e.printStackTrace();    //Throw or not?
+                    e.printStackTrace();
                 }
             }
         }
@@ -68,14 +65,13 @@ public class ReportCreatorData {
             try {
                 Datasource.openConnection();
                 provinces = CensusDatasource.queryProvincesByRegion(region);
-//                provinces.add(0, new Province("All", "??"));
             } catch (Exception e) {
                 connErrors = DatabaseExceptionHandler.handleException(connErrors, e);
             } finally {
                 try {
                     Datasource.closeConnection();
                 } catch (SQLException e) {
-                    e.printStackTrace();    //Throw or not?
+                    e.printStackTrace();
                 }
             }
         }
@@ -90,14 +86,13 @@ public class ReportCreatorData {
             try {
                 Datasource.openConnection();
                 districts = CensusDatasource.queryDistrict(province);
-//                districts.add(0, new District("All", "??", "??"));
             } catch (Exception e) {
                 connErrors = DatabaseExceptionHandler.handleException(connErrors, e);
             } finally {
                 try {
                     Datasource.closeConnection();
                 } catch (SQLException e) {
-                    e.printStackTrace();    //Throw or not?
+                    e.printStackTrace();
                 }
             }
         }
@@ -112,14 +107,13 @@ public class ReportCreatorData {
             try {
                 Datasource.openConnection();
                 llgs = CensusDatasource.queryLLG(district);
-//                llgs.add(0, new LLG("All", "??", "??", "??"));
             } catch (Exception e) {
                 connErrors = DatabaseExceptionHandler.handleException(connErrors, e);
             } finally {
                 try {
                     Datasource.closeConnection();
                 } catch (SQLException e) {
-                    e.printStackTrace();    //Throw or not?
+                    e.printStackTrace();
                 }
             }
         }
@@ -134,14 +128,13 @@ public class ReportCreatorData {
             try {
                 Datasource.openConnection();
                 wards = CensusDatasource.queryWard(llg);
-//                wards.add(0, new Ward("All", "??", "??", "??", "??"));
             } catch (Exception e) {
                 connErrors = DatabaseExceptionHandler.handleException(connErrors, e);
             } finally {
                 try {
                     Datasource.closeConnection();
                 } catch (SQLException e) {
-                    e.printStackTrace();    //Throw or not?
+                    e.printStackTrace();
                 }
             }
         }
@@ -156,15 +149,13 @@ public class ReportCreatorData {
             try {
                 Datasource.openConnection();
                 censusUnits = CensusDatasource.queryCensusUnit(ward);
-//                censusUnits.add(0, new CensusUnit("All", "??", "??", "??",
-//                        "??", "???"));
             } catch (Exception e) {
                 connErrors = DatabaseExceptionHandler.handleException(connErrors, e);
             } finally {
                 try {
                     Datasource.closeConnection();
                 } catch (SQLException e) {
-                    e.printStackTrace();    //Throw or not?
+                    e.printStackTrace();
                 }
             }
         }

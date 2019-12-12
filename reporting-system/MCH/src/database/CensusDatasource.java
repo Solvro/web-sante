@@ -189,21 +189,4 @@ public class CensusDatasource extends Datasource {
         }
     }
 
-    //ToDo: convert repetition in CensusDatasource and SurveyDatasource to one quert in Datasource class
-    protected static void handleQueryElements(Statement statement, ResultSet resultSet) {
-        try {
-            if (statement != null) {
-                statement.close();
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();    //Should I throw it?
-        }
-        try {
-            if (resultSet != null) {
-                resultSet.close();
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();    //Should I throw it?
-        }
-    }
 }

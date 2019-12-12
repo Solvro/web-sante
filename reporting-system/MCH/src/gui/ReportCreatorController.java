@@ -70,7 +70,7 @@ public class ReportCreatorController {
         try {
             this.creatorData.setRegions();
             regionCB.getItems().addAll(this.creatorData.regions);
-        } catch (Exception e) {                    //Should i try to restart program in this case? -> first list querying
+        } catch (Exception e) {
             e.printStackTrace();
             logger.warning(e.getMessage());
             message.setVisible(true);
