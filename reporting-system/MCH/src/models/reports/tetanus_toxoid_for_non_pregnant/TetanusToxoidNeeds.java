@@ -26,7 +26,7 @@ public class TetanusToxoidNeeds extends SurveyDatasource implements Needs {
 
     @Override
     public String getTitle() {
-        return "Number of females 15-45 old missing:";
+        return "Number of females 15-45 old missing";
     }
 
     @Override

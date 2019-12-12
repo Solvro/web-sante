@@ -100,6 +100,9 @@
 .actions thead {
     display: none;
 }
+.actions table {
+    display: table;
+}
 .actions table tbody, .actions table tr  {
     width: 100%;
 }

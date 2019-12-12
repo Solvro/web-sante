@@ -36,6 +36,7 @@ public class ReportBuilder {
         FileSupport fileSupport = new FileSupport();
         fileSupport.copyResourcesToPath(path);
 
+
         graphFactory.generateChartPng(report.getGraph(), path + "\\resources\\Graph.png");
         listsFactory.generateLists(report.getRelated().getRelatedLists(), path + "\\");
 

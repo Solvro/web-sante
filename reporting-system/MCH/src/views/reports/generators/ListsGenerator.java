@@ -13,10 +13,6 @@ public class ListsGenerator {
         FileSupport fileSupport = new FileSupport();
 
         for (SummaryList list : lists) {
-            if (list.getData().length <= 1) {
-                continue;
-            }
-
             String fileName = path + fileSupport.getFileName(list.getTitle()) + ".md";
 
             String out = header.generate(list.getParentReportHeader()) +

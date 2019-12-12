@@ -13,7 +13,7 @@ public class ReportNewbornCarePostnatalAndSeeking  extends BaseReport {
                            LLG llg, Ward ward, CensusUnit censusUnit, Year year,
                            Month month) throws Exception {
         super.fillReport(region, province, district, llg, ward, censusUnit, year, month);
-        this.title = "Maternal and child death audit";
+        this.title = "Newborn care: postnatal care & care-seeking";
         this.header = new BaseHeader(this);
         this.targets = new NewbornCarePCAndCS_Targets();
 

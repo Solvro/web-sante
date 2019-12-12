@@ -63,8 +63,8 @@ public class NewbornCareBreastfeedingAndKmcNeeds extends SurveyDatasource implem
             results = statement.executeQuery(query);
             ArrayList<String> needs = new ArrayList<>();
             if (results.next()) {
-                needs.add(Double.toString(results.getInt(1)));
-                needs.add(Double.toString(results.getInt(2)));
+                needs.add(Integer.toString(results.getInt(1)));
+                needs.add(Integer.toString(results.getInt(2)));
             } else {
                 throw new InvalidResultSetException(this.getClass().getName() +" : Wrong result set");
             }
