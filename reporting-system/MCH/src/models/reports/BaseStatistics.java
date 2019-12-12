@@ -56,7 +56,7 @@ public abstract class BaseStatistics extends SurveyDatasource implements Statist
             ArrayList<String> data = new ArrayList<>();
             if (resultSet.next()) {
                 data.add(Integer.toString(resultSet.getInt(1)));
-                data.add(Double.toString(resultSet.getDouble(2)));
+                data.add(Integer.toString(resultSet.getInt(2)));
             } else {
                 throw new InvalidResultSetException("BaseStatistics.fetchGeneralStatistics: Wrong result set");
             }

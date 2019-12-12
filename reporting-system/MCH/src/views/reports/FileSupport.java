@@ -41,7 +41,8 @@ public class FileSupport {
     public String getFileName(String title) {
         return title.toLowerCase()
                 .replace(" ", "_")
-                .replace(".", "_");
+                .replace(".", "_")
+                .replace(":", "_");
     }
 
     public void copyResourcesToPath(String path) {

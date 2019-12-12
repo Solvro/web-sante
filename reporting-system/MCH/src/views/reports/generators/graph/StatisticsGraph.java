@@ -14,6 +14,8 @@ import java.util.ArrayList;
 
 public class StatisticsGraph {
     private BarChart<String,Number> chart;
+    private Boolean isDouble = false;
+
 
     public StatisticsGraph(Graph graph) {
         CategoryAxis xAxis = new CategoryAxis();
@@ -21,10 +23,19 @@ public class StatisticsGraph {
         chart = new BarChart<>(xAxis, yAxis);
 
         chart.setTitle(graph.getTitle());
+
+        for (GraphSeries series : graph.getSeries()) {
+            chart.getData().add(generateSeries(graph.getCategories(), series));
+        }
+
         yAxis.setTickLabelFormatter(new StringConverter<Number>() {
             @Override
             public String toString(Number number) {
-                return (int)(number.doubleValue() * 100) + " %";
+                if (isDouble) {
+                    return (int) (number.doubleValue() * 100) + " %";
+                } else {
+                    return Integer.toString(number.intValue());
+                }
             }
 
             @Override
@@ -32,11 +43,6 @@ public class StatisticsGraph {
                 return 0;
             }
         });
-
-
-        for (GraphSeries series : graph.getSeries()) {
-            chart.getData().add(generateSeries(graph.getCategories(), series));
-        }
 
         chart.setLegendSide(Side.RIGHT);
 
@@ -54,7 +60,10 @@ public class StatisticsGraph {
         XYChart.Series chartSeries = new XYChart.Series();
         ArrayList values = series.getValues();
 
-        chartSeries.setName(series.getTitle());
+        if(values.get(0) instanceof Double) {
+            isDouble = true;
+        }
+        chartSeries.setName(splitLongTittle(series.getTitle()));
         for (int i = 0; i < categories.size(); ++i) {
             Object value = values.get(i);
             //TODO: This will be removed in future version
@@ -66,5 +75,20 @@ public class StatisticsGraph {
             }
         }
         return chartSeries;
+    }
+
+    private String splitLongTittle(String tittle) {
+        StringBuilder newTittle = new StringBuilder();
+        int countSequence = 0;
+        for(int i = 0; i < tittle.length(); ++i) {
+            if(countSequence <= 20 || tittle.charAt(i) != ' ') {
+                newTittle.append(tittle.charAt(i));
+                countSequence++;
+            } else {
+                newTittle.append("\n");
+                countSequence = 0;
+            }
+        }
+        return newTittle.toString();
     }
 }
