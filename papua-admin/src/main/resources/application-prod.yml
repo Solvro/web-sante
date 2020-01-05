@@ -8,8 +8,6 @@ spring:
       connection-timeout: 0
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
-    properties:
-      hibernate:
-        dialect: org.hibernate.dialect.MySQL57Dialect
-        dialect.storage_engine: innodb
-        ddl-auto: update
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.MySQL5InnoDBDialect
