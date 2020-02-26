@@ -30,3 +30,6 @@ out/
 
 ### VS Code ###
 .vscode/
+
+### Directory which contain uploaded files ###
+upload-dir/
