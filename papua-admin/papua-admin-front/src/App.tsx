@@ -1,17 +1,17 @@
-import React, { useState } from 'react';
+import React from 'react';
 import SignIn from "./components/signin.component";
+import {BrowserRouter, Route} from "react-router-dom";
+import Home from "./components/home.component";
 
 const App: React.FC = () => {
-  const [authorization, setAuthorization] = useState<Authorization | undefined>(undefined);
-
   return (
-    <div>
-      { !!authorization ? (
-        <div>Loged in as: { authorization.username }</div>
-      ) : (
-        <SignIn onSignIn={setAuthorization} />
-      ) }
-    </div>
+    <BrowserRouter>
+      <Route exact path={'/'} component={Home}/>
+      <Route path={'/signin'} component={SignIn}/>
+      <Route path={'/signup'} component={SignIn}/>
+      <Route path={'/me'} component={SignIn}/>
+      <Route path={'/upload'} component={SignIn}/>
+    </BrowserRouter>
   );
 };
 
