@@ -1,22 +1,43 @@
 import React, {ChangeEvent, Component, FormEvent} from "react";
 import {login} from '../api/authActions';
+import {JWT_REFRESH_TOKEN, JWT_TOKEN, USERNAME} from "../utils/constants";
+import setAuthorizationToken from "../utils/setAuthorizationToken";
+import {AxiosError, AxiosResponse} from "axios";
+import Error from "./error.component";
 
 export interface LoginState {
   username?: string,
   password?: string,
+  errorMessage?: string
 }
 
 export default class SignIn extends Component<{}, LoginState> {
 
   state: LoginState = {
     username: "",
-    password: ""
+    password: "",
+    errorMessage: undefined
   };
 
   onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    login(this.state)
-        .then( () => window.location.replace('/'));
+    const {username, password} = this.state;
+    login({username, password} )
+        .then( (res: AxiosResponse) => {
+
+          const {username, accessToken, refreshToken} = res.data;
+          sessionStorage.setItem(JWT_TOKEN, accessToken);
+          sessionStorage.setItem(JWT_REFRESH_TOKEN, refreshToken);
+          sessionStorage.setItem(USERNAME, username);
+          setAuthorizationToken();
+
+          window.location.replace('/');
+        })
+        .catch((reason: AxiosError) => {
+          this.setState({
+            errorMessage: reason.response!.data.message
+          })
+        });
   };
 
   onChange = (event: ChangeEvent<HTMLInputElement>): void => {
@@ -34,17 +55,20 @@ export default class SignIn extends Component<{}, LoginState> {
               <div className="row">
                 <div className="input-field col s12">
                   <label htmlFor="username">Login</label>
-                  <input id="username" type="text" className="validate" onChange={this.onChange}/>
+                  <input id="username" type="text" className="validate" required onChange={this.onChange}/>
                 </div>
               </div>
               <div className="row">
                 <div className="input-field col s12">
                   <label htmlFor="password">Password</label>
-                  <input id="password" type="password" className="validate" onChange={this.onChange}/>
+                  <input id="password" type="password" className="validate" required onChange={this.onChange}/>
                 </div>
               </div>
               <button className="btn waves-effect waves-light" type="submit" name="action">Sign in!</button>
             </form>
+          </div>
+          <div className="row">
+            {this.state.errorMessage && <Error message={this.state.errorMessage}/> }
           </div>
         </div>
 

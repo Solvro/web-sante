@@ -8,7 +8,7 @@ export default class Home extends Component<RouteComponentProps, {}> {
             .catch(reason => {
                 console.log(reason);
                 sessionStorage.clear();
-            })
+            });
     }
     render() {
         return (

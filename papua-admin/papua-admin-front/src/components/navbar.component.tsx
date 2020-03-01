@@ -4,7 +4,7 @@ import {USERNAME} from "../utils/constants";
 import isSignedIn from "../utils/isSignedIn";
 import {logout} from "../api/authActions";
 
-export default class Navbar extends Component {
+export default class NavbarComponent extends Component {
 
     onClick = () => {
         logout()
