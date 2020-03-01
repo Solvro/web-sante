@@ -1,13 +1,12 @@
 import React, {ChangeEvent, Component, FormEvent} from "react";
 import {login} from '../api/authActions';
-import {RouteComponentProps} from "react-router-dom";
 
 export interface LoginState {
   username?: string,
   password?: string,
 }
 
-export default class SignIn extends Component<RouteComponentProps, LoginState> {
+export default class SignIn extends Component<{}, LoginState> {
 
   state: LoginState = {
     username: "",
@@ -17,7 +16,7 @@ export default class SignIn extends Component<RouteComponentProps, LoginState> {
   onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     login(this.state)
-        .then( () => this.props.history.push('/'));
+        .then( () => window.location.replace('/'));
   };
 
   onChange = (event: ChangeEvent<HTMLInputElement>): void => {
