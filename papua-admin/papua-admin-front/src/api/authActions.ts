@@ -8,16 +8,15 @@ export function login (data: LoginState) {
     return axios.post('/auth/signin', data)
         .then(res => {
             const {username, accessToken, refreshToken} = res.data;
-            console.log(accessToken);   //to delete
-            localStorage.setItem(JWT_TOKEN, accessToken);
-            localStorage.setItem(JWT_REFRESH_TOKEN, refreshToken);
-            localStorage.setItem(USERNAME, username);
+            sessionStorage.setItem(JWT_TOKEN, accessToken);
+            sessionStorage.setItem(JWT_REFRESH_TOKEN, refreshToken);
+            sessionStorage.setItem(USERNAME, username);
             setAuthorizationToken();
         });
 }
 
 export function logout () {
-    localStorage.clear();
+    sessionStorage.clear();
     return axios.get('/');
 }
 

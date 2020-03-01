@@ -2,7 +2,7 @@ import axios from 'axios';
 import {JWT_TOKEN} from "./constants";
 
 const setAuthorizationToken = (): void => {
-    const token = localStorage.getItem(JWT_TOKEN);
+    const token = sessionStorage.getItem(JWT_TOKEN);
     if (token) {
         axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
     } else {

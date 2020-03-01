@@ -1,16 +1,14 @@
 import React, {Component} from "react";
 import {RouteComponentProps} from "react-router-dom";
 import axios from 'axios';
-import setAuthorizationToken from "../utils/setAuthorizationToken";
 import {logout} from "../api/authActions";
 
 class Home extends Component<RouteComponentProps, {}> {
     componentDidMount(): void {
-        setAuthorizationToken();
         axios.get('/auth/me')
-            .then(res => {
-                console.log(res.data);      //to delete
-                console.log(res.headers);   //to delete
+            .catch(reason => {
+                console.log(reason);
+                sessionStorage.clear();
             })
     }
 

@@ -1,16 +1,20 @@
 import React from 'react';
 import SignIn from "./components/signin.component";
-import {BrowserRouter, Route} from "react-router-dom";
+import {BrowserRouter, Route, Switch} from "react-router-dom";
 import Home from "./components/home.component";
+import setAuthorizationToken from "./utils/setAuthorizationToken";
 
 const App: React.FC = () => {
-  return (
+    setAuthorizationToken();
+    return (
     <BrowserRouter>
-      <Route exact path={'/'} component={Home}/>
-      <Route path={'/signin'} component={SignIn}/>
-      <Route path={'/signup'} component={SignIn}/>
-      <Route path={'/me'} component={SignIn}/>
-      <Route path={'/upload'} component={SignIn}/>
+        <Switch>
+            <Route exact path={'/'} component={Home}/>
+            <Route path={'/signin'} component={SignIn}/>
+            <Route path={'/signup'} component={SignIn}/>
+            <Route path={'/me'} component={SignIn}/>
+            <Route path={'/upload'} component={SignIn}/>
+        </Switch>
     </BrowserRouter>
   );
 };
