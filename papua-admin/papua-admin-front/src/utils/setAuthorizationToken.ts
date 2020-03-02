@@ -1,5 +1,5 @@
 import axios from 'axios';
-import {JWT_TOKEN} from "./constants";
+import {JWT_TOKEN} from "../types/constants";
 
 const setAuthorizationToken = (): void => {
     const token = sessionStorage.getItem(JWT_TOKEN);

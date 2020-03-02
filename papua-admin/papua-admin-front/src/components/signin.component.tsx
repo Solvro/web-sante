@@ -1,6 +1,6 @@
 import React, {ChangeEvent, Component, FormEvent} from "react";
 import {login} from '../api/authActions';
-import {JWT_REFRESH_TOKEN, JWT_TOKEN, USERNAME} from "../utils/constants";
+import {JWT_REFRESH_TOKEN, JWT_TOKEN, USERNAME} from "../types/constants";
 import setAuthorizationToken from "../utils/setAuthorizationToken";
 import {AxiosError, AxiosResponse} from "axios";
 import Error from "./error.component";
@@ -50,7 +50,7 @@ export default class SignIn extends Component<{}, LoginState> {
     return (
         <div className="container">
           <div className="row">
-            <h4 className="center">Sign in</h4>
+            <h4 className="center">Sign in!</h4>
             <form className="col s6 offset-s3" onSubmit={this.onSubmit}>
               <div className="row">
                 <div className="input-field col s12">
