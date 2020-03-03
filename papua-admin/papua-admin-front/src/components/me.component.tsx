@@ -1,5 +1,5 @@
 import React, {Component} from "react";
-import {getInfoAboutMe} from "../api/meActions";
+import {getInfoAboutMe} from "../api/accountActions";
 import {AxiosError, AxiosResponse} from "axios";
 import Error from "./error.component";
 import {LoggedInProps} from "../App";
@@ -15,27 +15,40 @@ export interface MeState {
 
 export default class Me extends Component<LoggedInProps, MeState>{
 
+    _isMounted = false;
+
     state: MeState = {
         user: undefined,
         errorMessage: undefined
     };
 
     componentDidMount(): void {
+        this._isMounted = true;
+
         getInfoAboutMe()
             .then((res: AxiosResponse) => {
-                this.setState({
-                    user: res.data as { username: string, roles: string[] }
-                })
+                if(this._isMounted){
+                    this.setState({
+                        user: res.data as { username: string, roles: string[] }
+                    })
+                }
             })
             .catch((reason: AxiosError) => {
                 if (reason.response!.status === 401){
                     sessionStorage.clear();
                     this.props.setLoggedIn(false);
                 }
-                this.setState({
-                    errorMessage: reason.response!.data.message
-                })
+
+                if(this._isMounted){
+                    this.setState({
+                        errorMessage: reason.response!.data.message
+                    })
+                }
             });
+    }
+
+    componentWillUnmount(): void {
+        this._isMounted = false;
     }
 
     render() {

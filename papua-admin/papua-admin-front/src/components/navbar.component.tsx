@@ -25,6 +25,7 @@ export default class Navbar extends Component<NavbarProps, {}> {
                             (
                                 <ul id="nav-mobile" className="right hide-on-med-and-down">
                                     <li><Link to="/">Me</Link></li>
+                                    <li><Link to="/reset">Change password</Link></li>
                                     <li><Link to="/upload">Upload</Link></li>
                                     { isUserHasRole(ROLE_ADMIN) && <li><Link to="/signup">Register new user</Link></li> }
                                     <li><Link to="/" onClick={this.onClick}>Sign out {sessionStorage.getItem(USERNAME)}</Link></li>
