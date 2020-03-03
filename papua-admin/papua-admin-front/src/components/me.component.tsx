@@ -3,6 +3,7 @@ import {getInfoAboutMe} from "../api/accountActions";
 import {AxiosError, AxiosResponse} from "axios";
 import Error from "./error.component";
 import {LoggedInProps} from "../App";
+import {UNAUTHORIZED_STATUS_CODE} from "../types/constants";
 
 export interface MeState {
     user?: {
@@ -34,7 +35,7 @@ export default class Me extends Component<LoggedInProps, MeState>{
                 }
             })
             .catch((reason: AxiosError) => {
-                if (reason.response!.status === 401){
+                if (reason.response!.status === UNAUTHORIZED_STATUS_CODE){
                     sessionStorage.clear();
                     this.props.setLoggedIn(false);
                 }

@@ -4,6 +4,8 @@ import Error from "./error.component";
 import {uploadFile} from "../api/uploadFileAction";
 import {AxiosError, AxiosResponse} from "axios";
 import Success from "./success.component";
+import {LoggedInProps} from "../App";
+import {UNAUTHORIZED_STATUS_CODE} from "../types/constants";
 
 export interface UploadState {
     selectedFile?: File,
@@ -11,7 +13,7 @@ export interface UploadState {
     successMessage?: string
 }
 
-class Upload extends Component<{}, UploadState> {
+class Upload extends Component<LoggedInProps, UploadState> {
 
     state: UploadState = {
         selectedFile: undefined,
@@ -39,6 +41,12 @@ class Upload extends Component<{}, UploadState> {
                 form.reset();
             })
             .catch((reason: AxiosError) => {
+
+                if (reason.response!.status === UNAUTHORIZED_STATUS_CODE){
+                    sessionStorage.clear();
+                    this.props.setLoggedIn(false);
+                }
+
                 this.setState({
                     errorMessage: reason.response!.data.message,
                     successMessage: undefined

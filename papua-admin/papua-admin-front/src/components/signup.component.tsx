@@ -1,5 +1,5 @@
 import React, {ChangeEvent, Component, FormEvent} from "react";
-import {signUp} from "../api/signUpAction";
+import {signUp} from "../api/adminActions";
 import Error from "./error.component";
 import {AxiosError, AxiosResponse} from "axios";
 import Success from "./success.component";

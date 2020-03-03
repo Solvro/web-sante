@@ -7,3 +7,10 @@ export function signUp (data: RegistrationState) {
             return res;
         });
 }
+
+export function generatePassword (data: {data: string}) {
+    return axios.put('/user/generate', data)
+        .then(res => {
+            return res;
+        });
+}

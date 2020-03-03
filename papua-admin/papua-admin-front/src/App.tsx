@@ -8,6 +8,7 @@ import Me from "./components/me.component";
 import Navbar from "./components/navbar.component";
 import {JWT_TOKEN} from "./types/constants";
 import ResetPassword from "./components/resetpassword.component";
+import GeneratePassword from "./components/generatepassword.component";
 
 interface AppState {
     loggedIn?: boolean
@@ -44,6 +45,7 @@ class App extends Component<Props, AppState> {
                 <Switch>
                     <Route exact path={'/'}> {!this.state.loggedIn ? <SignIn  setLoggedIn={this.setLoggedIn} /> : <Me setLoggedIn={this.setLoggedIn}/>}</Route>
                     <Route path={'/reset'}><ResetPassword setLoggedIn={this.setLoggedIn} /></Route>
+                    <Route path={'/generate'}><GeneratePassword setLoggedIn={this.setLoggedIn} /></Route>
                     <Route path={'/signup'} component={SignUp}/>
                     <Route path={'/upload'} component={Upload}/>
                 </Switch>
