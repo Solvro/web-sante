@@ -3,14 +3,14 @@ import {getInfoAboutMe} from "../api/accountActions";
 import {AxiosError, AxiosResponse} from "axios";
 import Error from "./error.component";
 import {LoggedInProps} from "../App";
-import {UNAUTHORIZED_STATUS_CODE} from "../types/constants";
+import {ErrorMessage} from "../types/interfaces";
+import checkIfIsUnauthorized from "../utils/checkIfIsUnauthorized";
 
-export interface MeState {
+interface MeState extends ErrorMessage{
     user?: {
         username: string,
         roles: string[]
-    },
-    errorMessage?: string
+    }
 }
 
 
@@ -35,11 +35,7 @@ export default class Me extends Component<LoggedInProps, MeState>{
                 }
             })
             .catch((reason: AxiosError) => {
-                if (reason.response!.status === UNAUTHORIZED_STATUS_CODE){
-                    sessionStorage.clear();
-                    this.props.setLoggedIn(false);
-                }
-
+                checkIfIsUnauthorized(reason, this.props);
                 if(this._isMounted){
                     this.setState({
                         errorMessage: reason.response!.data.message

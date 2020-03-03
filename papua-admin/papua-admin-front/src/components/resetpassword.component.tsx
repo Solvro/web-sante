@@ -5,14 +5,12 @@ import {changePassword} from "../api/accountActions";
 import {AxiosError} from "axios";
 import Success from "./success.component";
 import isSignedIn from "../utils/isSignedIn";
-import {UNAUTHORIZED_STATUS_CODE} from "../types/constants";
+import {ErrorMessage, SuccessMessage} from "../types/interfaces";
+import checkIfIsUnauthorized from "../utils/checkIfIsUnauthorized";
 
-export interface PasswordState {
-    newPassword: string,
-    errorMessage?: string,
-    successMessage?: string
+interface PasswordState extends ErrorMessage, SuccessMessage{
+    newPassword: string
 }
-
 
 export default class ResetPassword extends Component<LoggedInProps, PasswordState> {
 
@@ -36,10 +34,7 @@ export default class ResetPassword extends Component<LoggedInProps, PasswordStat
                 errorMessage: undefined
             }))
             .catch((reason: AxiosError) => {
-                if (reason.response!.status === UNAUTHORIZED_STATUS_CODE) {
-                    sessionStorage.clear();
-                    this.props.setLoggedIn(false);
-                }
+                checkIfIsUnauthorized(reason, this.props);
                 this.setState({
                     errorMessage: reason.response!.data.message,
                     successMessage: undefined

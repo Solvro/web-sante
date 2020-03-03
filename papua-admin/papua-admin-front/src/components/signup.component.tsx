@@ -4,20 +4,21 @@ import Error from "./error.component";
 import {AxiosError, AxiosResponse} from "axios";
 import Success from "./success.component";
 import isSignedIn from "../utils/isSignedIn";
+import {LoggedInProps} from "../App";
+import {ErrorMessage, SuccessMessage} from "../types/interfaces";
+import checkIfIsUnauthorized from "../utils/checkIfIsUnauthorized";
 
-export interface RegistrationState {
-    errorMessage?: string,
-    password?: string,
+export interface RegistrationState extends ErrorMessage, SuccessMessage{
     username?: string,
     firstName?: string,
     lastName?: string,
 }
 
-export default class SignUp extends Component<{}, RegistrationState> {
+export default class SignUp extends Component<LoggedInProps, RegistrationState> {
 
     state: RegistrationState = {
         errorMessage: undefined,
-        password: undefined,
+        successMessage: undefined,
         username: "",
         firstName: "",
         lastName: "",
@@ -33,13 +34,14 @@ export default class SignUp extends Component<{}, RegistrationState> {
                 // @ts-ignore
                 document.getElementById("sign-up-form")!.reset();
                 this.setState({
-                    password: newPasswordResponse.data.data,
+                    successMessage: newPasswordResponse.data.data,
                     errorMessage: undefined
                 })
             })
             .catch((reason: AxiosError) => {
+                checkIfIsUnauthorized(reason, this.props);
                 this.setState({
-                    password: undefined,
+                    successMessage: undefined,
                     errorMessage: reason.response!.data.message
                 })
             });
@@ -56,7 +58,7 @@ export default class SignUp extends Component<{}, RegistrationState> {
             return (
                 <div className="container">
                     <div className="row">
-                        <h4 className="center">Sign up!</h4>
+                        <h4 className="center">Register new user</h4>
                         <form className="col s6 offset-s3" id="sign-up-form" onSubmit={this.onSubmit}>
                             <div className="row">
                                 <div className="input-field col s12">
@@ -79,12 +81,12 @@ export default class SignUp extends Component<{}, RegistrationState> {
                                            onChange={this.onChange}/>
                                 </div>
                             </div>
-                            <button className="btn waves-effect waves-light" type="submit" name="action">Sign up!</button>
+                            <button className="btn waves-effect waves-light" type="submit" name="action">Register!</button>
                         </form>
                     </div>
                     <div className="row">
                         {this.state.errorMessage && <Error message={this.state.errorMessage}/> }
-                        {this.state.password && <Success message={"User registered! Your new password is: " + this.state.password}/>}
+                        {this.state.successMessage && <Success message={"User registered! Your new password is: " + this.state.successMessage}/>}
                     </div>
                 </div>
 

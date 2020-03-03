@@ -5,13 +5,13 @@ import {AxiosError, AxiosResponse} from "axios";
 import Success from "./success.component";
 import isSignedIn from "../utils/isSignedIn";
 import isUserHasRole from "../utils/isUserHasRole";
-import {ROLE_ADMIN, UNAUTHORIZED_STATUS_CODE} from "../types/constants";
+import {ROLE_ADMIN} from "../types/constants";
 import {generatePassword} from "../api/adminActions";
+import {ErrorMessage, SuccessMessage} from "../types/interfaces";
+import checkIfIsUnauthorized from "../utils/checkIfIsUnauthorized";
 
-export interface GeneratePasswordState {
-    username: string,
-    errorMessage?: string,
-    successMessage?: string
+interface GeneratePasswordState extends ErrorMessage, SuccessMessage{
+    username: string
 }
 
 
@@ -37,10 +37,7 @@ export default class GeneratePassword extends Component<LoggedInProps, GenerateP
                 errorMessage: undefined
             }))
             .catch((reason: AxiosError) => {
-                if (reason.response!.status === UNAUTHORIZED_STATUS_CODE) {
-                    sessionStorage.clear();
-                    this.props.setLoggedIn(false);
-                }
+                checkIfIsUnauthorized(reason, this.props);
                 this.setState({
                     errorMessage: reason.response!.data.message,
                     successMessage: undefined

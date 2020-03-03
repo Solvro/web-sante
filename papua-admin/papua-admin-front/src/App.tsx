@@ -14,23 +14,15 @@ interface AppState {
     loggedIn?: boolean
 }
 
-interface Props {
-
-}
-
 export interface LoggedInProps {
     setLoggedIn: (flag: boolean) => void
 }
 
-class App extends Component<Props, AppState> {
+class App extends Component<{}, AppState> {
 
-    constructor(props: Props) {
+    constructor(props: {}) {
         super(props);
-        console.log(sessionStorage.getItem(JWT_TOKEN) != null);
-        if(sessionStorage.getItem(JWT_TOKEN) != null)
-            this.state = {loggedIn: true};
-        else
-            this.state = {loggedIn: false};
+        this.state = {loggedIn: sessionStorage.getItem(JWT_TOKEN) != null};
     }
 
     setLoggedIn = (flag: boolean) => {
@@ -46,8 +38,8 @@ class App extends Component<Props, AppState> {
                     <Route exact path={'/'}> {!this.state.loggedIn ? <SignIn  setLoggedIn={this.setLoggedIn} /> : <Me setLoggedIn={this.setLoggedIn}/>}</Route>
                     <Route path={'/reset'}><ResetPassword setLoggedIn={this.setLoggedIn} /></Route>
                     <Route path={'/generate'}><GeneratePassword setLoggedIn={this.setLoggedIn} /></Route>
-                    <Route path={'/signup'} component={SignUp}/>
-                    <Route path={'/upload'} component={Upload}/>
+                    <Route path={'/signup'}><SignUp setLoggedIn={this.setLoggedIn} /></Route>
+                    <Route path={'/upload'}><Upload setLoggedIn={this.setLoggedIn} /></Route>
                 </Switch>
             </BrowserRouter>
         );
@@ -56,7 +48,4 @@ class App extends Component<Props, AppState> {
 
 export default App;
 
-export interface Authorization {
-  accessToken: string;
-  username: string;
-}
+
