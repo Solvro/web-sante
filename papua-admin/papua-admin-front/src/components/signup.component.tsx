@@ -38,7 +38,6 @@ export default class SignUp extends Component<{}, RegistrationState> {
                 })
             })
             .catch((reason: AxiosError) => {
-                console.log(reason.response!.data.message);
                 this.setState({
                     password: undefined,
                     errorMessage: reason.response!.data.message

@@ -4,6 +4,7 @@ import {JWT_REFRESH_TOKEN, JWT_TOKEN, USERNAME} from "../types/constants";
 import setAuthorizationToken from "../utils/setAuthorizationToken";
 import {AxiosError, AxiosResponse} from "axios";
 import Error from "./error.component";
+import {LoggedInProps} from "../App";
 
 export interface LoginState {
   username?: string,
@@ -11,7 +12,7 @@ export interface LoginState {
   errorMessage?: string
 }
 
-export default class SignIn extends Component<{}, LoginState> {
+export default class SignIn extends Component<LoggedInProps, LoginState> {
 
   state: LoginState = {
     username: "",
@@ -24,14 +25,14 @@ export default class SignIn extends Component<{}, LoginState> {
     const {username, password} = this.state;
     login({username, password} )
         .then( (res: AxiosResponse) => {
-
           const {username, accessToken, refreshToken} = res.data;
+
           sessionStorage.setItem(JWT_TOKEN, accessToken);
           sessionStorage.setItem(JWT_REFRESH_TOKEN, refreshToken);
           sessionStorage.setItem(USERNAME, username);
-          setAuthorizationToken();
 
-          window.location.replace('/');
+          this.props.setLoggedIn(true);
+          setAuthorizationToken();
         })
         .catch((reason: AxiosError) => {
           this.setState({

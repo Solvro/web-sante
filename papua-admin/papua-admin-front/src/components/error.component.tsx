@@ -5,7 +5,7 @@ export interface ErrorMessage{
 }
 const Error = (props: ErrorMessage) => {
     return (
-        <div className="col s6 offset-s3 card-panel red lighten-1 center">
+        <div className="col s6 offset-s3 card-panel red center">
             <p className="white-text">{props.message}</p>
         </div>
     )
