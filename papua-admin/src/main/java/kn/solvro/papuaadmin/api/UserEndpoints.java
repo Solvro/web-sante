@@ -7,20 +7,17 @@ import kn.solvro.papuaadmin.domain.JWTBlackListService;
 import kn.solvro.papuaadmin.domain.UserDomainService;
 import kn.solvro.papuaadmin.domain.exception.EmptyFirstNameOrLastNameException;
 import kn.solvro.papuaadmin.domain.exception.UsernameIsTakenException;
-import kn.solvro.papuaadmin.domain.models.UserDomain;
 import kn.solvro.papuaadmin.external.models.JWTBlackList;
 import kn.solvro.papuaadmin.external.utils.PasswordGenerator;
 import kn.solvro.papuaadmin.security.InvalidJwtAuthenticationException;
 import kn.solvro.papuaadmin.security.jwt.JwtTokenProvider;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-
 import java.util.Date;
 
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
@@ -49,36 +46,29 @@ public class UserEndpoints {
             @RequestBody StringRequest newPass,
             Authentication authentication,
             HttpServletResponse response,
-            HttpServletRequest request){
-        if(authentication != null){
+            HttpServletRequest request) {
+        if (authentication != null) {
+            userDomainService.resetPassword(newPass.getData(), authentication.getName());
 
-            UserDomain user = userDomainService.findByUsername(authentication.getName());
-            if(user.getRoles().contains("ADMIN") || user.getRoles().contains("USER")){
-                userDomainService.resetPassword(newPass.getData(), authentication.getName());
+            String token = jwtTokenProvider.resolveToken(request);
+            Date date = jwtTokenProvider.getExpireDate(token);
 
-                String token = jwtTokenProvider.resolveToken(request);
-                Date date = jwtTokenProvider.getExpireDate(token);
+            jwtBlackListService.save(new JWTBlackList(token, date.getTime()));
 
-                jwtBlackListService.save(new JWTBlackList(token, date.getTime()));
-
-                response.setHeader("Authorization", "");
-            }else{
-                throw new InvalidJwtAuthenticationException("User not authenticated");
-            }
-        }else{
+            response.setHeader("Authorization", "");
+        } else {
             throw new InvalidJwtAuthenticationException("User not authenticated");
         }
     }
 
     @PutMapping(path = "/generate")
-    public StringResponse generatePassword(@RequestBody StringRequest username, Authentication authentication){
-        UserDomain user = userDomainService.findByUsername(authentication.getName());
-        if(user.getRoles().contains("ADMIN")) {
+    public StringResponse generatePassword(@RequestBody StringRequest username, Authentication authentication) {
+        if (authentication != null) {
             String generatedPass = passwordGenerator.generateRandomPassword(16);
 
             userDomainService.resetPassword(generatedPass, username.getData());
             return new StringResponse(generatedPass);
-        }else{
+        } else {
             throw new InvalidJwtAuthenticationException("User not authenticated");
         }
     }

@@ -1,8 +1,9 @@
 package kn.solvro.papuaadmin.security;
 
-import static org.springframework.security.config.http.SessionCreationPolicy.STATELESS;
-
 import kn.solvro.papuaadmin.domain.JWTBlackListService;
+import kn.solvro.papuaadmin.security.jwt.JwtConfigurer;
+import kn.solvro.papuaadmin.security.jwt.JwtTokenProvider;
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -11,13 +12,12 @@ import org.springframework.security.config.annotation.web.configuration.WebSecur
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-import kn.solvro.papuaadmin.security.jwt.JwtConfigurer;
-import kn.solvro.papuaadmin.security.jwt.JwtTokenProvider;
-import lombok.RequiredArgsConstructor;
+import static org.springframework.security.config.http.SessionCreationPolicy.STATELESS;
 
 @Configuration
 @RequiredArgsConstructor
 public class SecurityConfig extends WebSecurityConfigurerAdapter {
+    private static final String ADMIN = "ADMIN";
     private final JwtTokenProvider jwtTokenProvider;
     private final JWTBlackListService jwtBlackListService;
 
@@ -30,7 +30,13 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
             .and()
             .authorizeRequests()
                 .antMatchers("/", "/static/**").permitAll()
-                .antMatchers("/auth/signin/**", "/user/signup", "/auth/signin").permitAll()
+                .antMatchers("/auth/signin").permitAll()
+                .antMatchers("/auth/me", "/refresh", "/survey/upload", "/user/reset").authenticated()
+                .antMatchers("/user/generate").hasRole(ADMIN)
+                .antMatchers("/user/signup").hasRole(ADMIN)
+                .and()
+                .exceptionHandling()
+                .authenticationEntryPoint(new UnauthorizedAuthenticationEntryPoint())
             .and()
             .apply(new JwtConfigurer(jwtTokenProvider, jwtBlackListService));
     }
