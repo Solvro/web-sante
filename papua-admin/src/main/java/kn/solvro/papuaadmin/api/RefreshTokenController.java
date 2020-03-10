@@ -6,11 +6,9 @@ import kn.solvro.papuaadmin.domain.UserDetailsStorage;
 import kn.solvro.papuaadmin.domain.UserDomainService;
 import kn.solvro.papuaadmin.domain.exception.BadRequestException;
 import kn.solvro.papuaadmin.domain.exception.UnauthenticatedException;
-import kn.solvro.papuaadmin.domain.models.UserDomain;
 import kn.solvro.papuaadmin.security.jwt.JwtTokenProvider;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -20,7 +18,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.http.HttpServletResponse;
-
 import java.util.ArrayList;
 import java.util.stream.Collectors;
 
@@ -42,14 +39,11 @@ public class RefreshTokenController {
 
     private static final String WRONG_TOKEN = "This is not a refresh token";
 
-    @PostMapping(consumes=APPLICATION_JSON_VALUE, produces=APPLICATION_JSON_VALUE)
+    @PostMapping(consumes = APPLICATION_JSON_VALUE, produces = APPLICATION_JSON_VALUE)
     public TokenResponse getTokens(Authentication auth, HttpServletResponse response, @RequestBody RefreshTokenRequest refreshTokenOld) throws
-            UnauthenticatedException{
-        if(auth != null){
-            UserDomain user = userDomainService.findByUsername(auth.getName());
-            if(!user.getRoles().contains("ADMIN") && !user.getRoles().contains("USER"))
-                throw new UnauthenticatedException(UNAUTHENTICATED);
-            if(!refreshTokenOld.getRefreshToken().isEmpty() && jwtTokenProvider.isRefresh(refreshTokenOld.getRefreshToken())){
+            UnauthenticatedException {
+        if (auth != null) {
+            if (!refreshTokenOld.getRefreshToken().isEmpty() && jwtTokenProvider.isRefresh(refreshTokenOld.getRefreshToken())) {
                 String email = auth.getName();
                 UserDetails userDetails = userDetailsStorage.findByUsername(email);
                 ArrayList<String> userRoles = (ArrayList<String>) userDetails.getAuthorities()
