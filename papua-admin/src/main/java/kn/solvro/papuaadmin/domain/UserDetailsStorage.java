@@ -1,11 +1,10 @@
 package kn.solvro.papuaadmin.domain;
 
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
-
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 
 @Service
 @Slf4j
@@ -13,7 +12,7 @@ import lombok.extern.slf4j.Slf4j;
 public class UserDetailsStorage {
     private final UserDetailsRepository userDetailsRepository;
 
-    public UserDetails findByUsername(String username) {
+    public UserDetails findByUsername(String username) throws UsernameNotFoundException {
         var userDetails = userDetailsRepository.findByUsername(username);
         if (userDetails == null) {
             log.debug("UserDetails for " + username + " not found");

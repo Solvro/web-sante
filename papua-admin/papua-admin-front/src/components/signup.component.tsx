@@ -8,7 +8,7 @@ import {LoggedInProps} from "../App";
 import {ErrorMessage, SuccessMessage} from "../types/interfaces";
 import checkIfIsUnauthorized from "../utils/checkIfIsUnauthorized";
 
-export interface RegistrationState extends ErrorMessage, SuccessMessage{
+export interface RegistrationState extends ErrorMessage, SuccessMessage {
     username?: string,
     firstName?: string,
     lastName?: string,
@@ -54,7 +54,7 @@ export default class SignUp extends Component<LoggedInProps, RegistrationState> 
     };
 
     render() {
-        if(isSignedIn()){
+        if (isSignedIn()) {
             return (
                 <div className="container">
                     <div className="row">
@@ -81,12 +81,14 @@ export default class SignUp extends Component<LoggedInProps, RegistrationState> 
                                            onChange={this.onChange}/>
                                 </div>
                             </div>
-                            <button className="btn waves-effect waves-light" type="submit" name="action">Register!</button>
+                            <button className="btn waves-effect waves-light" type="submit" name="action">Register!
+                            </button>
                         </form>
                     </div>
                     <div className="row">
-                        {this.state.errorMessage && <Error message={this.state.errorMessage}/> }
-                        {this.state.successMessage && <Success message={"User registered! Your new password is: " + this.state.successMessage}/>}
+                        {this.state.errorMessage && <Error message={this.state.errorMessage}/>}
+                        {this.state.successMessage &&
+                        <Success message={"User registered! Your new password is: " + this.state.successMessage}/>}
                     </div>
                 </div>
 
@@ -94,7 +96,7 @@ export default class SignUp extends Component<LoggedInProps, RegistrationState> 
         } else {
             return (
                 <div className="container">
-                    <Error message={'401 Unauthorized'}/>
+                    {isSignedIn() ? <Error message={'403 Forbidden'}/> : <Error message={'401 Unauthorized'}/>}
                 </div>
             )
         }
