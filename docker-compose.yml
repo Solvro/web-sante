@@ -1,0 +1,27 @@
+version: '2'
+
+services:
+  mysql:
+    image: mysql:5.7
+    volumes:
+      - mysql:/var/lib/mysql
+    environment:
+      - MYSQL_ALLOW_EMPTY_PASSWORD=yes
+    ports: 
+      - 3306:3306
+
+  limesurvey:
+    image:
+      crramirez/limesurvey:3
+    links:
+      - mysql
+    environment:
+      - DISABLE_MYSQL=yes
+    volumes:
+      - upload:/app/upload
+    ports:
+      - "80:80"
+
+volumes:
+  mysql:
+  upload:
