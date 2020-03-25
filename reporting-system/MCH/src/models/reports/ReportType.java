@@ -1,6 +1,7 @@
 package models.reports;
 
 import models.interfaces.Report;
+import models.reports.polio_immunizations.ReportPolioImmunizations;
 import models.reports.primary_and_secondary_education.ReportEducation;
 import models.reports.newborn_care_breastfeeding_and_kmc.ReportNewbornCareBreastfeedingAndKmc;
 import models.reports.newbon_care_postnatal_care_and_care_seeking.ReportNewbornCarePostnatalAndSeeking;
@@ -50,6 +51,12 @@ public enum ReportType {
         @Override
         public Report getReport() {
             return new ReportDeathAudit();
+        }
+    },
+    POLIO_IMMUNIZATIONS ("Polio immunizations") {
+        @Override
+        public Report getReport() {
+            return new ReportPolioImmunizations();
         }
     };
 

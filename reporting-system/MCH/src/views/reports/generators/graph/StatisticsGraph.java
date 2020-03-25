@@ -65,6 +65,9 @@ public class StatisticsGraph {
         }
         chartSeries.setName(splitLongTittle(series.getTitle()));
         for (int i = 0; i < categories.size(); ++i) {
+            if(values.size() <= i) {
+                values.add(0);  // Values count is less than 12 months, so we fill with 0
+            }
             Object value = values.get(i);
             //TODO: This will be removed in future version
             // as soon as to the limesurvey will be added default values
