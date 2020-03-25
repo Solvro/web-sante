@@ -1,27 +1,42 @@
-version: '2'
+version: '3.5'
 
 services:
   mysql:
     image: mysql:5.7
     volumes:
-      - mysql:/var/lib/mysql
+      - type: volume
+        source: mysql
+        target: /var/lib/mysql
+    
     environment:
-      - MYSQL_ALLOW_EMPTY_PASSWORD=yes
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
     ports: 
       - 3306:3306
 
   limesurvey:
-    image:
-      crramirez/limesurvey:3
-    links:
-      - mysql
-    environment:
-      - DISABLE_MYSQL=yes
-    volumes:
-      - upload:/app/upload
+    image: 
+      acspri/limesurvey
     ports:
       - "80:80"
+    restart: on-failure
+    depends_on: 
+      - mysql
+    volumes:
+      - type: volume
+        source: upload
+        target: /app/upload
+
+    environment:
+      LIMESURVEY_DB_USER: ${LIME_DB_USER}
+      LIMESURVEY_DB_PASSWORD: ${LIME_DB_PASSWORD}
+      LIMESURVEY_ADMIN_USER: ${LIME_ADMIN_USER}
+      LIMESURVEY_ADMIN_PASSWORD: ${LIME_ADMIN_PASSWORD}
+      LIMESURVEY_ADMIN_NAME: ${LIME_ADMIN_NAME}
+      LIMESURVEY_ADMIN_EMAIL: ${LIME_ADMIN_EMAIL}
 
 volumes:
+
   mysql:
   upload:
