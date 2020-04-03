@@ -1,7 +1,32 @@
+
 .chart {
     -fx-background-color: transparent;
+    -fx-pref-width: 600px;
+    -fx-max-width: 600px;
+}
+
+.chart-plot-background {
+    -fx-background-color: transparent;
+}
+
+.chart-series-line{
+    -fx-stroke-width: 1;
+    -fx-stroke: #595858;
+    -fx-stroke-dash-array: 10 10;
+}
+
+.chart-line-symbol {
+    -fx-background-color: #595858;
+    -fx-padding: 0.5 5px;
+}
+
+.line .chart-legend {
+    -fx-pref-height: 220px;
+    -fx-min-height: 220px;
+    -fx-max-height: 220px;
 }
 
 .chart-legend {
     -fx-background-color:  transparent;
+    -fx-font-size: 9px;
 }

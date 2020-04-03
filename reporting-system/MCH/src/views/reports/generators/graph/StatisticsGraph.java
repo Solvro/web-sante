@@ -1,97 +1,165 @@
 package views.reports.generators.graph;
 
 import javafx.geometry.Side;
+import javafx.scene.Node;
 import javafx.scene.Scene;
-import javafx.scene.chart.BarChart;
-import javafx.scene.chart.CategoryAxis;
-import javafx.scene.chart.NumberAxis;
-import javafx.scene.chart.XYChart;
-import javafx.util.StringConverter;
+import javafx.scene.chart.*;
+import javafx.scene.control.Label;
+import javafx.scene.layout.StackPane;
+import javafx.util.Pair;
 import models.interfaces.Graph;
 import models.objects.report_elements.GraphSeries;
+import models.objects.report_elements.GraphTarget;
 
 import java.util.ArrayList;
+import java.util.stream.IntStream;
 
 public class StatisticsGraph {
-    private BarChart<String,Number> chart;
-    private Boolean isDouble = false;
+   private Graph graph;
+   private Boolean isSeriesDouble;
+   private String styles;
 
+   public StatisticsGraph(Graph graph) {
+      this.graph = graph;
+      styles = getClass().getResource("GraphStyles.css").toExternalForm();
+   }
 
-    public StatisticsGraph(Graph graph) {
-        CategoryAxis xAxis = new CategoryAxis();
-        NumberAxis yAxis = new NumberAxis();
-        chart = new BarChart<>(xAxis, yAxis);
+   public StackPane getChart() {
+      StackPane pane = new StackPane(
+            generateBarChart()
+      );
+      if(!graph.getTargets().isEmpty()) {
+         pane.getChildren().add(generateLineChart());
+      }
 
-        chart.setTitle(graph.getTitle());
+      new Scene(pane, 640, 280);
+      return pane;
+   }
 
-        for (GraphSeries series : graph.getSeries()) {
-            chart.getData().add(generateSeries(graph.getCategories(), series));
-        }
+   private BarChart<String, Number> generateBarChart() {
+      BarChart<String, Number> chart = new BarChart<>(new CategoryAxis(), createYAxis());
+      for (GraphSeries series : graph.getSeries()) {
+         chart.getData().addAll(
+               generateSeries(
+                     graph.getCategories(),
+                     series
+               )
+         );
+      }
 
-        yAxis.setTickLabelFormatter(new StringConverter<Number>() {
-            @Override
-            public String toString(Number number) {
-                if (isDouble) {
-                    return (int) (number.doubleValue() * 100) + " %";
-                } else {
-                    return Integer.toString(number.intValue());
-                }
-            }
+      chart.setCategoryGap(1);
+      configureOverlayChart(chart);
+      return chart;
+   }
 
-            @Override
-            public Number fromString(String s) {
-                return 0;
-            }
-        });
+   private LineChart<String, Number> generateLineChart() {
+      LineChart<String, Number> chart = new LineChart<>(new CategoryAxis(), createYAxis());
 
-        chart.setLegendSide(Side.RIGHT);
+      chart.getStyleClass().add("line-chart");
+      chart.setAnimated(false);
+      chart.setCreateSymbols(false);
+      chart.setAlternativeRowFillVisible(false);
+      chart.setAlternativeColumnFillVisible(false);
+      chart.setHorizontalGridLinesVisible(false);
+      chart.setVerticalGridLinesVisible(false);
+      chart.getXAxis().setVisible(false);
+      chart.getYAxis().setVisible(false);
 
-        Scene scene = new Scene(chart, 640, 280);
+      chart.getStylesheets().addAll(styles);
+      chart.applyCss();
 
-        scene.getStylesheets().add(getClass().getResource("GraphStyles.css").toExternalForm());
-        chart.applyCss();
-    }
+      for (GraphTarget target : graph.getTargets()) {
+         XYChart.Series<String, Number> series = new XYChart.Series<>();
 
-    public BarChart<String, Number> getChart() {
-        return chart;
-    }
+         String value = Math.round((Double)target.getValue() * 100) + "%";
+         String above = (target.isAbove() ? "or above" : "or below");
 
-    private XYChart.Series generateSeries(ArrayList<String> categories, GraphSeries series) {
-        XYChart.Series chartSeries = new XYChart.Series();
-        ArrayList values = series.getValues();
+         series.setName(String.format(
+               "%s: %s, (%s)",
+               target.getTitle(),
+               value,
+               above
+         ));
 
-        if(values.get(0) instanceof Double) {
-            isDouble = true;
-        }
-        chartSeries.setName(splitLongTittle(series.getTitle()));
-        for (int i = 0; i < categories.size(); ++i) {
-            if(values.size() <= i) {
-                values.add(0);  // Values count is less than 12 months, so we fill with 0
-            }
-            Object value = values.get(i);
-            //TODO: This will be removed in future version
-            // as soon as to the limesurvey will be added default values
-            if(value.toString().equals("NaN")) {
-                chartSeries.getData().add(new XYChart.Data(categories.get(i), 0));
+         for (String category : graph.getCategories()) {
+            series.getData().add(
+                  new XYChart.Data<String, Number>(
+                        category,
+                        (Number) target.getValue()
+                  ));
+         }
+         chart.getData().add(series);
+      }
+
+      chart.getStyleClass().add("line");
+      configureOverlayChart(chart);
+      return chart;
+   }
+
+   private void configureOverlayChart(XYChart<String, Number> chart) {
+      chart.setTitle(graph.getTitle());
+      chart.setLegendSide(Side.RIGHT);
+
+      // Foreach legend item set wrapping text feature
+      for (Node node: chart.lookupAll(".chart-legend-item")) {
+         if (node instanceof Label) {
+            node.setManaged(true);
+            ((Label) node).setWrapText(true);
+            ((Label) node).setPrefWidth(150);
+         }
+      }
+      if (isSeriesDouble) {
+         NumberAxis yAxis = (NumberAxis)chart.getYAxis();
+         yAxis.setAutoRanging(false);
+         yAxis.setLowerBound(0.0);
+         yAxis.setUpperBound(1.0);
+         yAxis.setTickUnit(0.2);
+      }
+
+      chart.getStylesheets().addAll(styles);
+      chart.applyCss();
+   }
+
+   private NumberAxis createYAxis() {
+      NumberAxis yAxis = new NumberAxis();
+
+      yAxis.setTickLabelFormatter(new NumberAxis.DefaultFormatter(yAxis) {
+         @Override
+         public String toString(Number number) {
+            if (isSeriesDouble) {
+               return (int) (number.doubleValue() * 100) + " %";
             } else {
-                chartSeries.getData().add(new XYChart.Data(categories.get(i), values.get(i)));
+               return Integer.toString(number.intValue());
             }
-        }
-        return chartSeries;
-    }
+         }
+      });
 
-    private String splitLongTittle(String tittle) {
-        StringBuilder newTittle = new StringBuilder();
-        int countSequence = 0;
-        for(int i = 0; i < tittle.length(); ++i) {
-            if(countSequence <= 20 || tittle.charAt(i) != ' ') {
-                newTittle.append(tittle.charAt(i));
-                countSequence++;
-            } else {
-                newTittle.append("\n");
-                countSequence = 0;
-            }
-        }
-        return newTittle.toString();
+      return yAxis;
+   }
+
+
+   private XYChart.Series generateSeries(ArrayList<String> months, GraphSeries series) {
+      XYChart.Series chartSeries = new XYChart.Series();
+
+      chartSeries.setName(series.getTitle());
+      IntStream.range(0, months.size())
+            .mapToObj(categoryIndex -> {
+               if (categoryIndex >= series.getValues().size()) {
+                  series.getValues().add(isSeriesDouble? 0. : 0);
+               } else {
+                  isSeriesDouble = series.getValues().get(categoryIndex) instanceof Double;
+               }
+               return new Pair<>(months.get(categoryIndex), series.getValues().get(categoryIndex));
+            }).forEach(column -> {
+               boolean isSeriesNaN = isSeriesDouble && ((Double) column.getValue()).isNaN();
+
+               chartSeries.getData().addAll(
+                     new XYChart.Data(
+                           column.getKey(),
+                           isSeriesNaN  ? 0.0 : column.getValue()
+                     )
+               );
+            });
+      return chartSeries;
     }
 }
