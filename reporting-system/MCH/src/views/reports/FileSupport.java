@@ -14,10 +14,11 @@ import java.nio.file.Paths;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import javafx.scene.layout.StackPane;
 import org.apache.commons.io.FileUtils;
 
 public class FileSupport {
-    public void saveAsPng(BarChart chart, String path) {
+    public void saveAsPng(StackPane chart, String path) {
         WritableImage image = chart.snapshot(new SnapshotParameters(), null);
         File file = new File(path);
         try {
