@@ -1,40 +1,39 @@
 package database;
 
+import java.lang.reflect.Field;
 import java.sql.*;
+import java.util.Arrays;
+import java.util.Map;
 import java.util.Properties;
+import java.util.stream.Stream;
 
 public class Datasource {
-    public static final int INITIAL_TIMEOUT = 2;
-    public static final int MAX_RECONNECTS = 5;
-    public static final int QUERY_EXEC_TIMEOUT = 2000;
-    public static final int QUERY_ERR_LIMIT = 5;
-    protected static final boolean ENABLE_AUTO_RECONNECT = false;
-    protected static final boolean ENABLE_QUERY_TIMEOUTS = true;
-    protected static final int QUERY_TIMEOUT = 10;
-    private static final String USER = "root";
-    private static final String PASSWORD = "";
-    private static final String DB_NAME = "limesurvey";
-    private static final String CONNECTION_STRING = "jdbc:mysql://localhost:3306/" + DB_NAME + "?serverTimezone=UTC";
-    private static final int DEFAULT_TIMEOUT = 10000;
-    protected static final int LOGIN_TIMEOUT = DEFAULT_TIMEOUT;
-    protected static final int CONNECT_TIMEOUT = DEFAULT_TIMEOUT;
-    protected static final int SOCKET_TIMEOUT = DEFAULT_TIMEOUT;
+    public static int MAX_RECONNECTS;
+    public static int QUERY_EXEC_TIMEOUT;
+    public static int QUERY_ERR_LIMIT;
+    protected static int QUERY_TIMEOUT;
+    public static int INITIAL_TIMEOUT;
+    private static String CONNECTION_STRING;
     protected static Connection connection = null;
 
     public static void openConnection() throws SQLException {
         Properties properties = new Properties();
-        properties.setProperty("user", USER);
-        properties.setProperty("password", PASSWORD);
-        properties.setProperty("loginTimeout", Integer.toString(LOGIN_TIMEOUT));
-        DriverManager.setLoginTimeout(LOGIN_TIMEOUT);
-        properties.setProperty("connectTimeout", Integer.toString(CONNECT_TIMEOUT));
-        properties.setProperty("socketTimeout", Integer.toString(SOCKET_TIMEOUT));
+        Arrays.stream(new String[]{
+                "user",
+                "password",
+                "loginTimeout",
+                "connectTimeout",
+                "socketTimeout",
+                "autoReconnect",
+                "initialTimeout",
+                "maxReconnects",
+                "enableQueryTimeouts",
+                "useSSL",
+        }).forEach(fieldName ->
+            properties.setProperty(fieldName, PropertyLoader.getProperty(fieldName))
+        );
 
-        properties.setProperty("autoReconnect", Boolean.toString(ENABLE_AUTO_RECONNECT));
-        properties.setProperty("initialTimeout", Integer.toString(INITIAL_TIMEOUT));
-        properties.setProperty("maxReconnects", Integer.toString(MAX_RECONNECTS));
-
-        properties.setProperty("enableQueryTimeouts", Boolean.toString(ENABLE_QUERY_TIMEOUTS));
+        DriverManager.setLoginTimeout(Integer.parseInt(PropertyLoader.getProperty("loginTimeout")));
         connection = DriverManager.getConnection(CONNECTION_STRING, properties);
     }
 
@@ -64,5 +63,41 @@ public class Datasource {
         } catch (SQLException e) {
             e.printStackTrace();
         }
+    }
+
+    public static Stream<Field> getFieldsToFill() {
+        String[] dontFillFields = new String[]{
+            "CONNECTION_STRING",
+            "INITIAL_TIMEOUT",
+            "MAX_RECONNECTS",
+            "connection",
+        };
+
+        return Arrays.stream(
+                Datasource.class.getDeclaredFields()
+        ).filter(field ->
+                !Arrays.asList(dontFillFields).contains(field.getName())
+        );
+    }
+
+    public static void fillFields(Map<String, String> fieldValues) {
+        getFieldsToFill().forEach(field -> {
+            String fieldValue = fieldValues.get(field.getName());
+
+            try {
+                if (int.class.isAssignableFrom(field.getType())) {
+                    field.set(null, Integer.parseInt(fieldValue));
+                } else if (String.class.isAssignableFrom(field.getType())) {
+                    field.set(null, fieldValue);
+                }
+            } catch (IllegalAccessException ignore) { }
+        });
+
+        MAX_RECONNECTS = Integer.parseInt(PropertyLoader.getProperty("maxReconnects"));
+        INITIAL_TIMEOUT = Integer.parseInt(PropertyLoader.getProperty("initialTimeout"));
+        CONNECTION_STRING = String.format("jdbc:mysql://%s:%s/%s?serverTimezone=UTC",
+                PropertyLoader.getProperty("db.host"),
+                PropertyLoader.getProperty("db.port"),
+                PropertyLoader.getProperty("db.name"));
     }
 }

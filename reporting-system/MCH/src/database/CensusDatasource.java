@@ -2,35 +2,44 @@ package database;
 
 import models.objects.administration.*;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.lang.reflect.Field;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.util.Properties;
+import java.util.stream.Stream;
 
 public class CensusDatasource extends Datasource {
-    private static final String SCHEMA_CENSUS_UNIT_DATA = "census_unit_data";
+    protected static String SCHEMA_CENSUS_UNIT_DATA;
 
-    private static final String TABLE_REGIONS = SCHEMA_CENSUS_UNIT_DATA + "." + "Regions";
-    private static final String TABLE_PROVINCE = SCHEMA_CENSUS_UNIT_DATA + "." + "Provinces";
-    private static final String TABLE_DISTRICT = SCHEMA_CENSUS_UNIT_DATA + "." + "Districts";
-    private static final String TABLE_LLG = SCHEMA_CENSUS_UNIT_DATA + "." + "LLGs";
-    private static final String TABLE_WARD = SCHEMA_CENSUS_UNIT_DATA + "." + "Wards";
-    private static final String TABLE_CENSUS_UNIT = SCHEMA_CENSUS_UNIT_DATA + "." + "Census_Units";
+    protected static String TABLE_REGIONS;
+    protected static String TABLE_PROVINCE;
+    protected static String TABLE_DISTRICT;
+    protected static String TABLE_LLG;
+    protected static String TABLE_WARD;
+    protected static String TABLE_CENSUS_UNIT;
 
-    private static final String COLUMN_NAME = "Name";
-    private static final String COLUMN_REGION = "Region";
-    private static final String COLUMN_PROVINCE = "Province";
-    private static final String COLUMN_DISTRICT = "District";
-    private static final String COLUMN_LLG = "LLG";
-    private static final String COLUMN_WARD = "Ward";
-    private static final String COLUMN_CENSUS_UNIT = "Census_Unit";
-    private static final String COLUMN_HOUSEHOLDS = "Household";
-    private static final String COLUMN_MALE = "Males";
-    private static final String COLUMN_FEMALE = "Females";
-    private static final String COLUMN_U18 = "U18";
-    private static final String COLUMN_18A = "18A";
-    private static final String COLUMN_PERSON = "Person";
-    private static final String COLUMN_K20_p_HEAD = "K20_p_Head";
+    protected static String COLUMN_NAME;
+    protected static String COLUMN_REGION;
+    protected static String COLUMN_PROVINCE;
+    protected static String COLUMN_DISTRICT;
+    protected static String COLUMN_LLG;
+    protected static String COLUMN_WARD;
+    protected static String COLUMN_CENSUS_UNIT;
+    protected static String COLUMN_HOUSEHOLDS;
+    protected static String COLUMN_MALE;
+    protected static String COLUMN_FEMALE;
+    protected static String COLUMN_U18;
+    protected static String COLUMN_18A;
+    protected static String COLUMN_PERSON;
+    protected static String COLUMN_K20_p_HEAD;
 
     public static ArrayList<Region> queryRegions() throws Exception{
         String query = "SELECT DISTINCT " + COLUMN_REGION + " FROM " +
@@ -189,4 +198,18 @@ public class CensusDatasource extends Datasource {
         }
     }
 
+    public static Stream<Field> getFieldsToFill() {
+        return Arrays.stream(CensusDatasource.class.getDeclaredFields())
+                .filter(field -> field.toString().contains("database.CensusDatasource"));
+    }
+
+    public static void fillFields(Map<String, String> fieldValues) {
+        getFieldsToFill().forEach(field -> {
+            String fieldValue = fieldValues.get(field.getName());
+
+            try {
+                field.set(null, fieldValue);
+            } catch (IllegalAccessException ignore) { }
+        });
+    }
 }
