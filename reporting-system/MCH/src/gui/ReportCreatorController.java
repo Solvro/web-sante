@@ -1,22 +1,20 @@
 package gui;
-
 import database.CensusDatasource;
+import database.Datasource;
+import database.PropertyLoader;
+import database.SurveyDatasource;
 import database.reporting_period.Month;
 import database.reporting_period.Year;
 import gui.datamodel.cencsus_cb_listeners.*;
-import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import gui.datamodel.*;
-import models.interfaces.Report;
 import models.objects.administration.*;
 import models.reports.ReportType;
 import sample.ReportController;
 
-import java.sql.SQLException;
 import java.util.logging.Logger;
 
 public class ReportCreatorController {
@@ -66,6 +64,8 @@ public class ReportCreatorController {
         llgCB.setDisable(true);
         wardCB.setDisable(true);
         censusCB.setDisable(true);
+
+        setupConfig();
 
         try {
             this.creatorData.setRegions();
@@ -124,6 +124,14 @@ public class ReportCreatorController {
             || llgCB.getSelectionModel().isEmpty() || wardCB.getSelectionModel().isEmpty()
             || censusCB.getSelectionModel().isEmpty() || yearCB.getSelectionModel().isEmpty()
             || monthCB.getSelectionModel().isEmpty());
+    }
+
+    private void setupConfig() {
+        PropertyLoader.loadProperties();
+
+        Datasource.fillFields(PropertyLoader.getProperties(Datasource.getFieldsToFill()));
+        SurveyDatasource.fillFields(PropertyLoader.getProperties(SurveyDatasource.getFieldsToFill()));
+        CensusDatasource.fillFields(PropertyLoader.getProperties(CensusDatasource.getFieldsToFill()));
     }
 
 

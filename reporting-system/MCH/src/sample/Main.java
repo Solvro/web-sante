@@ -1,6 +1,7 @@
 package sample;
 
 import database.Datasource;
+import database.PropertyLoader;
 import database.reporting_period.Month;
 import database.reporting_period.Year;
 import javafx.application.Application;
@@ -13,20 +14,19 @@ import models.objects.administration.*;
 import models.reports.ReportType;
 import views.reports.ReportBuilder;
 
+import java.sql.SQLException;
 import java.util.ArrayList;
 
-public class Main extends Application {
-
-    @Override
-    public void start(Stage primaryStage) throws Exception{
-        Parent root = FXMLLoader.load(getClass().getResource("sample.fxml"));
-        primaryStage.setTitle("Hello World");
-        primaryStage.setScene(new Scene(root, 300, 275));
-        primaryStage.show();
-    }
-
+public class Main {
 
     public static void main(String[] args) {
+        Datasource.fillFields(PropertyLoader.getProperties(Datasource.getFieldsToFill()));
+        try {
+            Datasource.openConnection();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        /*
         ReportController reportController = new ReportController();
         try {
             reportController.createReport(new Region("Momase", new ArrayList<>()),
@@ -42,5 +42,7 @@ public class Main extends Application {
             e.printStackTrace();
         }
         reportController.displayReport();
+
+     */
     }
 }

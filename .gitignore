@@ -78,5 +78,5 @@ nb-configuration.xml
 ##############################
 ## Environmental variables
 ##############################
-.env
-.properties
+*.env
+*.properties
