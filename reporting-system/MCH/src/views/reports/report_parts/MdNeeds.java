@@ -1,12 +1,9 @@
 package views.reports.report_parts;
 
-import models.interfaces.Header;
 import models.interfaces.Needs;
 import models.interfaces.Report;
 import models.objects.report_elements.Need;
 import views.reports.interfaces.ReportPart;
-
-import java.util.ArrayList;
 
 public class MdNeeds implements ReportPart {
     @Override
@@ -14,35 +11,49 @@ public class MdNeeds implements ReportPart {
         return getMarkdown(data.getNeeds());
     }
 
-    private String getNeedsTable(ArrayList<Need> data) {
+    private String getMarkdown(Needs needs) {
+        return "<div class=\"block\">\n" +
+                "<div class=\"needs\">\n" +
+                "\n" +
+                "##### " + getTitle(needs) + "\n" +
+                "\n" +
+                getGeneralTarget(needs) +
+                "\n" +
+                getTableOfNeeds(needs) +
+                "\n" +
+                "</div>";
+    }
+
+    private String getTitle(Needs needs) {
+        if (needs.getTitle() == null){
+            return "NEEDS";
+        } else {
+            return needs.getTitle();
+        }
+    }
+
+    private String getGeneralTarget(Needs needs) {
+        if(needs.getGeneralTarget() != null) {
+            return String.format("*(TARGET: %s )*\n", needs.getGeneralTarget());
+        } else {
+            return "";
+        }
+    }
+
+    private String getTableOfNeeds(Needs needs) {
         StringBuilder targets = new StringBuilder();
 
-
         targets.append("|  |  |\n")
-               .append("|--|--|\n");
-        for (Need need : data) {
-            String needTarget = (need.getTarget() != null? "*(" + need.getTarget() + ")*" : "");
+                .append("|--|--|\n");
+        for (Need need : needs.getNeeds()) {
+            String needTarget = "";
+            if (need.getTarget() != null) {
+                needTarget = String.format("*(%s)*".replaceAll(" ", "&nbsp"), need.getTarget());
+            }
 
-            targets.append("| " + need.getName() +
-                    " " + needTarget + " | " + need.getValue() + " |\n");
+            targets.append(String.format("| %s %s | %s |\n", need.getName(), needTarget, need.getValue()));
         }
 
         return targets.toString();
-    }
-
-    private String getMarkdown(Needs data) {
-        String title = (data.getTitle() == null? "NEEDS" : data.getTitle());
-        String generalTarget = ((data.getGeneralTarget() != null)? "*(TARGET: " + data.getGeneralTarget() + " )*\n" : "");
-        String needs = getNeedsTable(data.getNeeds());
-
-        return "<div class=\"block needs\">\n" +
-                "<div class=\"title\">\n\n" +
-                "##### " + title + ":\n" +
-                generalTarget  +
-                "</div>\n" +
-                "<div class=\"body\">\n\n" +
-                needs +
-                "\n</div>\n" +
-                "</div>";
     }
 }

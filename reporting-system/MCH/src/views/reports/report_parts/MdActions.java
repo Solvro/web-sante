@@ -16,7 +16,22 @@ public class MdActions implements ReportPart {
         String comment = (actions.getComment() == null? "": " *(" + actions.getComment() + ")*");
         String target = (actions.getTarget() == null? "": "**(TARGET: " + actions.getTarget() + ")**");
 
+        return "<div class=\"block\">\n" +
+                "<div class=\"actions\">\n" +
+                "\n" +
+                "### " + title + " \n" +
+                " \n" +
+                comment + "\n" +
+                " \n" +
+                target + "\n" +
+                "\n" +
+                getActionsTable(actions) + "\n" +
+                "\n" +
+                "</div>\n" +
+                "</div>\n";
+    }
 
+    private String getActionsTable(Actions actions) {
         StringBuilder table = new StringBuilder("| | |\n|--|--|\n");
         for(Action action : actions.getActions()) {
             String unit;
@@ -27,23 +42,8 @@ public class MdActions implements ReportPart {
             } else {
                 unit = " " + action.getUnit();
             }
-
-            table.append("| ").append(action.getName())
-                    .append(" | ").append(action.getValue())
-                    .append(unit).append(" |\n");
+            table.append(String.format("| %s | %s%s |\n", action.getName(), action.getValue(), unit));
         }
-
-
-        return "<div class=\"block actions\">\n" +
-                "<div class=\"title\">\n" +
-                "\n" +
-                "### " + title +" \n" + comment + "\n" +
-                target + "\n" +
-                "</div>\n\n" +
-                "<div class=\"action\">\n\n" +
-                table.toString() +
-                "\n" +
-                "</div>\n" +
-                "</div>\n";
+        return table.toString();
     }
 }

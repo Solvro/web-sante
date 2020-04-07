@@ -72,8 +72,6 @@ public class VitaminADewormingStatistics extends BaseStatistics {
         ArrayList<Target> targets = new ArrayList<>();
         targets.add(new Target("Children 6-12 months old", data.get(0)));
         targets.add(new Target("Children 1-5 years old", data.get(1)));
-        targets.add(new Target("Children 6-12 months old", data.get(0)));
-        targets.add(new Target("Children 1-5 years old", data.get(1)));
         return targets;
     }
 }

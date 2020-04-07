@@ -4,6 +4,7 @@ import javafx.embed.swing.SwingFXUtils;
 import javafx.scene.SnapshotParameters;
 import javafx.scene.chart.BarChart;
 import javafx.scene.image.WritableImage;
+import org.apache.commons.io.FileUtils;
 
 import javax.imageio.ImageIO;
 import java.io.BufferedWriter;
@@ -11,11 +12,8 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Paths;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 import javafx.scene.layout.StackPane;
-import org.apache.commons.io.FileUtils;
 
 public class FileSupport {
     public void saveAsPng(StackPane chart, String path) {
@@ -46,10 +44,10 @@ public class FileSupport {
                 .replace(":", "_");
     }
 
-    public void copyResourcesToPath(String path) {
-        String source = Paths.get(".\\src\\views\\reports\\resources")
+    public void copyResourcesToPath(String tempDirPath) {
+        String source = Paths.get(".", "src", "views", "reports", "resources")
                 .toAbsolutePath().normalize().toString();
-        String destination = path + "\\resources";
+        String destination = Paths.get(tempDirPath, "resources").toString();
 
         File sourceFile = new File(source);
         File destinationFile = new File(destination);
