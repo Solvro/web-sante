@@ -6,15 +6,19 @@ import database.SurveyDatasource;
 import database.reporting_period.Month;
 import database.reporting_period.Year;
 import gui.datamodel.cencsus_cb_listeners.*;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import gui.datamodel.*;
+import javafx.stage.DirectoryChooser;
+import javafx.stage.Window;
 import models.objects.administration.*;
 import models.reports.ReportType;
 import sample.ReportController;
 
+import java.nio.file.Paths;
 import java.util.logging.Logger;
 
 public class ReportCreatorController {
@@ -43,11 +47,13 @@ public class ReportCreatorController {
 
     public Logger logger;
     public ReportCreatorData creatorData;
+    private Window primaryStage;
 
-    public ReportCreatorController() {
+    public ReportCreatorController(Window primaryStage) {
         this.logger = Logger.getLogger(this.getClass().getName());
         logger.info("Report creator controller: constructor()");
         this.creatorData = new ReportCreatorData();
+        this.primaryStage = primaryStage;
     }
 
     public void initialize() {
@@ -135,4 +141,14 @@ public class ReportCreatorController {
     }
 
 
+    public void chooseDirectory() {
+        DirectoryChooser directoryChooser = new DirectoryChooser();
+        directoryChooser.setTitle("Get destination of report");
+        directoryChooser.setInitialDirectory(
+                Paths.get(
+                        PropertyLoader.getProperty("userHome")
+                ).toFile());
+
+        directoryChooser.showDialog(primaryStage);
+    }
 }

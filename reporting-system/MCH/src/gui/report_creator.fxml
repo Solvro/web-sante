@@ -9,7 +9,7 @@
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="gui.ReportCreatorController"
-            prefHeight="400.0" prefWidth="600.0">
+            prefHeight="500.0" prefWidth="600.0">
 
     <center>
         <GridPane vgap="10" hgap="10">
@@ -38,10 +38,13 @@
             <Label text="Month:" GridPane.rowIndex="10" GridPane.columnIndex="0"/>
             <ChoiceBox fx:id="monthCB" GridPane.rowIndex="10" GridPane.columnIndex="1"/>
 
-            <Button fx:id="generateButton" text="GENERATE" GridPane.rowIndex="11" GridPane.columnIndex="1"
+            <Button fx:id="getDestination" text="Choose" GridPane.rowIndex="11" GridPane.columnIndex="1"
+                    onAction="#chooseDirectory"/>
+
+            <Button fx:id="generateButton" text="GENERATE" GridPane.rowIndex="12" GridPane.columnIndex="1"
                     onAction="#createReport"/>
 
-            <Label fx:id="message" text="WARNING" GridPane.rowIndex="12" GridPane.columnIndex="0" GridPane.columnSpan="2"/>
+            <Label fx:id="message" text="WARNING" GridPane.rowIndex="13" GridPane.columnIndex="0" GridPane.columnSpan="2"/>
 
 
 
