@@ -11,6 +11,9 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <root-directory>${project.basedir}</root-directory>
+        <app.tmpDirPath>${root-directory}/tmp</app.tmpDirPath>
+        <app.tmpDirResourcesPath>${app.tmpDirPath}/resources</app.tmpDirResourcesPath>
+        <app.resourcesPath>${root-directory}/src/views/reports/resources</app.resourcesPath>
     </properties>
 
     <profiles>

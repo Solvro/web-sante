@@ -1,8 +1,8 @@
 package views.reports;
 
+import database.PropertyLoader;
 import javafx.embed.swing.SwingFXUtils;
 import javafx.scene.SnapshotParameters;
-import javafx.scene.chart.BarChart;
 import javafx.scene.image.WritableImage;
 import org.apache.commons.io.FileUtils;
 
@@ -34,10 +34,9 @@ public class FileSupport {
                 .replace(":", "_");
     }
 
-    public void copyResourcesToPath(String tempDirPath) throws IOException {
-        String source = Paths.get(".", "src", "views", "reports", "resources")
-                .toAbsolutePath().normalize().toString();
-        String destination = Paths.get(tempDirPath, "resources").toString();
+    public void copyResourcesToPath() throws IOException {
+        String source = PropertyLoader.getProperty("app.resourcesPath");
+        String destination = PropertyLoader.getProperty("app.tmpDirResourcesPath");
 
 
         FileUtils.copyFile(

@@ -54,6 +54,6 @@ public class ReportController {
 
     public void generateMarkdown() throws IOException {
         ReportBuilder builder = new ReportBuilder();
-        builder.generate(this.report, "tmp");
+        builder.generate(this.report);
     }
 }

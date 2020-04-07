@@ -1,5 +1,6 @@
 package views.reports;
 
+import database.PropertyLoader;
 import models.interfaces.Header;
 import models.interfaces.Report;
 import views.reports.generators.GraphGenerator;
@@ -35,22 +36,24 @@ public class ReportBuilder {
         listsFactory = new ListsGenerator();
     }
 
-    public void generate(Report report, String resourcesPath) throws IOException {
+    public void generate(Report report) throws IOException {
         FileSupport fileSupport = new FileSupport();
+        String tmpDirPath = PropertyLoader.getProperty("app.tmpDirPath");
 
-        File tempDirectory = new File(resourcesPath);
-        if (Files.exists(Paths.get(resourcesPath))) {
-            deleteDirectory(tempDirectory);
+        File tmpDirectory = new File(tmpDirPath);
+        if (Files.exists(Paths.get(tmpDirPath))) {
+            deleteDirectory(tmpDirectory);
         }
-        tempDirectory.mkdir();
+        tmpDirectory.mkdir();
 
-        fileSupport.copyResourcesToPath(resourcesPath);
+        fileSupport.copyResourcesToPath();
 
-        graphFactory.generateChartPng(report.getGraph(), Paths.get(resourcesPath, "resources", "Graph.png").toString());
-        listsFactory.generateLists(report.getRelated().getRelatedLists(), resourcesPath);
+        graphFactory.generateChartPng(report.getGraph(), Paths.get(
+                PropertyLoader.getProperty("app.tmpDirResourcesPath"), "Graph.png").toString());
+        listsFactory.generateLists(report.getRelated().getRelatedLists(), tmpDirPath);
 
         String filename = fileSupport.getFileName(getFilename(report.getHeader())) + ".md";
-        fileSupport.printToFile(getMdText(report), Paths.get(resourcesPath, filename).toString());
+        fileSupport.printToFile(getMdText(report), Paths.get(tmpDirPath, filename).toString());
     }
 
     private String getMdText(Report report) {
