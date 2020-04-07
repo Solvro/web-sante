@@ -4,12 +4,13 @@ import models.objects.report_elements.SummaryList;
 import views.reports.FileSupport;
 import views.reports.report_parts.MdHeader;
 
+import java.io.IOException;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 
 public class ListsGenerator {
-    public void generateLists(ArrayList<SummaryList> lists, String path) {
+    public void generateLists(ArrayList<SummaryList> lists, String path) throws IOException {
 
         MdHeader header = new MdHeader();
         FileSupport fileSupport = new FileSupport();

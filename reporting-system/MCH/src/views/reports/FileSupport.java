@@ -7,34 +7,24 @@ import javafx.scene.image.WritableImage;
 import org.apache.commons.io.FileUtils;
 
 import javax.imageio.ImageIO;
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
+import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
 
 import javafx.scene.layout.StackPane;
 
 public class FileSupport {
-    public void saveAsPng(StackPane chart, String path) {
+    public void saveAsPng(StackPane chart, String path) throws IOException {
         WritableImage image = chart.snapshot(new SnapshotParameters(), null);
         File file = new File(path);
-        try {
-            ImageIO.write(SwingFXUtils.fromFXImage(image, null), "png", file);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        ImageIO.write(SwingFXUtils.fromFXImage(image, null), "png", file);
     }
 
-    public void printToFile(String text, String path) {
-        try {
-            BufferedWriter writer = new BufferedWriter(new FileWriter(path));
-            writer.write(text);
-            writer.close();
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+    public void printToFile(String text, String path) throws IOException {
+        BufferedWriter writer = new BufferedWriter(new FileWriter(path));
+        writer.write(text);
+        writer.close();
     }
 
     public String getFileName(String title) {
@@ -44,18 +34,23 @@ public class FileSupport {
                 .replace(":", "_");
     }
 
-    public void copyResourcesToPath(String tempDirPath) {
+    public void copyResourcesToPath(String tempDirPath) throws IOException {
         String source = Paths.get(".", "src", "views", "reports", "resources")
                 .toAbsolutePath().normalize().toString();
         String destination = Paths.get(tempDirPath, "resources").toString();
 
-        File sourceFile = new File(source);
-        File destinationFile = new File(destination);
 
-        try {
-            FileUtils.copyDirectory(sourceFile, destinationFile);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        FileUtils.copyFile(
+                Paths.get(source, "NationalEmblem.png").toFile(),
+                Paths.get(destination, "NationalEmblem.png").toFile());
+
+        FileUtils.copyFile(
+                Paths.get(source, "Github.styles.css").toFile(),
+                Paths.get(destination, "styles.css").toFile());
+
+        Files.write(
+                Paths.get(destination, "styles.css"),
+                Files.readAllBytes(Paths.get(source, "styles.css")),
+                StandardOpenOption.APPEND);
     }
 }

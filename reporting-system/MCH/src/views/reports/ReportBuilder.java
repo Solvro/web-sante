@@ -8,6 +8,7 @@ import views.reports.interfaces.ReportPart;
 import views.reports.report_parts.*;
 
 import java.io.File;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
@@ -34,7 +35,7 @@ public class ReportBuilder {
         listsFactory = new ListsGenerator();
     }
 
-    public void generate(Report report, String resourcesPath) {
+    public void generate(Report report, String resourcesPath) throws IOException {
         FileSupport fileSupport = new FileSupport();
 
         File tempDirectory = new File(resourcesPath);

@@ -9,6 +9,7 @@ import models.objects.report_elements.*;
 import models.reports.ReportType;
 import views.reports.ReportBuilder;
 
+import java.io.IOException;
 import java.sql.SQLException;
 import java.util.Locale;
 
@@ -51,7 +52,7 @@ public class ReportController {
         }
     }
 
-    public void generateMarkdown() {
+    public void generateMarkdown() throws IOException {
         ReportBuilder builder = new ReportBuilder();
         builder.generate(this.report, "tmp");
     }
