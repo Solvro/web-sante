@@ -7,10 +7,7 @@ services:
       - type: volume
         source: mysql
         target: /var/lib/mysql
-      - type: volume
-        source: ./lime-survey-data
-        target: /var/lib/mysql-files
-
+    
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
       MYSQL_USER: ${DB_USER}
@@ -40,5 +37,6 @@ services:
       LIMESURVEY_ADMIN_EMAIL: ${LIME_ADMIN_EMAIL}
 
 volumes:
+
   mysql:
   upload:
