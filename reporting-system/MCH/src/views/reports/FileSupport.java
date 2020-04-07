@@ -1,42 +1,30 @@
 package views.reports;
 
+import database.PropertyLoader;
 import javafx.embed.swing.SwingFXUtils;
 import javafx.scene.SnapshotParameters;
-import javafx.scene.chart.BarChart;
 import javafx.scene.image.WritableImage;
-
-import javax.imageio.ImageIO;
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.nio.file.Paths;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-
-import javafx.scene.layout.StackPane;
 import org.apache.commons.io.FileUtils;
 
+import javax.imageio.ImageIO;
+import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
+
+import javafx.scene.layout.StackPane;
+
 public class FileSupport {
-    public void saveAsPng(StackPane chart, String path) {
+    public void saveAsPng(StackPane chart, String path) throws IOException {
         WritableImage image = chart.snapshot(new SnapshotParameters(), null);
         File file = new File(path);
-        try {
-            ImageIO.write(SwingFXUtils.fromFXImage(image, null), "png", file);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        ImageIO.write(SwingFXUtils.fromFXImage(image, null), "png", file);
     }
 
-    public void printToFile(String text, String path) {
-        try {
-            BufferedWriter writer = new BufferedWriter(new FileWriter(path));
-            writer.write(text);
-            writer.close();
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+    public void printToFile(String text, String path) throws IOException {
+        BufferedWriter writer = new BufferedWriter(new FileWriter(path));
+        writer.write(text);
+        writer.close();
     }
 
     public String getFileName(String title) {
@@ -46,18 +34,22 @@ public class FileSupport {
                 .replace(":", "_");
     }
 
-    public void copyResourcesToPath(String path) {
-        String source = Paths.get(".\\src\\views\\reports\\resources")
-                .toAbsolutePath().normalize().toString();
-        String destination = path + "\\resources";
+    public void copyResourcesToPath() throws IOException {
+        String source = PropertyLoader.getProperty("app.resourcesPath");
+        String destination = PropertyLoader.getProperty("app.tmpDirResourcesPath");
 
-        File sourceFile = new File(source);
-        File destinationFile = new File(destination);
 
-        try {
-            FileUtils.copyDirectory(sourceFile, destinationFile);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        FileUtils.copyFile(
+                Paths.get(source, "NationalEmblem.png").toFile(),
+                Paths.get(destination, "NationalEmblem.png").toFile());
+
+        FileUtils.copyFile(
+                Paths.get(source, "Github.styles.css").toFile(),
+                Paths.get(destination, "styles.css").toFile());
+
+        Files.write(
+                Paths.get(destination, "styles.css"),
+                Files.readAllBytes(Paths.get(source, "styles.css")),
+                StandardOpenOption.APPEND);
     }
 }

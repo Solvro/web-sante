@@ -6,6 +6,5 @@ module MCH {
     requires java.desktop;
     requires javafx.swing;
     requires org.apache.commons.io;
-
     opens gui;
 }

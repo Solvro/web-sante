@@ -124,7 +124,7 @@ public class PolioImmunizationsGraph  extends SurveyDatasource implements Graph 
         for(String numerical: new String[]{"1st", "2nd", "3rd"}) {
             labels.push(String.format(graphSeriesPattern, numerical));
         }
-        labels.push("Dose of inactivated(injectable) polio vaccine");
+        labels.push("Dose of inactivated (injectable) polio vaccine");
 
         for(ArrayList<Double> series: data) {
             graphSeries.add(new GraphSeries<>(labels.pop(), series));
