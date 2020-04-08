@@ -9,7 +9,7 @@ import java.util.stream.Stream;
 public class PropertyLoader {
     private static Properties properties;
 
-    public static void loadProperties() {
+    private static void loadProperties() {
         InputStream configStream = Datasource.class.getClassLoader().getResourceAsStream("config.properties");
         properties = new Properties();
 
@@ -24,6 +24,10 @@ public class PropertyLoader {
     }
 
     public static Map<String, String> getProperties(Stream<Field> fields) {
+        if (properties == null) {
+            loadProperties();
+        }
+
         Map<String, String> propertyNames = new HashMap<>();
 
         fields.map(Field::getName)
@@ -38,6 +42,9 @@ public class PropertyLoader {
     }
 
     public static String getProperty(String key) {
+        if (properties == null) {
+            loadProperties();
+        }
         if (properties.containsKey(key)) {
             return properties.getProperty(key);
         } else {

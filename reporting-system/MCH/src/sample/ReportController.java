@@ -18,7 +18,7 @@ public class ReportController {
 
     public void createReport(Region region, Province province, District district,
                              LLG llg, Ward ward, CensusUnit censusUnit, Year year,
-                             Month month, ReportType reportType) throws Exception{
+                             Month month, ReportType reportType, String destinationDirectory) throws Exception{
         Report report = reportType.getReport();
         int connErrors = Datasource.MAX_RECONNECTS;
         this.report = null;
@@ -50,6 +50,9 @@ public class ReportController {
                 }
             }
         }
+
+        ReportBuilder builder = new ReportBuilder();
+        builder.generate(report, destinationDirectory);
     }
 
     public void generateMarkdown() throws IOException {

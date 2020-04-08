@@ -14,7 +14,7 @@ public class GUI extends Application {
         URL url = new File("src/gui/report_creator.fxml").toURI().toURL();
         Parent root = FXMLLoader.load(url);
         primaryStage.setTitle("MCH");
-        primaryStage.setScene(new Scene(root, 300, 450));
+        primaryStage.setScene(new Scene(root));
         primaryStage.show();
     }
 

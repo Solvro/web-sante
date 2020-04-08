@@ -6,19 +6,16 @@ import database.SurveyDatasource;
 import database.reporting_period.Month;
 import database.reporting_period.Year;
 import gui.datamodel.cencsus_cb_listeners.*;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
 import gui.datamodel.*;
 import javafx.stage.DirectoryChooser;
-import javafx.stage.Window;
+import javafx.stage.Stage;
 import models.objects.administration.*;
 import models.reports.ReportType;
 import sample.ReportController;
 
-import java.nio.file.Paths;
+import java.io.File;
 import java.util.logging.Logger;
 
 public class ReportCreatorController {
@@ -41,19 +38,19 @@ public class ReportCreatorController {
     @FXML
     public ChoiceBox monthCB;
     @FXML
+    public TextField destinationDirectoryInput;
+    @FXML
     public Button generateButton;
     @FXML
     public Label message;
 
     public Logger logger;
     public ReportCreatorData creatorData;
-    private Window primaryStage;
 
-    public ReportCreatorController(Window primaryStage) {
+    public ReportCreatorController() {
         this.logger = Logger.getLogger(this.getClass().getName());
         logger.info("Report creator controller: constructor()");
         this.creatorData = new ReportCreatorData();
-        this.primaryStage = primaryStage;
     }
 
     public void initialize() {
@@ -92,6 +89,7 @@ public class ReportCreatorController {
         llgCB.getSelectionModel().selectedIndexProperty().addListener(new LLGCBListener(this));
         wardCB.getSelectionModel().selectedIndexProperty().addListener(new WardCBListener(this));
 
+        destinationDirectoryInput.setText(PropertyLoader.getProperty("user-home"));
     }
 
     @FXML
@@ -108,11 +106,17 @@ public class ReportCreatorController {
                         (CensusUnit) censusCB.getSelectionModel().getSelectedItem(),
                         (Year) yearCB.getSelectionModel().getSelectedItem(),
                         (Month) monthCB.getSelectionModel().getSelectedItem(),
-                        (ReportType) categoryCB.getSelectionModel().getSelectedItem());
+                        (ReportType) categoryCB.getSelectionModel().getSelectedItem(),
+                        destinationDirectoryInput.getText()
+                );
 
                 reportController.generateMarkdown();
-                message.setVisible(true);
-                message.setText("Report was successfully created!");
+                Alert createdAlert = new Alert(Alert.AlertType.INFORMATION);
+                createdAlert.setTitle("Report created!");
+                createdAlert.setHeaderText(null);
+                createdAlert.setContentText("Report was successfully created!");
+
+                createdAlert.showAndWait();
             } catch (Exception e) {
                 e.printStackTrace();
                 message.setVisible(true);
@@ -133,22 +137,17 @@ public class ReportCreatorController {
     }
 
     private void setupConfig() {
-        PropertyLoader.loadProperties();
-
         Datasource.fillFields(PropertyLoader.getProperties(Datasource.getFieldsToFill()));
         SurveyDatasource.fillFields(PropertyLoader.getProperties(SurveyDatasource.getFieldsToFill()));
         CensusDatasource.fillFields(PropertyLoader.getProperties(CensusDatasource.getFieldsToFill()));
     }
 
-
+    @FXML
     public void chooseDirectory() {
         DirectoryChooser directoryChooser = new DirectoryChooser();
         directoryChooser.setTitle("Get destination of report");
-        directoryChooser.setInitialDirectory(
-                Paths.get(
-                        PropertyLoader.getProperty("userHome")
-                ).toFile());
+        directoryChooser.setInitialDirectory(new File(destinationDirectoryInput.getText()));
 
-        directoryChooser.showDialog(primaryStage);
+        destinationDirectoryInput.setText(directoryChooser.showDialog(new Stage()).getPath());
     }
 }

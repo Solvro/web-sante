@@ -14,6 +14,7 @@
         <app.tmpDirPath>${root-directory}/tmp</app.tmpDirPath>
         <app.tmpDirResourcesPath>${app.tmpDirPath}/resources</app.tmpDirResourcesPath>
         <app.resourcesPath>${root-directory}/src/views/reports/resources</app.resourcesPath>
+        <user-home>${user.home}</user-home>
     </properties>
 
     <profiles>
