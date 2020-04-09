@@ -1,13 +1,12 @@
 package views.reports.report_parts;
 
-import models.interfaces.Header;
 import models.interfaces.Report;
 import models.interfaces.Statistics;
 import models.objects.report_elements.Target;
 import views.reports.interfaces.ReportPart;
 
-import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class MdStatistics implements ReportPart {
 
@@ -17,25 +16,46 @@ public class MdStatistics implements ReportPart {
     }
 
     private String getMarkdown(Statistics statistics) {
-        String population = statistics.getGeneralStatistics().getPopulation();
-        String area = statistics.getGeneralStatistics().getArea();
-        String households = statistics.getGeneralStatistics().getHouseholds();
+        String[] labels = new String[]{
+                "| Total population: | %s | %s | %s |\n",
+                "| Total area: | %s | %s | %s |\n",
+                "| Total no of households: | %s | %s | %s |\n"
+        };
+
+        String[] populationStatistics = new String[labels.length];
+        String[] populationStatisticsValues = new String[labels.length];
+        String[] generalStatisticsValues = new String[]{
+                statistics.getGeneralStatistics().getPopulation(),
+                statistics.getGeneralStatistics().getArea(),
+                statistics.getGeneralStatistics().getHouseholds()
+        };
 
         ArrayList<Target> targets = statistics.getTargetPopulation();
+        Arrays.fill(populationStatistics, "");
+        Arrays.fill(populationStatisticsValues, "");
 
-        return "<div class=\"block statistics\">\n" +
+        for (Target target : targets) {
+            populationStatistics[targets.indexOf(target)] = target.getName();
+            populationStatisticsValues[targets.indexOf(target)] = target.getValue();
+        }
+
+        StringBuilder statisticsArray = new StringBuilder();
+        for (int targetIndex = 0; targetIndex < labels.length; targetIndex++) {
+            statisticsArray.append(String.format(
+                    labels[targetIndex],
+                    generalStatisticsValues[targetIndex],
+                    populationStatistics[targetIndex],
+                    populationStatisticsValues[targetIndex]));
+        }
+
+        return "<div class=\"block\">\n" +
+                "<div class=\"statistics\">\n" +
                 "\n" +
                 "| GENERAL STATISTIC:      |     | TARGET POPULATION:             |    |\n" +
-                "|-------------------------|-----|--------------------------------|----|\n" +
-                "| Total population:       | " + population + " | " +
-                ((targets.size() > 0)? targets.get(0).getName() + " | " +
-                        targets.get(0).getValue() : " | ") + " |\n" +
-                "| Total area:             | " + area + " | " +
-                ((targets.size() > 1)? targets.get(1).getName() + " | " +
-                        targets.get(1).getValue() : " | ") + " |\n" +
-                "| Total no of households: | " + households + " | " +
-                ((targets.size() > 2)? targets.get(2).getName() + " | " +
-                        targets.get(2).getValue() : " | ") + " |\n" +
-                "\n</div>\n\n";
+                "|:-----------------------:|:---:|:------------------------------:|:--:|\n" +
+                statisticsArray.toString() +
+                "\n" +
+                "</div>\n" +
+                "</div>\n";
     }
 }

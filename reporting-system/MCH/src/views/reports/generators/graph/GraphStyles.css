@@ -1,12 +1,12 @@
 
 .chart {
-    -fx-background-color: transparent;
+    -fx-background-color: none;
     -fx-pref-width: 600px;
     -fx-max-width: 600px;
 }
 
 .chart-plot-background {
-    -fx-background-color: transparent;
+    -fx-background-color: none;
 }
 
 .chart-series-line{
@@ -24,9 +24,10 @@
     -fx-pref-height: 220px;
     -fx-min-height: 220px;
     -fx-max-height: 220px;
+    -fx-max-width: 150px;
 }
 
 .chart-legend {
-    -fx-background-color:  transparent;
-    -fx-font-size: 9px;
+    -fx-background-color:  none;
+    -fx-font-size: 10px;
 }
