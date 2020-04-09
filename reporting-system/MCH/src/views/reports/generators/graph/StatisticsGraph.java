@@ -32,7 +32,7 @@ public class StatisticsGraph {
          pane.getChildren().add(generateLineChart());
       }
 
-      new Scene(pane, 640, 280);
+      new Scene(pane, 600, 345);
       return pane;
    }
 
@@ -48,6 +48,7 @@ public class StatisticsGraph {
       }
 
       chart.setCategoryGap(1);
+      chart.setBarGap(5);
       configureOverlayChart(chart);
       return chart;
    }
@@ -81,10 +82,10 @@ public class StatisticsGraph {
                above
          ));
 
-         for (String category : graph.getCategories()) {
+         for (String month : graph.getCategories()) {
             series.getData().add(
                   new XYChart.Data<String, Number>(
-                        category,
+                        month.substring(0, 3),
                         (Number) target.getValue()
                   ));
          }
@@ -129,7 +130,11 @@ public class StatisticsGraph {
             if (isSeriesDouble) {
                return (int) (number.doubleValue() * 100) + " %";
             } else {
-               return Integer.toString(number.intValue());
+                if (number.doubleValue() - number.intValue() == 0) {
+                    return Integer.toString(number.intValue());
+                } else {
+                    return "";
+                }
             }
          }
       });
@@ -149,7 +154,8 @@ public class StatisticsGraph {
                } else {
                   isSeriesDouble = series.getValues().get(categoryIndex) instanceof Double;
                }
-               return new Pair<>(months.get(categoryIndex), series.getValues().get(categoryIndex));
+               String month = months.get(categoryIndex).substring(0, 3);
+               return new Pair<>(month, series.getValues().get(categoryIndex));
             }).forEach(column -> {
                boolean isSeriesNaN = isSeriesDouble && ((Double) column.getValue()).isNaN();
 

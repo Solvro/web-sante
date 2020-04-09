@@ -16,15 +16,17 @@ public class MdTargets implements ReportPart {
         ArrayList<String> targetArray = data.getTargets();
         StringBuilder targets = new StringBuilder();
 
-        for (int i = 1; i < targetArray.size(); i++) {
+        for (int targetIndex = 1; targetIndex < targetArray.size(); targetIndex++) {
+            char targetLetter = (char)('A' + targetIndex - 1);
+            targets.append(String.format("> **TARGET %s:** %s",
+                    targetLetter,
+                    targetArray.get(targetIndex)));
 
-            targets.append("> **TARGET ").append((char)('A' + i - 1))
-                    .append(":** ").append(targetArray.get(i));
-            if(i != targetArray.size() - 1) {
+            if(targetIndex < targetArray.size() - 1) {
                 targets.append("<br>\n");
             }
         }
 
-        return  "<div class=\"block\">\n\n " + targets + "\n\n</div>";
+        return  "\n<div class=\"block report-targets\">\n\n " + targets.toString() + "\n\n</div>\n";
     }
 }
