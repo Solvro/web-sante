@@ -1,6 +1,7 @@
 package sample;
 
 import database.Datasource;
+import database.PropertyLoader;
 import database.reporting_period.Month;
 import database.reporting_period.Year;
 import models.interfaces.Report;
@@ -9,14 +10,15 @@ import models.objects.report_elements.*;
 import models.reports.ReportType;
 import views.reports.ReportBuilder;
 
-import java.io.IOException;
+import java.io.*;
 import java.sql.SQLException;
+import java.util.Arrays;
 import java.util.Locale;
 
 public class ReportController {
     Report report;
 
-    public void createReport(Region region, Province province, District district,
+    public void createReportToFile(Region region, Province province, District district,
                              LLG llg, Ward ward, CensusUnit censusUnit, Year year,
                              Month month, ReportType reportType, String destinationDirectory) throws Exception{
         Report report = reportType.getReport();
@@ -52,7 +54,31 @@ public class ReportController {
         }
 
         ReportBuilder builder = new ReportBuilder();
-        builder.generate(report, destinationDirectory);
+        builder.generate(report);
+
+        runPdfGenerator(destinationDirectory);
+    }
+
+    public void runPdfGenerator(String reportDestinationPath) {
+        try {
+            ProcessBuilder builder = new ProcessBuilder();
+            builder.command(Arrays.asList(
+                    "/bin/bash", "-c", "cd ../PdfConverter && ls"
+                    //PropertyLoader.getProperty("pdfGen.commandToRun").split(" ")
+            ));
+            builder.redirectErrorStream(true);
+            Process process = builder.start();
+
+            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
+            String line = null;
+            while ( (line = reader.readLine()) != null) {
+                System.out.println(line);
+            }
+
+            //rt.exec(new String[]{"cmd.exe","/c","start"});
+        } catch (Throwable t) {
+            t.printStackTrace();
+        }
     }
 
     public void generateMarkdown() throws IOException {
