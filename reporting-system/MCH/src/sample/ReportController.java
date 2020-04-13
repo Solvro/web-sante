@@ -6,14 +6,13 @@ import database.reporting_period.Month;
 import database.reporting_period.Year;
 import models.interfaces.Report;
 import models.objects.administration.*;
-import models.objects.report_elements.*;
 import models.reports.ReportType;
 import views.reports.ReportBuilder;
 
 import java.io.*;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Locale;
 
 public class ReportController {
     Report report;
@@ -53,32 +52,32 @@ public class ReportController {
             }
         }
 
-        ReportBuilder builder = new ReportBuilder();
-        builder.generate(report);
+        saveReportToTemporaryDirectory(report);
 
         runPdfGenerator(destinationDirectory);
     }
 
-    public void runPdfGenerator(String reportDestinationPath) {
-        try {
-            ProcessBuilder builder = new ProcessBuilder();
-            builder.command(Arrays.asList(
-                    "/bin/bash", "-c", "cd ../PdfConverter && ls"
-                    //PropertyLoader.getProperty("pdfGen.commandToRun").split(" ")
-            ));
-            builder.redirectErrorStream(true);
-            Process process = builder.start();
+    private void saveReportToTemporaryDirectory(Report report) throws IOException {
+        ReportBuilder builder = new ReportBuilder();
+        builder.generate(report);
+    }
 
-            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
-            String line = null;
-            while ( (line = reader.readLine()) != null) {
-                System.out.println(line);
-            }
+    private ArrayList<String> getCommandToGeneratePdf(String reportDestinationPath) {
+        ArrayList<String> commands = new ArrayList<>(
+                Arrays.asList(
+                        PropertyLoader.getProperty("pdfGen.commandToRun").split(" ")
+                )
+        );
+        commands.addAll(Arrays.asList("--in", PropertyLoader.getProperty("app.tmpDirPath")));
+        commands.addAll(Arrays.asList("--out", reportDestinationPath));
+        return commands;
+    }
 
-            //rt.exec(new String[]{"cmd.exe","/c","start"});
-        } catch (Throwable t) {
-            t.printStackTrace();
-        }
+    public void runPdfGenerator(String reportDestinationPath) throws IOException {
+        ProcessBuilder builder = new ProcessBuilder(getCommandToGeneratePdf(reportDestinationPath));
+        builder.redirectErrorStream(true);
+        builder.directory(new File(PropertyLoader.getProperty("pdfGen.location")));
+        builder.start();
     }
 
     public void generateMarkdown() throws IOException {
