@@ -10,12 +10,20 @@ import models.reports.ReportType;
 import views.reports.ReportBuilder;
 
 import java.io.*;
+import java.nio.file.Paths;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 
 public class ReportController {
     Report report;
+    private static String rootDirectory = PropertyLoader.getProperty("root-directory");
+    public static String temporaryDirectoryPath = Paths.get(rootDirectory, "tmp").toString();
+    public static String temporaryDirectoryResourcesPath = Paths.get(
+          temporaryDirectoryPath, "resources").toString();
+    public static String appResourcesPath = Paths.get(
+          rootDirectory, "src", "views", "reports", "resources").toString();
 
     public void createReportToFile(Region region, Province province, District district,
                              LLG llg, Ward ward, CensusUnit censusUnit, Year year,
@@ -68,7 +76,7 @@ public class ReportController {
                         PropertyLoader.getProperty("pdfGen.commandToRun").split(" ")
                 )
         );
-        commands.addAll(Arrays.asList("--in", PropertyLoader.getProperty("app.tmpDirPath")));
+        commands.addAll(Arrays.asList("--in", temporaryDirectoryPath));
         commands.addAll(Arrays.asList("--out", reportDestinationPath));
         return commands;
     }
@@ -77,7 +85,13 @@ public class ReportController {
         ProcessBuilder builder = new ProcessBuilder(getCommandToGeneratePdf(reportDestinationPath));
         builder.redirectErrorStream(true);
         builder.directory(new File(PropertyLoader.getProperty("pdfGen.location")));
-        builder.start();
+        Process process = builder.start();
+
+        BufferedReader out = new BufferedReader(new InputStreamReader(process.getInputStream()));
+        String line = null;
+        while ( (line = out.readLine()) != null) {
+            System.out.println(line);
+        }
     }
 
     public void generateMarkdown() throws IOException {
