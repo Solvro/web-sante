@@ -1,0 +1,23 @@
+{
+  "name": "pdfconventer",
+  "version": "1.0.0",
+  "description": "Simple converter from markdown files to pdf",
+  "dependencies": {
+    "dotenv": "^8.2.0",
+    "esm": "^3.2.25",
+    "markdown-pdf": "^10.0.0",
+    "unique-file-name": "^1.0.1"
+  },
+  "scripts": {
+    "generate": "node main.js",
+    "pkg": "pkg main.js --target node8 --out PdfConventer",
+    "pkg:win:x64": "pkg main.js --target node8-win-x64 --out PdfConventer",
+    "pkg:win:x36": "pkg main.js --target node8-win-x86 --out PdfConventer",
+    "pkg:linux:x32": "pkg main.js --target node8-linux-x86 --out PdfConventer",
+    "pkg:linux:x64": "pkg main.js --target node8-linux-x64 --out PdfConventer"
+  },
+  "main": "main.js",
+  "module": "app.js",
+  "author": "Damian Kokot",
+  "license": "ISC"
+}
