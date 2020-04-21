@@ -31,12 +31,13 @@
     <Label text="Year:" GridPane.columnIndex="0" GridPane.rowIndex="9" />
     <ChoiceBox fx:id="yearCB" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" GridPane.columnIndex="1" GridPane.rowIndex="9" />
     <Label text="Month:" GridPane.columnIndex="0" GridPane.rowIndex="10" />
-    <ChoiceBox fx:id="monthCB" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" GridPane.columnIndex="1" GridPane.rowIndex="10" />
+    <ChoiceBox fx:id="monthCB" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" style="-fx-padding: 0;" GridPane.columnIndex="1" GridPane.rowIndex="10" />
 
-    <Button fx:id="generateButton" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" onAction="#createReport" text="GENERATE" GridPane.columnIndex="1" GridPane.rowIndex="12" />
+    <Button fx:id="generateButton" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" onAction="#createReport" text="GENERATE" GridPane.columnIndex="1" GridPane.rowIndex="13" />
 
-    <Label fx:id="message" text="WARNING" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="13" />
-    <TextField fx:id="destinationDirectoryInput" accessibleRole="BUTTON" editable="false" onMouseClicked="#chooseDirectory" pickOnBounds="false" promptText="Path to save file" GridPane.columnIndex="1" GridPane.rowIndex="11" />
+    <Label fx:id="message" text="WARNING" GridPane.columnSpan="2" GridPane.rowIndex="14" />
+   <HBox GridPane.columnIndex="1" GridPane.rowIndex="11" />
+    <TextField fx:id="destinationDirectoryInput" accessibleRole="TEXT" editable="false" focusTraversable="false" minWidth="-Infinity" onAction="#chooseDirectory" onMouseClicked="#chooseDirectory" pickOnBounds="false" promptText="Path to save file" GridPane.columnIndex="1" GridPane.rowIndex="12" />
     <columnConstraints>
         <ColumnConstraints percentWidth="30.0" />
         <ColumnConstraints percentWidth="60.0" />
@@ -56,5 +57,6 @@
         <RowConstraints valignment="CENTER" />
         <RowConstraints valignment="CENTER" />
         <RowConstraints valignment="CENTER" />
+      <RowConstraints valignment="CENTER" />
     </rowConstraints>
 </GridPane>

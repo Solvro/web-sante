@@ -1,14 +1,15 @@
 package gui;
+
 import database.CensusDatasource;
 import database.Datasource;
 import database.PropertyLoader;
 import database.SurveyDatasource;
 import database.reporting_period.Month;
 import database.reporting_period.Year;
+import gui.datamodel.ReportCreatorData;
 import gui.datamodel.cencsus_cb_listeners.*;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import gui.datamodel.*;
 import javafx.stage.DirectoryChooser;
 import javafx.stage.Stage;
 import models.objects.administration.*;
