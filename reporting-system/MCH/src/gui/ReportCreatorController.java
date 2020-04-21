@@ -10,6 +10,7 @@ import gui.datamodel.ReportCreatorData;
 import gui.datamodel.cencsus_cb_listeners.*;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.image.ImageView;
 import javafx.stage.DirectoryChooser;
 import javafx.stage.Stage;
 import models.objects.administration.*;
@@ -41,14 +42,16 @@ public class ReportCreatorController {
     @FXML
     public TextField destinationDirectoryInput;
     @FXML
+    public ImageView directoryChooseButton;
+    @FXML
     public Button generateButton;
     @FXML
     public Label message;
 
-    public Logger logger;
-    public ReportCreatorData creatorData;
+   public Logger logger;
+   public ReportCreatorData creatorData;
 
-    public ReportCreatorController() {
+   public ReportCreatorController() {
         this.logger = Logger.getLogger(this.getClass().getName());
         logger.info("Report creator controller: constructor()");
         this.creatorData = new ReportCreatorData();
@@ -149,6 +152,13 @@ public class ReportCreatorController {
         directoryChooser.setTitle("Get destination of report");
         directoryChooser.setInitialDirectory(new File(destinationDirectoryInput.getText()));
 
-        destinationDirectoryInput.setText(directoryChooser.showDialog(new Stage()).getPath());
+        directoryChooseButton.setDisable(true);
+        try {
+           destinationDirectoryInput.setText(directoryChooser.showDialog(new Stage()).getPath());
+        } catch (NullPointerException pathNotChosen) {
+           Logger.getGlobal().info("Empty directory input!");
+        }
+
+        directoryChooseButton.setDisable(false);
     }
 }
