@@ -3,14 +3,20 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
+
+import java.nio.file.Paths;
 
 public class GUI extends Application {
 
     @Override
     public void start(Stage primaryStage) throws Exception {
         Parent root = FXMLLoader.load(getClass().getResource("report_creator.fxml"));
-        primaryStage.setTitle("MCH");
+        primaryStage.setTitle("Solvro Sante Reporting Generator");
+
+        Image solvroLogo = new Image(getClass().getResourceAsStream("resources/Solvro.png"));
+        primaryStage.getIcons().add(solvroLogo);
         primaryStage.setScene(new Scene(root));
         primaryStage.show();
     }

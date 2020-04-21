@@ -48,10 +48,10 @@ public class ReportCreatorController {
     @FXML
     public Label message;
 
-   public Logger logger;
-   public ReportCreatorData creatorData;
+    public Logger logger;
+    public ReportCreatorData creatorData;
 
-   public ReportCreatorController() {
+    public ReportCreatorController() {
         this.logger = Logger.getLogger(this.getClass().getName());
         logger.info("Report creator controller: constructor()");
         this.creatorData = new ReportCreatorData();

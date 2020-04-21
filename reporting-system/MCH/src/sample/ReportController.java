@@ -23,9 +23,9 @@ public class ReportController {
     private static String rootDirectory = PropertyLoader.getProperty("root-directory");
     public static String temporaryDirectoryPath = Paths.get(rootDirectory, "tmp").toString();
     public static String temporaryDirectoryResourcesPath = Paths.get(
-          temporaryDirectoryPath, "resources").toString();
+          temporaryDirectoryPath, "gui/resources").toString();
     public static String appResourcesPath = Paths.get(
-          rootDirectory, "src", "views", "reports", "resources").toString();
+          rootDirectory, "src", "views", "reports", "gui/resources").toString();
 
     public void createReportToFile(Region region, Province province, District district,
                              LLG llg, Ward ward, CensusUnit censusUnit, Year year,

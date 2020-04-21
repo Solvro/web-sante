@@ -27,7 +27,7 @@ public class MdHeader implements ReportPart {
 
         return "<div class=\"block\">\n" +
                 "<div class=\"emblem\">\n" +
-                "<img src=\"./resources/NationalEmblem.png\">\n" +
+                "<img src=\"./gui.resources/NationalEmblem.png\">\n" +
                 "</div>\n" +
                 "<div class=\"title\">\n" +
                 "\n" +
