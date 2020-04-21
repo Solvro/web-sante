@@ -2,6 +2,7 @@
 
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 
 <GridPane alignment="center" hgap="10" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="585.0" prefWidth="627.0" vgap="10" xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.ReportCreatorController">
@@ -37,7 +38,22 @@
 
     <Label fx:id="message" text="WARNING" GridPane.columnSpan="2" GridPane.rowIndex="14" />
    <HBox GridPane.columnIndex="1" GridPane.rowIndex="11" />
-    <TextField fx:id="destinationDirectoryInput" accessibleRole="TEXT" editable="false" focusTraversable="false" minWidth="-Infinity" onAction="#chooseDirectory" onMouseClicked="#chooseDirectory" pickOnBounds="false" promptText="Path to save file" GridPane.columnIndex="1" GridPane.rowIndex="12" />
+   <BorderPane GridPane.columnIndex="1" GridPane.rowIndex="12">
+      <right>
+         <ImageView fx:id="directoryChooseButton" fitHeight="30.0" fitWidth="30.0" onDragDetected="#chooseDirectory" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
+            <image>
+               <Image url="@../resources/folder-open.png" />
+            </image>
+         </ImageView>
+      </right>
+      <center>
+          <TextField fx:id="destinationDirectoryInput" accessibleRole="TOOL_BAR" editable="false" focusTraversable="false" minWidth="-Infinity" pickOnBounds="false" promptText="Path to save file" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+               <Insets right="10.0" />
+            </BorderPane.margin>
+         </TextField>
+      </center>
+   </BorderPane>
     <columnConstraints>
         <ColumnConstraints percentWidth="30.0" />
         <ColumnConstraints percentWidth="60.0" />
