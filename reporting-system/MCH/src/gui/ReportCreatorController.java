@@ -154,7 +154,8 @@ public class ReportCreatorController {
 
         directoryChooseButton.setDisable(true);
         try {
-           destinationDirectoryInput.setText(directoryChooser.showDialog(new Stage()).getPath());
+           destinationDirectoryInput.setText(
+              directoryChooser.showDialog(new Stage()).getPath());
         } catch (NullPointerException pathNotChosen) {
            Logger.getGlobal().info("Empty directory input!");
         }

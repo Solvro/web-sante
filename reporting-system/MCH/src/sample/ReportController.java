@@ -29,7 +29,8 @@ public class ReportController {
 
     public void createReportToFile(Region region, Province province, District district,
                              LLG llg, Ward ward, CensusUnit censusUnit, Year year,
-                             Month month, ReportType reportType, String destinationDirectory) throws Exception{
+                             Month month, ReportType reportType,
+                             String destinationDirectory) throws Exception{
         Report report = reportType.getReport();
         int connErrors = Datasource.MAX_RECONNECTS;
         this.report = null;
@@ -84,12 +85,14 @@ public class ReportController {
     }
 
     public void runPdfGenerator(String reportDestinationPath) throws IOException {
-        ProcessBuilder builder = new ProcessBuilder(getCommandToGeneratePdf(reportDestinationPath));
+        ProcessBuilder builder = new ProcessBuilder(
+           getCommandToGeneratePdf(reportDestinationPath));
         builder.redirectErrorStream(true);
         builder.directory(new File(PropertyLoader.getProperty("pdfGen.location")));
         Process process = builder.start();
 
-        BufferedReader out = new BufferedReader(new InputStreamReader(process.getInputStream()));
+        BufferedReader out = new BufferedReader(
+           new InputStreamReader(process.getInputStream()));
         String line = null;
         while ( (line = out.readLine()) != null) {
             System.out.println(line);

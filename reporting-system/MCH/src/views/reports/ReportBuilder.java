@@ -47,13 +47,22 @@ public class ReportBuilder {
 
         fileSupport.copyResourcesToPath();
 
-        graphFactory.generateChartPng(report.getGraph(), Paths.get(
-              ReportController.temporaryDirectoryResourcesPath, "Graph.png").toString());
-        listsFactory.generateLists(report.getRelated().getRelatedLists(), ReportController.temporaryDirectoryPath);
+        graphFactory.generateChartPng(
+            report.getGraph(),
+            Paths.get(
+                ReportController.temporaryDirectoryResourcesPath,
+                "Graph.png"
+            ).toString()
+        );
+        listsFactory.generateLists(
+            report.getRelated().getRelatedLists(),
+            ReportController.temporaryDirectoryPath);
 
-        String filename = fileSupport.getFileName(getFilename(report.getHeader())) + ".md";
-        fileSupport.printToFile(getMdText(report), Paths.get(
-              ReportController.temporaryDirectoryPath, filename).toString());
+        String filename = fileSupport.getFileName(
+            getFilename(report.getHeader())
+        ) + ".md";
+        fileSupport.printToFile(getMdText(report),
+            Paths.get(ReportController.temporaryDirectoryPath, filename).toString());
     }
 
     private String getMdText(Report report) {
