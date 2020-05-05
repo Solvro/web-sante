@@ -67,9 +67,10 @@ public class ReportBuilder {
     }
 
     private String getFilename(Header header) {
-        return String.format("base_%s_%s_%s",
+        return String.format("base_%s_%s_%s_%s",
                 header.getYear(),
                 header.getMonth(),
+                header.getCensusUnit(),
                 header.getTitle());
     }
 
