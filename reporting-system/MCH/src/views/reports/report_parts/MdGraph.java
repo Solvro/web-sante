@@ -12,7 +12,7 @@ public class MdGraph implements ReportPart {
     private String getMarkdown() {
 
         return "<div class=\"graph\">\n" +
-                "<img src=\"./gui.resources/Graph.png\">\n" +
+                "<img src=\"./resources/Graph.png\">\n" +
                 "</div>\n" +
                 "</div>\n";
     }
