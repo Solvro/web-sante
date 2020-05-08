@@ -7,7 +7,7 @@ services:
       - type: volume
         source: mysql
         target: /var/lib/mysql
-      - type: volume
+      - type: bind
         source: ./lime-survey-data
         target: /var/lib/mysql-files
 
