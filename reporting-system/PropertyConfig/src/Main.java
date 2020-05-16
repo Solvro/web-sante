@@ -23,7 +23,7 @@ public class Main {
       String databasePropertyPath = Paths.get(rootDirectory, databasePropertyFilename).toString();
 
       propertyWriter.addProperties(
-              Objects.requireNonNull(DatabaseProperties.getDatabaseProperties(properties)),
+              Objects.requireNonNull(DatabaseProperties.getDatabaseProperties()),
               databasePropertyPath
       );
       Logger.getGlobal().info("Filled successfully!");

@@ -5,12 +5,9 @@ import java.util.Properties;
 import java.util.logging.Logger;
 
 public class DatabaseProperties {
-    public static Properties getDatabaseProperties(Properties connectionProperties) {
+    public static Properties getDatabaseProperties() {
         QuestionStructure questions = new QuestionStructure();
-        questions.setTableName(connectionProperties.getProperty("db.questionsColumnName"));
-
         ColumnStructure columns = new ColumnStructure();
-        columns.setSurveyName(connectionProperties.getProperty("db.surveyName"));
 
         fetchSqlQueries(questions, columns);
 
@@ -24,7 +21,7 @@ public class DatabaseProperties {
 
     private static void fetchSqlQueries(QuestionStructure questions, ColumnStructure columns) {
         String reportUnfilledException = "Questions cannot be filled due to error: ";
-        while(Datasource.isReconnectionLeft() && (!questions.isFilled() || !columns.isFilled())) {
+        while(Datasource.isReconnectionLeft() && (questions.isNotFilled() || columns.isNotFilled())) {
             try {
                 if(!Datasource.reconnect()) {
                     continue;
@@ -32,9 +29,14 @@ public class DatabaseProperties {
                 questions.fetch();
                 columns.fetchColumnIds();
             } catch (SQLException sqlException) {
-                Logger.getGlobal().config(reportUnfilledException + sqlException.getSQLState());
+                Logger.getGlobal().info(reportUnfilledException + sqlException.getSQLState());
+                Logger.getGlobal().info(sqlException.getMessage());
             }
         }
         Datasource.closeConnection();
+
+        if (questions.isNotFilled() || columns.isNotFilled()) {
+            throw new NotFilledError();
+        }
     }
 }
