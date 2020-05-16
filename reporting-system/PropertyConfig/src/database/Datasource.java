@@ -12,15 +12,16 @@ import java.util.logging.Logger;
 public class Datasource {
    static Connection connection = null;
    static Properties connectionProperties;
+   static Properties databaseProperties;
    private static int reconnectsLeft;
    private static int reconnectionSleepTime;
 
    static void openConnection() throws SQLException {
       String connection_string = String.format(
-            "jdbc:mysql://%s:%s/%s?serverTimezone=UTC",
-            connectionProperties.get("db.host"),
-            connectionProperties.get("db.port"),
-            connectionProperties.get("db.name")
+            "jdbc:mysql://%s:%s/%s?serverTimezone=UTC&useUnicode=true&characterEncoding=big5",
+            databaseProperties.get("host"),
+            databaseProperties.get("port"),
+            databaseProperties.get("name")
             );
       connection = DriverManager.getConnection(connection_string, connectionProperties);
    }
@@ -71,17 +72,24 @@ public class Datasource {
       return reconnectsLeft > 0;
    }
 
-   public static void setConnectionProperties(Properties connectionProperties) {
-      reconnectsLeft = Integer.parseInt(connectionProperties.getProperty("maxReconnects"));
-      reconnectionSleepTime = Integer.parseInt(connectionProperties.getProperty("reconnectionSleepTime"));
+   public static void setConnectionProperties(Properties properties) {
+      reconnectsLeft = Integer.parseInt(properties.getProperty("maxReconnects"));
+      reconnectionSleepTime = Integer.parseInt(properties.getProperty("reconnectionSleepTime"));
 
-      Properties databaseProperties = new Properties();
-      connectionProperties.stringPropertyNames().stream()
-              .filter(propertyName -> propertyName.matches("^dbc?\\..*"))
-              .forEach(propertyName -> databaseProperties.put(
+      connectionProperties = new Properties();
+      properties.stringPropertyNames().stream()
+              .filter(propertyName -> propertyName.matches("^dbc\\..*"))
+              .forEach(propertyName -> connectionProperties.put(
                       propertyName.replace("dbc.", ""),
-                      connectionProperties.getProperty(propertyName)
+                      properties.getProperty(propertyName)
               ));
-      Datasource.connectionProperties = databaseProperties;
+
+      databaseProperties = new Properties();
+      properties.stringPropertyNames().stream()
+              .filter(propertyName -> propertyName.matches("^db\\..*"))
+              .forEach(propertyName -> databaseProperties.put(
+                      propertyName.replace("db.", ""),
+                      properties.getProperty(propertyName)
+              ));
    }
 }

@@ -9,8 +9,6 @@ class PropertyWriter {
         "db.host",
         "db.port",
         "db.name",
-        "db.surveyName",
-        "db.questionsColumnName",
         "db.configFilename",
         "root-directory",
    };
