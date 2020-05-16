@@ -3,30 +3,21 @@ package database;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.HashMap;
 
 class QuestionStructure extends Datasource {
    private HashMap<String, String> questions = null;
-   private String tableName;
+   private final String query = "SELECT CONCAT(sid, \"X\", gid, \"X\", qid), title FROM questions";
 
-   public boolean isFilled() {
-      return questions != null;
-   }
-
-   public void setTableName(String tableName) {
-      this.tableName = tableName;
+   public boolean isNotFilled() {
+      return questions == null || questions.size() == 0;
    }
 
    void fetch() throws SQLException {
       questions = new HashMap<>();
 
-      PreparedStatement query = connection.prepareStatement(
-              "SELECT CONCAT(sid, \"X\", gid, \"X\", qid), title " +
-                      "FROM limesurvey.?;");
-
-      query.setString(1, tableName);
-      ResultSet results = query.executeQuery();
+      PreparedStatement stmt = connection.prepareStatement(query);
+      ResultSet results = stmt.executeQuery();
 
       while (results.next()) {
          String columnId = results.getString(1);

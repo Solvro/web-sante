@@ -5,9 +5,7 @@ To connect with the database you have to configure these variables:
 - **db.host** - host of database,
 - **db.port** - port of database,
 - **db.name** - name to database user want to log in
-- **db.surveyName** - name of survey that is working
 - **db.configFilename** - filename of generated config file
-- **db.questionsColumnName** - table with questions in lime survey.
 
 You have to set connection properties that begins with 'dbc.' (Not in connection string, but properties of connection.)
 
@@ -27,9 +25,7 @@ Important other variables:
 db.host=localhost
 db.port=3306
 db.name=limesurvey
-db.surveyName=survey_841669
 db.configFilename=dbConfig
-db.questionsColumnName=questions
 
 dbc.user=user
 dbc.password=password
