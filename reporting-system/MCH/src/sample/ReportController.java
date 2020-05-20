@@ -27,10 +27,10 @@ public class ReportController {
     public static String appResourcesPath = Paths.get(
           rootDirectory, "src", "views", "reports", "resources").toString();
 
-    public void createReportToFile(Region region, Province province, District district,
-                             LLG llg, Ward ward, CensusUnit censusUnit, Year year,
-                             Month month, ReportType reportType,
-                             String destinationDirectory) throws Exception{
+    public void exportReportToFile(Region region, Province province, District district,
+                                   LLG llg, Ward ward, CensusUnit censusUnit, Year year,
+                                   Month month, ReportType reportType,
+                                   String destinationDirectory) throws Exception{
         Report report = reportType.getReport();
         int connErrors = Datasource.MAX_RECONNECTS;
         this.report = null;

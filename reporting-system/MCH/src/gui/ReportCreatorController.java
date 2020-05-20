@@ -101,7 +101,7 @@ public class ReportCreatorController {
         if (allSelected()) {
             try {
                 ReportController reportController = new ReportController();
-                reportController.createReportToFile(
+                reportController.exportReportToFile(
                         (Region) regionCB.getSelectionModel().getSelectedItem(),
                         (Province) provinceCB.getSelectionModel().getSelectedItem(),
                         (District) districtCB.getSelectionModel().getSelectedItem(),

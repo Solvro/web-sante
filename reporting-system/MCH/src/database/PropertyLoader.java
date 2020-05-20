@@ -7,11 +7,11 @@ import java.util.*;
 import java.util.stream.Stream;
 
 public class PropertyLoader {
-    private static Properties properties;
+    private static final Properties properties = loadProperties();
 
-    private static void loadProperties() {
+    private static Properties loadProperties() {
         InputStream configStream = Datasource.class.getClassLoader().getResourceAsStream("config.properties");
-        properties = new Properties();
+        Properties properties = new Properties();
 
         System.setProperty("file.encoding", "UTF-8");
 
@@ -21,13 +21,10 @@ public class PropertyLoader {
         } catch (IOException e) {
             throw new VerifyError("No configuration file!");
         }
+        return properties;
     }
 
     public static Map<String, String> getProperties(Stream<Field> fields) {
-        if (properties == null) {
-            loadProperties();
-        }
-
         Map<String, String> propertyNames = new HashMap<>();
 
         fields.map(Field::getName)
@@ -42,9 +39,6 @@ public class PropertyLoader {
     }
 
     public static String getProperty(String key) {
-        if (properties == null) {
-            loadProperties();
-        }
         if (properties.containsKey(key)) {
             return properties.getProperty(key);
         } else {
