@@ -11,7 +11,7 @@ public class SurveyDatasource extends Datasource {
     protected static String SCHEMA_LIMESURVEY;
 
     protected static String TABLE_ANSWERS;
-    protected static String TABLE_PREDEFINED_ASWERS;
+    protected static String TABLE_PREDEFINED_ANSWERS;
     protected static String TABLE_MONTHS;
 
     public static String COLUMN_CODE;
