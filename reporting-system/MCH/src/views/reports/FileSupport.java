@@ -1,6 +1,5 @@
 package views.reports;
 
-import database.PropertyLoader;
 import javafx.embed.swing.SwingFXUtils;
 import javafx.scene.SnapshotParameters;
 import javafx.scene.image.WritableImage;
@@ -13,6 +12,7 @@ import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 
 import javafx.scene.layout.StackPane;
+import sample.ReportController;
 
 public class FileSupport {
     public void saveAsPng(StackPane chart, String path) throws IOException {
@@ -35,9 +35,8 @@ public class FileSupport {
     }
 
     public void copyResourcesToPath() throws IOException {
-        String source = PropertyLoader.getProperty("app.resourcesPath");
-        String destination = PropertyLoader.getProperty("app.tmpDirResourcesPath");
-
+        String source = ReportController.appResourcesPath;
+        String destination = ReportController.temporaryDirectoryResourcesPath;
 
         FileUtils.copyFile(
                 Paths.get(source, "NationalEmblem.png").toFile(),

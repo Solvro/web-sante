@@ -1,20 +1,23 @@
 package gui;
+
 import database.CensusDatasource;
 import database.Datasource;
 import database.PropertyLoader;
 import database.SurveyDatasource;
 import database.reporting_period.Month;
 import database.reporting_period.Year;
+import gui.datamodel.ReportCreatorData;
 import gui.datamodel.cencsus_cb_listeners.*;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.Label;
-import gui.datamodel.*;
+import javafx.scene.control.*;
+import javafx.scene.image.ImageView;
+import javafx.stage.DirectoryChooser;
+import javafx.stage.Stage;
 import models.objects.administration.*;
 import models.reports.ReportType;
 import sample.ReportController;
 
+import java.io.File;
 import java.util.logging.Logger;
 
 public class ReportCreatorController {
@@ -36,6 +39,10 @@ public class ReportCreatorController {
     public ChoiceBox yearCB;
     @FXML
     public ChoiceBox monthCB;
+    @FXML
+    public TextField destinationDirectoryInput;
+    @FXML
+    public ImageView directoryChooseButton;
     @FXML
     public Button generateButton;
     @FXML
@@ -86,6 +93,7 @@ public class ReportCreatorController {
         llgCB.getSelectionModel().selectedIndexProperty().addListener(new LLGCBListener(this));
         wardCB.getSelectionModel().selectedIndexProperty().addListener(new WardCBListener(this));
 
+        destinationDirectoryInput.setText(PropertyLoader.getProperty("user-home"));
     }
 
     @FXML
@@ -93,7 +101,7 @@ public class ReportCreatorController {
         if (allSelected()) {
             try {
                 ReportController reportController = new ReportController();
-                reportController.createReport(
+                reportController.exportReportToFile(
                         (Region) regionCB.getSelectionModel().getSelectedItem(),
                         (Province) provinceCB.getSelectionModel().getSelectedItem(),
                         (District) districtCB.getSelectionModel().getSelectedItem(),
@@ -102,11 +110,17 @@ public class ReportCreatorController {
                         (CensusUnit) censusCB.getSelectionModel().getSelectedItem(),
                         (Year) yearCB.getSelectionModel().getSelectedItem(),
                         (Month) monthCB.getSelectionModel().getSelectedItem(),
-                        (ReportType) categoryCB.getSelectionModel().getSelectedItem());
+                        (ReportType) categoryCB.getSelectionModel().getSelectedItem(),
+                        destinationDirectoryInput.getText()
+                );
 
                 reportController.generateMarkdown();
-                message.setVisible(true);
-                message.setText("Report was successfully created!");
+                Alert createdAlert = new Alert(Alert.AlertType.INFORMATION);
+                createdAlert.setTitle("Report created!");
+                createdAlert.setHeaderText(null);
+                createdAlert.setContentText("Report was successfully created!");
+
+                createdAlert.showAndWait();
             } catch (Exception e) {
                 e.printStackTrace();
                 message.setVisible(true);
@@ -127,12 +141,25 @@ public class ReportCreatorController {
     }
 
     private void setupConfig() {
-        PropertyLoader.loadProperties();
-
         Datasource.fillFields(PropertyLoader.getProperties(Datasource.getFieldsToFill()));
         SurveyDatasource.fillFields(PropertyLoader.getProperties(SurveyDatasource.getFieldsToFill()));
         CensusDatasource.fillFields(PropertyLoader.getProperties(CensusDatasource.getFieldsToFill()));
     }
 
+    @FXML
+    public void chooseDirectory() {
+        DirectoryChooser directoryChooser = new DirectoryChooser();
+        directoryChooser.setTitle("Get destination of report");
+        directoryChooser.setInitialDirectory(new File(destinationDirectoryInput.getText()));
 
+        directoryChooseButton.setDisable(true);
+        try {
+           destinationDirectoryInput.setText(
+              directoryChooser.showDialog(new Stage()).getPath());
+        } catch (NullPointerException pathNotChosen) {
+           Logger.getGlobal().info("Empty directory input!");
+        }
+
+        directoryChooseButton.setDisable(false);
+    }
 }

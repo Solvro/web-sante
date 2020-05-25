@@ -68,7 +68,7 @@ function getFileNames(inputPath) {
 }
 
 async function getOutputReportName(inputPath, outputPath, baseReportName) {
-   baseReportName.replace(inputPath, '')
+   baseReportName = baseReportName.replace(inputPath, '')
       .replace(pathSeparator, '')
       .replace('base_', '')
       .replace('.md', '.pdf');

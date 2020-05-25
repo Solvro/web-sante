@@ -1,51 +1,108 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<BorderPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="gui.ReportCreatorController"
-            prefHeight="400.0" prefWidth="600.0">
-
+<BorderPane xmlns="http://javafx.com/javafx/10.0.2-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.ReportCreatorController">
+    <top>
+        <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="BOTTOM_CENTER">
+            <image>
+                <Image url="@resources/sante.png" />
+            </image>
+            <viewport>
+                <Rectangle2D />
+            </viewport>
+            <BorderPane.margin>
+                <Insets bottom="20.0" top="20.0" />
+            </BorderPane.margin>
+        </ImageView>
+    </top>
     <center>
-        <GridPane vgap="10" hgap="10">
-            <Label text="Report on:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-            <ChoiceBox fx:id="categoryCB" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <GridPane alignment="center" hgap="10" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefWidth="627.0" vgap="10">
+            <Label text="Report on:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <ChoiceBox fx:id="categoryCB" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <GridPane.margin>
+                    <Insets />
+                </GridPane.margin></ChoiceBox>
 
-            <Label text="LEVEL OF REPORTING" GridPane.rowIndex="1" GridPane.columnIndex="0" GridPane.columnSpan="2"/>
+            <Label alignment="CENTER" contentDisplay="CENTER" text="LEVEL OF REPORTING" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="1">
+                <font>
+                    <Font name="System Bold Italic" size="13.0" />
+                </font></Label>
 
-            <Label text="Region:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-            <ChoiceBox fx:id="regionCB" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
-            <Label text="Province:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-            <ChoiceBox fx:id="provinceCB" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
-            <Label text="District:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
-            <ChoiceBox fx:id="districtCB" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
-            <Label text="LLG:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
-            <ChoiceBox fx:id="llgCB" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
-            <Label text="Ward:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
-            <ChoiceBox fx:id="wardCB" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
-            <Label text="Census Unit:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
-            <ChoiceBox fx:id="censusCB" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+            <Label text="Region:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+            <ChoiceBox fx:id="regionCB" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <Label text="Province:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+            <ChoiceBox fx:id="provinceCB" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <Label text="District:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+            <ChoiceBox fx:id="districtCB" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            <Label text="LLG:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+            <ChoiceBox fx:id="llgCB" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+            <Label text="Ward:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+            <ChoiceBox fx:id="wardCB" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+            <Label text="Census Unit:" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+            <ChoiceBox fx:id="censusCB" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" GridPane.columnIndex="1" GridPane.rowIndex="7" />
 
-            <Label text="REPORTING PERIOD" GridPane.rowIndex="8" GridPane.columnIndex="0" GridPane.columnSpan="2"/>
+            <Label text="REPORTING PERIOD" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="8">
+                <font>
+                    <Font name="System Bold Italic" size="13.0" />
+                </font></Label>
 
-            <Label text="Year:" GridPane.rowIndex="9" GridPane.columnIndex="0"/>
-            <ChoiceBox fx:id="yearCB" GridPane.rowIndex="9" GridPane.columnIndex="1"/>
-            <Label text="Month:" GridPane.rowIndex="10" GridPane.columnIndex="0"/>
-            <ChoiceBox fx:id="monthCB" GridPane.rowIndex="10" GridPane.columnIndex="1"/>
+            <Label text="Year:" GridPane.columnIndex="0" GridPane.rowIndex="9" />
+            <ChoiceBox fx:id="yearCB" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+            <Label text="Month:" GridPane.columnIndex="0" GridPane.rowIndex="10" />
+            <ChoiceBox fx:id="monthCB" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" style="-fx-padding: 0;" GridPane.columnIndex="1" GridPane.rowIndex="10" />
 
-            <Button fx:id="generateButton" text="GENERATE" GridPane.rowIndex="11" GridPane.columnIndex="1"
-                    onAction="#createReport"/>
+            <Button fx:id="generateButton" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" onAction="#createReport" text="GENERATE" GridPane.columnIndex="1" GridPane.rowIndex="13" />
 
-            <Label fx:id="message" text="WARNING" GridPane.rowIndex="12" GridPane.columnIndex="0" GridPane.columnSpan="2"/>
-
-
-
+            <Label fx:id="message" text="WARNING" GridPane.columnSpan="2" GridPane.rowIndex="14" />
+            <BorderPane GridPane.columnIndex="1" GridPane.rowIndex="12">
+                <right>
+                    <ImageView fx:id="directoryChooseButton" accessibleRole="BUTTON" fitHeight="28.0" fitWidth="30.0" onMouseClicked="#chooseDirectory" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
+                        <image>
+                            <Image url="@resources/folder-open.png" />
+                        </image>
+                        <cursor>
+                            <Cursor fx:constant="HAND" />
+                        </cursor>
+                    </ImageView>
+                </right>
+                <center>
+                    <TextField fx:id="destinationDirectoryInput" disable="true" editable="false" focusTraversable="false" minWidth="-Infinity" pickOnBounds="false" promptText="Path to save file" BorderPane.alignment="CENTER">
+                        <BorderPane.margin>
+                            <Insets right="10.0" />
+                        </BorderPane.margin>
+                    </TextField>
+                </center>
+            </BorderPane>
+            <columnConstraints>
+                <ColumnConstraints percentWidth="30.0" />
+                <ColumnConstraints percentWidth="60.0" />
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints valignment="CENTER" />
+                <RowConstraints valignment="CENTER" />
+                <RowConstraints valignment="CENTER" />
+                <RowConstraints valignment="CENTER" />
+                <RowConstraints valignment="CENTER" />
+                <RowConstraints valignment="CENTER" />
+                <RowConstraints valignment="CENTER" />
+                <RowConstraints valignment="CENTER" />
+                <RowConstraints valignment="CENTER" />
+                <RowConstraints valignment="CENTER" />
+                <RowConstraints valignment="CENTER" />
+                <RowConstraints valignment="CENTER" />
+                <RowConstraints valignment="CENTER" />
+                <RowConstraints valignment="CENTER" />
+                <RowConstraints valignment="CENTER" />
+            </rowConstraints>
+         <padding>
+            <Insets bottom="40.0" />
+         </padding>
         </GridPane>
     </center>
-
 </BorderPane>

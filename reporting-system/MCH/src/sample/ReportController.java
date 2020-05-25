@@ -1,24 +1,36 @@
 package sample;
 
 import database.Datasource;
+import database.PropertyLoader;
 import database.reporting_period.Month;
 import database.reporting_period.Year;
 import models.interfaces.Report;
 import models.objects.administration.*;
-import models.objects.report_elements.*;
 import models.reports.ReportType;
 import views.reports.ReportBuilder;
 
+import java.io.BufferedReader;
+import java.io.File;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.file.Paths;
 import java.sql.SQLException;
-import java.util.Locale;
+import java.util.ArrayList;
+import java.util.Arrays;
 
 public class ReportController {
     Report report;
+    private static String rootDirectory = PropertyLoader.getProperty("root-directory");
+    public static String temporaryDirectoryPath = Paths.get(rootDirectory, "tmp").toString();
+    public static String temporaryDirectoryResourcesPath = Paths.get(
+          temporaryDirectoryPath, "resources").toString();
+    public static String appResourcesPath = Paths.get(
+          rootDirectory, "src", "views", "reports", "resources").toString();
 
-    public void createReport(Region region, Province province, District district,
-                             LLG llg, Ward ward, CensusUnit censusUnit, Year year,
-                             Month month, ReportType reportType) throws Exception{
+    public void exportReportToFile(Region region, Province province, District district,
+                                   LLG llg, Ward ward, CensusUnit censusUnit, Year year,
+                                   Month month, ReportType reportType,
+                                   String destinationDirectory) throws Exception{
         Report report = reportType.getReport();
         int connErrors = Datasource.MAX_RECONNECTS;
         this.report = null;
@@ -49,6 +61,41 @@ public class ReportController {
                     e.printStackTrace();
                 }
             }
+        }
+
+        saveReportToTemporaryDirectory(report);
+
+        runPdfGenerator(destinationDirectory);
+    }
+
+    private void saveReportToTemporaryDirectory(Report report) throws IOException {
+        ReportBuilder builder = new ReportBuilder();
+        builder.generate(report);
+    }
+
+    private ArrayList<String> getCommandToGeneratePdf(String reportDestinationPath) {
+        ArrayList<String> commands = new ArrayList<>(
+                Arrays.asList(
+                        PropertyLoader.getProperty("pdfGen.commandToRun").split(" ")
+                )
+        );
+        commands.addAll(Arrays.asList("--in", temporaryDirectoryPath));
+        commands.addAll(Arrays.asList("--out", reportDestinationPath));
+        return commands;
+    }
+
+    public void runPdfGenerator(String reportDestinationPath) throws IOException {
+        ProcessBuilder builder = new ProcessBuilder(
+           getCommandToGeneratePdf(reportDestinationPath));
+        builder.redirectErrorStream(true);
+        builder.directory(new File(PropertyLoader.getProperty("pdfGen.location")));
+        Process process = builder.start();
+
+        BufferedReader out = new BufferedReader(
+           new InputStreamReader(process.getInputStream()));
+        String line = null;
+        while ( (line = out.readLine()) != null) {
+            System.out.println(line);
         }
     }
 
