@@ -34,9 +34,6 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 .antMatchers("/auth/me", "/refresh", "/survey/upload", "/user/reset").authenticated()
                 .antMatchers("/user/generate").hasRole(ADMIN)
                 .antMatchers("/user/signup").hasRole(ADMIN)
-                .and()
-                .exceptionHandling()
-                .authenticationEntryPoint(new UnauthorizedAuthenticationEntryPoint())
             .and()
             .apply(new JwtConfigurer(jwtTokenProvider, jwtBlackListService));
     }
