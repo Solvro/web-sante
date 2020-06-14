@@ -10,8 +10,6 @@
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <root-directory>${project.basedir}</root-directory>
-        <user-home>${user.home}</user-home>
     </properties>
 
     <profiles>

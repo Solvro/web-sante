@@ -9,6 +9,7 @@ import javax.imageio.ImageIO;
 import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.nio.file.StandardOpenOption;
 
 import javafx.scene.layout.StackPane;
@@ -35,20 +36,21 @@ public class FileSupport {
     }
 
     public void copyResourcesToPath() throws IOException {
-        String source = ReportController.appResourcesPath;
         String destination = ReportController.temporaryDirectoryResourcesPath;
 
-        FileUtils.copyFile(
-                Paths.get(source, "NationalEmblem.png").toFile(),
-                Paths.get(destination, "NationalEmblem.png").toFile());
+        Files.copy(
+                getClass().getResourceAsStream("resources/NationalEmblem.png"),
+                Paths.get(destination, "NationalEmblem.png"),
+                StandardCopyOption.REPLACE_EXISTING);
 
-        FileUtils.copyFile(
-                Paths.get(source, "Github.styles.css").toFile(),
-                Paths.get(destination, "styles.css").toFile());
+        Files.copy(
+                getClass().getResourceAsStream("resources/Github.styles.css"),
+                Paths.get(destination, "styles.css"),
+                StandardCopyOption.REPLACE_EXISTING);
 
         Files.write(
                 Paths.get(destination, "styles.css"),
-                Files.readAllBytes(Paths.get(source, "styles.css")),
+                getClass().getResourceAsStream("resources/styles.css").readAllBytes(),
                 StandardOpenOption.APPEND);
     }
 }
