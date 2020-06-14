@@ -44,6 +44,7 @@ public class ReportBuilder {
             deleteDirectory(tmpDirectory);
         }
         tmpDirectory.mkdir();
+        Paths.get(ReportController.temporaryDirectoryResourcesPath).toFile().mkdir();
 
         fileSupport.copyResourcesToPath();
 
