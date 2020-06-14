@@ -3,11 +3,16 @@ package database;
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Field;
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.nio.file.Paths;
 import java.util.*;
+import java.util.logging.Logger;
 import java.util.stream.Stream;
 
 public class PropertyLoader {
     private static final Properties properties = loadProperties();
+    private static String uriSyntaxExceptionMessage = "Program was unable to read location of app";
 
     private static Properties loadProperties() {
         InputStream configStream = Datasource.class.getClassLoader().getResourceAsStream("config.properties");
@@ -18,10 +23,17 @@ public class PropertyLoader {
         try {
             assert configStream != null;
             properties.load(configStream);
+            properties.setProperty("root-directory", getAppPath());
+            properties.setProperty("user-home", getUserHomePath());
         } catch (IOException e) {
             throw new VerifyError("No configuration file!");
         }
         return properties;
+    }
+
+    private static String getUserHomePath() {
+        String userHome = System.getenv("USERPROFILE");
+        return Paths.get(userHome, "Desktop").toString();
     }
 
     public static Map<String, String> getProperties(Stream<Field> fields) {
@@ -44,5 +56,19 @@ public class PropertyLoader {
         } else {
             throw new NoSuchFieldError(key + " property is not defined in configuration file.");
         }
+    }
+
+    private static String getAppPath() {
+        URI appUri = null;
+        try {
+            appUri = PropertyLoader.class.getProtectionDomain()
+                    .getCodeSource()
+                    .getLocation()
+                    .toURI();
+        } catch (URISyntaxException uriSyntaxException) {
+            Logger.getGlobal().warning(uriSyntaxExceptionMessage);
+        }
+        assert appUri != null;
+        return appUri.getPath();
     }
 }

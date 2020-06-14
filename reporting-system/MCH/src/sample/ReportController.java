@@ -9,23 +9,35 @@ import models.objects.administration.*;
 import models.reports.ReportType;
 import views.reports.ReportBuilder;
 
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.IOException;
-import java.io.InputStreamReader;
+import java.io.*;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.nio.file.Paths;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.logging.Logger;
 
 public class ReportController {
     Report report;
-    private static String rootDirectory = PropertyLoader.getProperty("root-directory");
-    public static String temporaryDirectoryPath = Paths.get(rootDirectory, "tmp").toString();
+    public static final String uriNotFoundErrorMessage = "Uri of directory couldn't be get";
+    public static String temporaryDirectoryPath = Paths.get(getAppDirectory(), "tmp").toString();
     public static String temporaryDirectoryResourcesPath = Paths.get(
           temporaryDirectoryPath, "resources").toString();
-    public static String appResourcesPath = Paths.get(
-          rootDirectory, "src", "views", "reports", "resources").toString();
+
+    public static String getAppDirectory() {
+        URI appLocation;
+        try {
+            appLocation = ReportController.class.getProtectionDomain()
+                                                .getCodeSource()
+                                                .getLocation()
+                                                .toURI();
+        } catch (URISyntaxException uriError) {
+            throw new Error(uriNotFoundErrorMessage);
+        }
+
+        return Paths.get(appLocation).getParent().toString();
+    }
 
     public void exportReportToFile(Region region, Province province, District district,
                                    LLG llg, Ward ward, CensusUnit censusUnit, Year year,
@@ -95,7 +107,7 @@ public class ReportController {
            new InputStreamReader(process.getInputStream()));
         String line = null;
         while ( (line = out.readLine()) != null) {
-            System.out.println(line);
+            Logger.getGlobal().info(line);
         }
     }
 
