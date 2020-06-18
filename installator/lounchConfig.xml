@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch4jConfig>
+  <dontWrapJar>true</dontWrapJar>
+  <headerType>gui</headerType>
+  <jar>reporting-system-1.0.jar</jar>
+  <outfile>SanteApp.exe</outfile>
+  <errTitle></errTitle>
+  <cmdLine></cmdLine>
+  <chdir>.</chdir>
+  <priority>normal</priority>
+  <downloadUrl>http://java.com/download</downloadUrl>
+  <supportUrl></supportUrl>
+  <stayAlive>false</stayAlive>
+  <restartOnCrash>false</restartOnCrash>
+  <manifest></manifest>
+  <icon>Solvro.ico</icon>
+  <singleInstance>
+    <mutexName>sample.Main</mutexName>
+    <windowTitle></windowTitle>
+  </singleInstance>
+  <classPath>
+    <mainClass>sample.Main</mainClass>
+  </classPath>
+  <jre>
+    <path>bin/jre</path>
+    <bundledJre64Bit>false</bundledJre64Bit>
+    <bundledJreAsFallback>false</bundledJreAsFallback>
+    <minVersion></minVersion>
+    <maxVersion></maxVersion>
+    <jdkPreference>preferJre</jdkPreference>
+    <runtimeBits>64/32</runtimeBits>
+    <opt>-Denv.user=root=&quot;%user=root%&quot;</opt>
+    <opt>-Denv.password==&quot;%password=%&quot;</opt>
+    <opt>-Denv.db.host=localhost=&quot;%db.host=localhost%&quot;</opt>
+    <opt>-Denv.db.port=3306=&quot;%db.port=3306%&quot;</opt>
+  </jre>
+</launch4jConfig>
